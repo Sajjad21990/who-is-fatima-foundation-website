@@ -27,7 +27,7 @@ export function FloatingSocials() {
 
     return (
         <div
-            className="fixed right-2 sm:right-0 top-1/2 -translate-y-1/2 z-50 flex flex-col items-end"
+            className="hidden lg:flex fixed right-0 top-1/2 -translate-y-1/2 z-40 flex-col items-end"
         >
             {socialLinks.map((social, index) => (
                 <a

@@ -2,15 +2,7 @@
 
 import { Check, X } from 'lucide-react';
 
-interface Question {
-    id: string;
-    text: string;
-    type: 'mcq' | 'boolean' | 'text';
-    options?: string[];
-    correctAnswer?: any;
-    points: number;
-    autoGrade?: boolean;
-}
+import type { Question } from '@/lib/types';
 
 interface SubmissionAnswersDisplayProps {
     questions: Question[];
@@ -50,8 +42,14 @@ export default function SubmissionAnswersDisplay({
                     } else if (question.type === 'boolean') {
                         isCorrect = String(question.correctAnswer) === userAnswer;
                         correctAnswerText = String(question.correctAnswer);
-                    } else if (question.type === 'text' || question.autoGrade) {
-                        isCorrect = !!userAnswer;
+                    } else if (question.type === 'text') {
+                        if (question.correctAnswer) {
+                            const normalize = (answer: string) => answer.trim().toLowerCase().replace(/\s+/g, ' ');
+                            isCorrect = normalize(question.correctAnswer) === normalize(userAnswer || '');
+                            correctAnswerText = question.correctAnswer;
+                        } else if ((question as Question & { autoGrade?: boolean }).autoGrade) {
+                            isCorrect = !!userAnswer?.trim();
+                        }
                     }
 
                     return (
@@ -69,7 +67,7 @@ export default function SubmissionAnswersDisplay({
                                             Question {index + 1}
                                         </span>
                                         <span className="text-xs font-medium px-2 py-0.5 rounded bg-white/50 text-gray-500 border border-gray-200">
-                                            {question.points} pts
+                                            {question.points ?? 1} pts
                                         </span>
                                     </div>
                                     <p className="font-semibold text-brand-navy mb-3">{question.text}</p>
@@ -82,7 +80,7 @@ export default function SubmissionAnswersDisplay({
                                             </p>
                                         </div>
 
-                                        {!isCorrect && question.type !== 'text' && !question.autoGrade && (
+                                        {!isCorrect && !!correctAnswerText && (
                                             <div className="mt-2 pt-2 border-t border-black/5">
                                                 <span className="text-xs text-gray-400 block mb-0.5">Correct Answer</span>
                                                 <p className="font-medium text-brand-navy">

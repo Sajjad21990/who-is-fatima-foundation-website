@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Metadata } from "next";
 import { PdfPostContent } from "@/components/blog/PdfPostContent";
 import { sanitizeBlogHtml } from "@/lib/sanitize";
+import { ImageWithFallback } from "@/components/figma/ImageWithFallback";
 import { getOptimizedUrl } from "@/lib/image";
 
 // Revalidate at most hourly; content updates trigger revalidatePath immediately.
@@ -122,7 +123,15 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <div className="max-w-4xl mx-auto px-4 md:px-6 -mt-10 md:-mt-16 relative z-20">
         {post.coverImage && (
           <div className="rounded-2xl overflow-hidden shadow-2xl mb-8 md:mb-12 border-4 border-white aspect-video max-h-[300px] md:max-h-[500px]">
-            <img src={getOptimizedUrl(post.coverImage, { width: 1200 })} alt={post.title} className="w-full h-full object-cover" />
+            <ImageWithFallback
+              src={getOptimizedUrl(post.coverImage, { width: 1200 })}
+              alt={post.title}
+              width={1200}
+              height={675}
+              sizes="(max-width: 895px) calc(100vw - 32px), 864px"
+              preload
+              className="w-full h-full object-cover"
+            />
           </div>
         )}
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useId } from 'react';
 import { Button } from '@/components/ui/button';
 import { Loader2, Upload } from 'lucide-react';
 import { uploadImage } from '@/lib/storage'; // Note: storage.ts uploadImage function is generic enough for files too
@@ -26,10 +26,11 @@ export function FirebaseFileUpload({
     className
 }: FirebaseFileUploadProps) {
     const [loading, setLoading] = useState(false);
-    const fileInputRef = useRef<HTMLInputElement>(null);
+    const inputId = useId();
 
     const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-        const file = e.target.files?.[0];
+        const input = e.currentTarget;
+        const file = input.files?.[0];
         if (!file) return;
 
         // Size validation
@@ -49,15 +50,13 @@ export function FirebaseFileUpload({
             toast.error(`Failed to upload ${fileTypeLabel.toLowerCase()}`);
         } finally {
             setLoading(false);
-            if (fileInputRef.current) {
-                fileInputRef.current.value = '';
-            }
+            input.value = '';
         }
     };
 
     const triggerUpload = () => {
         if (!loading) {
-            fileInputRef.current?.click();
+            document.getElementById(inputId)?.click();
         }
     };
 
@@ -65,7 +64,7 @@ export function FirebaseFileUpload({
         <div className={className}>
             <input
                 type="file"
-                ref={fileInputRef}
+                id={inputId}
                 className="hidden"
                 accept={accept}
                 onChange={handleFileChange}

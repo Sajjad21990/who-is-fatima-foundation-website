@@ -5,26 +5,25 @@ import { Input } from "@/components/ui/input";
 import { Mail, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { subscribeNewsletter } from "@/app/actions/newsletter";
-import { toast } from "sonner";
 
 export function Newsletter() {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState<{ success: boolean; message: string } | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (loading) return;
+    setStatus(null);
     setLoading(true);
     try {
       const result = await subscribeNewsletter(email);
+      setStatus(result);
       if (result.success) {
-        toast.success(result.message);
         setEmail("");
-      } else {
-        toast.error(result.message);
       }
-    } catch (error) {
-      console.error(error);
-      toast.error("Something went wrong. Please try again.");
+    } catch {
+      setStatus({ success: false, message: "We could not subscribe you. Please try again." });
     } finally {
       setLoading(false);
     }
@@ -34,7 +33,7 @@ export function Newsletter() {
     <section className="py-20 lg:py-28 bg-brand-cream">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-20">
         <div className="max-w-4xl mx-auto">
-          <div className="bg-gradient-to-r from-brand-red to-brand-coral rounded-3xl p-6 sm:p-12 lg:p-16 relative overflow-hidden">
+          <div className="bg-brand-red-dark rounded-3xl p-6 sm:p-12 lg:p-16 relative overflow-hidden">
             {/* Background Pattern */}
             <div className="absolute inset-0 opacity-10">
               <div className="absolute -top-10 -right-10 w-64 h-64 bg-white rounded-full"></div>
@@ -57,9 +56,13 @@ export function Newsletter() {
               </p>
 
               {/* Form */}
-              <form onSubmit={handleSubmit} className="max-w-xl mx-auto">
+              <form onSubmit={handleSubmit} aria-busy={loading} className="max-w-xl mx-auto">
+                <label htmlFor="newsletter-email" className="sr-only">Email address</label>
                 <div className="flex flex-col sm:flex-row gap-3">
                   <Input
+                    id="newsletter-email"
+                    autoComplete="email"
+                    aria-describedby="newsletter-privacy newsletter-status"
                     type="email"
                     placeholder="Enter your email address"
                     value={email}
@@ -72,10 +75,11 @@ export function Newsletter() {
                     disabled={loading}
                     className="bg-brand-navy text-white hover:bg-brand-navy/90 h-14 px-8 whitespace-nowrap"
                   >
-                    {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Subscribe Now'}
+                    {loading ? <><Loader2 aria-hidden="true" className="w-5 h-5 mr-2 animate-spin" />Subscribing...</> : 'Subscribe Now'}
                   </Button>
                 </div>
-                <p className="text-sm text-white/70 mt-4">
+                <p id="newsletter-status" role="status" aria-live="polite" className="text-white font-medium mt-4">{status?.message}</p>
+                <p id="newsletter-privacy" className="text-sm text-white/90 mt-4">
                   We respect your privacy. Unsubscribe at any time.
                 </p>
               </form>

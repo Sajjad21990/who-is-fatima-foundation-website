@@ -8,7 +8,7 @@ import { Loader2, AlertCircle, ChevronLeft, ChevronRight, Maximize2 } from 'luci
 import { Button } from '@/components/ui/button';
 
 // Configure worker
-pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
+pdfjs.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url).toString();
 
 interface PdfViewerProps {
     url: string;
@@ -57,6 +57,7 @@ export default function PdfViewer({ url, title }: PdfViewerProps) {
                         onClick={() => setPageNumber(prev => Math.max(prev - 1, 1))}
                         disabled={pageNumber <= 1}
                         className="h-8 w-8"
+                        aria-label="Previous PDF page"
                     >
                         <ChevronLeft className="h-4 w-4" />
                     </Button>
@@ -69,6 +70,7 @@ export default function PdfViewer({ url, title }: PdfViewerProps) {
                         onClick={() => setPageNumber(prev => Math.min(prev + 1, numPages || prev))}
                         disabled={numPages === null || pageNumber >= numPages}
                         className="h-8 w-8"
+                        aria-label="Next PDF page"
                     >
                         <ChevronRight className="h-4 w-4" />
                     </Button>

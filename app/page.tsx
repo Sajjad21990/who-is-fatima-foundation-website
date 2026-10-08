@@ -7,6 +7,8 @@ import { Causes } from "@/components/Causes";
 import { CounterStats } from "@/components/CounterStats";
 import { Blog } from "@/components/Blog";
 import { Newsletter } from "@/components/Newsletter";
+
+export const revalidate = 600;
 // import { GalleryPreview } from "@/components/GalleryPreview";
 export const metadata = {
   title: "Home",

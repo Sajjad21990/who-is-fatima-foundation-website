@@ -3,9 +3,7 @@
 import { useState } from 'react';
 import { updateVolunteerStatus } from '@/app/actions/admin';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
     User,
     Mail,
@@ -23,7 +21,20 @@ import { format } from 'date-fns';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 
-export default function VolunteerDetailView({ volunteer }: { volunteer: any }) {
+export interface VolunteerApplication {
+    id: string;
+    name: string;
+    email: string;
+    phone: string;
+    age: number;
+    location: string;
+    areaOfInterest: string;
+    createdAt: string;
+    updatedAt?: string;
+    status: string;
+}
+
+export default function VolunteerDetailView({ volunteer }: { volunteer: VolunteerApplication }) {
     const [loading, setLoading] = useState<string | null>(null);
     const router = useRouter();
 
@@ -143,20 +154,20 @@ export default function VolunteerDetailView({ volunteer }: { volunteer: any }) {
                     </CardHeader>
                     <CardContent className="p-6 space-y-8">
                         <div className="space-y-3">
-                            <Label className="text-xs uppercase font-bold tracking-widest text-gray-400 flex items-center gap-2">
+                            <h3 className="text-xs uppercase font-bold tracking-widest text-gray-400 flex items-center gap-2">
                                 <Briefcase className="w-4 h-4" /> Area of Interest
-                            </Label>
+                            </h3>
                             <div className="p-4 bg-purple-50 rounded-2xl border border-purple-100">
                                 <p className="text-purple-900 font-medium italic text-lg leading-relaxed">
-                                    "{volunteer.areaOfInterest}"
+                                    &ldquo;{volunteer.areaOfInterest}&rdquo;
                                 </p>
                             </div>
                         </div>
 
                         <div className="space-y-3">
-                            <Label className="text-xs uppercase font-bold tracking-widest text-gray-400 flex items-center gap-2">
+                            <h3 className="text-xs uppercase font-bold tracking-widest text-gray-400 flex items-center gap-2">
                                 <Clock className="w-4 h-4" /> Timeline
-                            </Label>
+                            </h3>
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="p-4 bg-gray-50 rounded-xl">
                                     <p className="text-[10px] text-gray-400 uppercase font-bold tracking-widest leading-tight">Submitted On</p>

@@ -1,80 +1,67 @@
-'use client'
+"use client";
 
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+const links = [
+  ["/", "Home"], ["/about", "About"], ["/projects", "Projects"],
+  ["/events", "Events"], ["/volunteer", "Volunteer"], ["/gallery", "Gallery"],
+  ["/blog", "Blog"], ["/contact", "Contact"],
+];
+
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
-
-  const isActive = (path: string) => pathname === path;
+  const isActive = (path: string) => pathname === path || (path !== "/" && pathname?.startsWith(`${path}/`));
 
   return (
-    <header className="sticky top-0 z-50 bg-white shadow-sm">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-20">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2">
-            <img src="/logo.png" alt="Who is Fatima Foundation" className="h-12 w-auto" />
-            <span className="text-brand-red font-semibold text-xl">Who is Fatima</span>
+    <header className="sticky top-0 z-50 bg-white shadow-sm" onKeyDown={(event) => {
+      if (event.key === "Escape" && isMenuOpen) {
+        setIsMenuOpen(false);
+        menuButton.current?.focus();
+      }
+    }}>
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 xl:px-10">
+        <div className="flex items-center justify-between gap-4 h-20">
+          <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Who is Fatima Foundation home" onClick={() => setIsMenuOpen(false)}>
+            <Image src="/logo.png" alt="" width={48} height={48} sizes="48px" className="h-12 w-12 object-contain" />
+            <span className="text-brand-red-dark font-semibold text-lg sm:text-xl">Who is Fatima</span>
           </Link>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
-            <Link href="/" className={`transition-colors ${isActive('/') ? 'text-brand-red' : 'text-brand-navy hover:text-brand-red'}`}>Home</Link>
-            <Link href="/about" className={`transition-colors ${isActive('/about') ? 'text-brand-red' : 'text-brand-navy hover:text-brand-red'}`}>About</Link>
-            <Link href="/projects" className={`transition-colors ${isActive('/projects') ? 'text-brand-red' : 'text-brand-navy hover:text-brand-red'}`}>Projects</Link>
-            <Link href="/events" className={`transition-colors ${isActive('/events') ? 'text-brand-red' : 'text-brand-navy hover:text-brand-red'}`}>Events</Link>
-            <Link href="/volunteer" className={`transition-colors ${isActive('/volunteer') ? 'text-brand-red' : 'text-brand-navy hover:text-brand-red'}`}>Volunteer</Link>
-            <Link href="/gallery" className={`transition-colors ${isActive('/gallery') ? 'text-brand-red' : 'text-brand-navy hover:text-brand-red'}`}>Gallery</Link>
-            <Link href="/blog" className={`transition-colors ${isActive('/blog') || pathname?.startsWith('/blog/') ? 'text-brand-red' : 'text-brand-navy hover:text-brand-red'}`}>Blog</Link>
-            <Link href="/contact" className={`transition-colors ${isActive('/contact') ? 'text-brand-red' : 'text-brand-navy hover:text-brand-red'}`}>Contact</Link>
+          <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-4 2xl:gap-6">
+            {links.map(([href, label]) => (
+              <Link key={href} href={href} aria-current={isActive(href) ? "page" : undefined}
+                className={`inline-flex min-h-11 items-center transition-colors ${isActive(href) ? "text-brand-red-dark font-semibold" : "text-brand-navy hover:text-brand-red-dark"}`}>
+                {label}
+              </Link>
+            ))}
           </nav>
-
-          {/* CTA Button */}
-          <div className="hidden md:block">
-            <Link href="/donate">
-              <Button
-                className="bg-gradient-to-r from-brand-red to-brand-coral text-white hover:opacity-90 px-8 py-6"
-              >
-                Donate Now
-              </Button>
-            </Link>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden text-brand-navy p-1 rounded-md focus:outline-none focus:ring-2 focus:ring-brand-red"
+          <Button asChild className="hidden xl:inline-flex bg-brand-red-dark text-white hover:bg-brand-navy h-12 px-6">
+            <Link href="/donate">Donate Now</Link>
+          </Button>
+          <button ref={menuButton} type="button"
+            className="xl:hidden text-brand-navy flex h-11 w-11 shrink-0 items-center justify-center rounded-md focus-visible:ring-2 focus-visible:ring-brand-red"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={isMenuOpen}
-          >
+            aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isMenuOpen} aria-controls="mobile-navigation">
             {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
-
-        {/* Mobile Menu */}
         {isMenuOpen && (
-          <nav className="md:hidden py-4 border-t border-gray-200">
-            <div className="flex flex-col gap-4">
-              <Link href="/" className="text-brand-navy hover:text-brand-red transition-colors" onClick={() => setIsMenuOpen(false)}>Home</Link>
-              <Link href="/about" className="text-brand-navy hover:text-brand-red transition-colors" onClick={() => setIsMenuOpen(false)}>About</Link>
-              <Link href="/projects" className="text-brand-navy hover:text-brand-red transition-colors" onClick={() => setIsMenuOpen(false)}>Projects</Link>
-              <Link href="/events" className="text-brand-navy hover:text-brand-red transition-colors" onClick={() => setIsMenuOpen(false)}>Events</Link>
-              <Link href="/volunteer" className="text-brand-navy hover:text-brand-red transition-colors" onClick={() => setIsMenuOpen(false)}>Volunteer</Link>
-              <Link href="/gallery" className="text-brand-navy hover:text-brand-red transition-colors" onClick={() => setIsMenuOpen(false)}>Gallery</Link>
-              <Link href="/blog" className="text-brand-navy hover:text-brand-red transition-colors" onClick={() => setIsMenuOpen(false)}>Blog</Link>
-              <Link href="/contact" className="text-brand-navy hover:text-brand-red transition-colors" onClick={() => setIsMenuOpen(false)}>Contact</Link>
-              <Link href="/donate" onClick={() => setIsMenuOpen(false)}>
-                <Button
-                  className="bg-gradient-to-r from-brand-red to-brand-coral text-white hover:opacity-90 w-full"
-                >
-                  Donate Now
-                </Button>
-              </Link>
+          <nav id="mobile-navigation" aria-label="Main navigation" className="xl:hidden max-h-[calc(100dvh-5rem)] overflow-y-auto py-4 border-t border-gray-200">
+            <div className="flex flex-col gap-1">
+              {links.map(([href, label]) => (
+                <Link key={href} href={href} aria-current={isActive(href) ? "page" : undefined}
+                  className={`flex min-h-11 items-center px-3 rounded-md transition-colors ${isActive(href) ? "bg-brand-cream text-brand-red-dark font-semibold" : "text-brand-navy hover:bg-brand-cream"}`}
+                  onClick={() => setIsMenuOpen(false)}>{label}</Link>
+              ))}
+              <Button asChild className="bg-brand-red-dark text-white hover:bg-brand-navy w-full h-12 mt-3">
+                <Link href="/donate" onClick={() => setIsMenuOpen(false)}>Donate Now</Link>
+              </Button>
             </div>
           </nav>
         )}

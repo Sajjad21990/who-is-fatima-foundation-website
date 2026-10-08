@@ -1,15 +1,16 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect } from 'react';
 import { ImageWithFallback } from '@/components/figma/ImageWithFallback';
-import Lightbox from 'yet-another-react-lightbox';
-import Video from 'yet-another-react-lightbox/plugins/video';
-import 'yet-another-react-lightbox/styles.css';
+import { VideoThumbnail } from '@/components/gallery/VideoThumbnail';
+import dynamic from 'next/dynamic';
 import { getImages, StorageItem, getOptimizedUrl } from '@/lib/storage';
-import { Loader2, Play, Building2, Ruler, IndianRupee, CheckCircle2, HardHat, Heart, FileText, ArrowRight } from 'lucide-react';
+import { Loader2, Building2, Ruler, IndianRupee, CheckCircle2, HardHat, Heart, FileText, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PdfPostContent } from '@/components/blog/PdfPostContent';
 import Link from 'next/link';
+
+const GalleryLightbox = dynamic(() => import('@/components/gallery/GalleryLightbox'), { ssr: false });
 
 const ESTIMATE_PDF_URL =
     'https://firebasestorage.googleapis.com/v0/b/who-is-fatima-foundation.firebasestorage.app/o/general%2FEstimate.pdf?alt=media&token=c9906242-32cf-4ff0-a3d9-d8af0c879b88';
@@ -17,6 +18,7 @@ const ESTIMATE_PDF_URL =
 export default function EdulightGlobalAcademyPage() {
     // Gallery state
     const [galleryItems, setGalleryItems] = useState<StorageItem[]>([]);
+    const [visibleCount, setVisibleCount] = useState(12);
     const [galleryLoading, setGalleryLoading] = useState(true);
     const [lightboxOpen, setLightboxOpen] = useState(false);
     const [lightboxIndex, setLightboxIndex] = useState(0);
@@ -178,10 +180,12 @@ export default function EdulightGlobalAcademyPage() {
                         </div>
                     ) : galleryItems.length > 0 ? (
                         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {galleryItems.map((item, idx) => {
+                            {galleryItems.slice(0, visibleCount).map((item, idx) => {
                                 const isVideo = item.contentType?.startsWith('video/');
                                 return (
-                                    <div
+                                    <button
+                                        type="button"
+                                        aria-label={`View ${item.name}`}
                                         key={item.fullPath}
                                         className="aspect-square rounded-2xl overflow-hidden hover:opacity-90 transition-opacity cursor-pointer group bg-gray-100 relative"
                                         onClick={() => {
@@ -190,29 +194,19 @@ export default function EdulightGlobalAcademyPage() {
                                         }}
                                     >
                                         {isVideo ? (
-                                            <>
-                                                <video
-                                                    src={item.url}
-                                                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                                    muted
-                                                    playsInline
-                                                    preload="metadata"
-                                                />
-                                                <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/10 transition-colors">
-                                                    <div className="w-12 h-12 rounded-full bg-white/30 flex items-center justify-center backdrop-blur-sm border border-white/50">
-                                                        <Play className="w-6 h-6 text-white fill-white" />
-                                                    </div>
-                                                </div>
-                                            </>
+                                            <VideoThumbnail src={item.url} caption={item.name} />
                                         ) : (
                                             <ImageWithFallback
                                                 src={getOptimizedUrl(item.url, { width: 600, height: 600, quality: 80 })}
                                                 alt={item.name}
+                                                width={800}
+                                                height={800}
+                                                sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
                                                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                                 loading="lazy"
                                             />
                                         )}
-                                    </div>
+                                    </button>
                                 );
                             })}
                         </div>
@@ -221,17 +215,16 @@ export default function EdulightGlobalAcademyPage() {
                             <p>No images found for this project yet.</p>
                         </div>
                     )}
+                    {visibleCount < galleryItems.length && (
+                        <div className="text-center mt-8">
+                            <Button variant="outline" onClick={() => setVisibleCount(count => count + 12)}>Load more photos and videos</Button>
+                        </div>
+                    )}
                 </div>
             </section>
 
             {/* Lightbox */}
-            <Lightbox
-                open={lightboxOpen}
-                plugins={[Video]}
-                close={() => setLightboxOpen(false)}
-                index={lightboxIndex}
-                slides={slides}
-            />
+            {lightboxOpen && <GalleryLightbox close={() => setLightboxOpen(false)} index={lightboxIndex} slides={slides} />}
 
             {/* CTA Section */}
             <section className="py-20">

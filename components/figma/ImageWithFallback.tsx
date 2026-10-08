@@ -1,29 +1,27 @@
-'use client'
+"use client";
 
-import React, { useState } from 'react'
+import Image, { type ImageProps } from 'next/image';
+import { useState } from 'react';
 
-const ERROR_IMG_SRC =
-  'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODgiIGhlaWdodD0iODgiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgc3Ryb2tlPSIjMDAwIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIuMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzLjciPjxyZWN0IHg9IjE2IiB5PSIxNiIgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiByeD0iNiIvPjxwYXRoIGQ9Im0xNiA1OCAxNi0xOCAzMiAzMiIvPjxjaXJjbGUgY3g9IjUzIiBjeT0iMzUiIHI9IjciLz48L3N2Zz4KCg=='
+const ERROR_IMG_SRC = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"%3E%3Crect width="1200" height="800" fill="%23f3f4f6"/%3E%3Cpath d="m400 500 150-160 100 100 80-80 120 140" fill="none" stroke="%239ca3af" stroke-width="12"/%3E%3C/svg%3E';
 
-export function ImageWithFallback(props: React.ImgHTMLAttributes<HTMLImageElement>) {
-  const [didError, setDidError] = useState(false)
+type Props = Omit<ImageProps, 'src' | 'alt'> & { src?: string; alt?: string };
 
-  const handleError = () => {
-    setDidError(true)
-  }
+/** Responsive optimization and lazy loading shared by public image cards. */
+export function ImageWithFallback({ src, alt = '', width = 1200, height = 800, sizes = '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw', onError, ...props }: Props) {
+  const [failedSource, setFailedSource] = useState<string>();
+  const hasFailed = !src || failedSource === src;
 
-  const { src, alt, style, className, ...rest } = props
-
-  return didError ? (
-    <div
-      className={`inline-block bg-gray-100 text-center align-middle ${className ?? ''}`}
-      style={style}
-    >
-      <div className="flex items-center justify-center w-full h-full">
-        <img src={ERROR_IMG_SRC} alt="Error loading image" {...rest} data-original-url={src} />
-      </div>
-    </div>
-  ) : (
-    <img src={src} alt={alt} className={className} style={style} {...rest} onError={handleError} />
-  )
+  return (
+    <Image
+      {...props}
+      src={hasFailed ? ERROR_IMG_SRC : src}
+      alt={hasFailed ? `${alt ? `${alt}: ` : ''}image unavailable` : alt}
+      width={props.fill ? undefined : width}
+      height={props.fill ? undefined : height}
+      sizes={sizes}
+      unoptimized={hasFailed || props.unoptimized}
+      onError={(event) => { setFailedSource(src); onError?.(event); }}
+    />
+  );
 }

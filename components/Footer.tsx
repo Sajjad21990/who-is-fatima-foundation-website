@@ -1,5 +1,6 @@
 import { Heart, Mail, Phone, MapPin, Facebook, Instagram, Youtube } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 
 export function Footer() {
   const quickLinks = [
@@ -40,12 +41,12 @@ export function Footer() {
           {/* About Column */}
           <div className="space-y-6">
             <div className="flex items-center gap-2">
-              <img src="/logo.png" alt="Who is Fatima Foundation" className="h-12 w-auto" />
+              <Image src="/logo.png" alt="Who is Fatima Foundation" width={48} height={48} className="h-12 w-12 object-contain" />
               <span className="text-white font-semibold text-xl">Who is Fatima</span>
             </div>
 
             <p className="text-white/70 leading-relaxed">
-              "Deen ke sath, Duniya bhi." Uplifting the community through education and skill development.
+              &quot;Deen ke sath, Duniya bhi.&quot; Uplifting the community through education and skill development.
             </p>
 
             {/* Contact Info */}
@@ -56,11 +57,11 @@ export function Footer() {
               </div>
               <div className="flex items-center gap-3 text-sm text-white/70">
                 <Phone className="w-5 h-5 flex-shrink-0" />
-                <span>9920111072</span>
+                <a href="tel:+919920111072" className="hover:text-white underline underline-offset-4">+91 99201 11072</a>
               </div>
               <div className="flex items-center gap-3 text-sm text-white/70">
                 <Mail className="w-5 h-5 flex-shrink-0" />
-                <span>admin@whoisfatima.org</span>
+                <a href="mailto:admin@whoisfatima.org" className="hover:text-white underline underline-offset-4 break-all">admin@whoisfatima.org</a>
               </div>
             </div>
           </div>

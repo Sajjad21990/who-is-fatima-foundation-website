@@ -1,10 +1,11 @@
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { impact } from "@/lib/config/impact";
 import { HandHeart, Users, Globe, GraduationCap } from "lucide-react";
 
 export function VolunteerCTA() {
   return (
-    <section className="py-20 lg:py-28 bg-gradient-to-r from-brand-red to-brand-coral relative overflow-hidden">
+    <section className="py-20 lg:py-28 bg-gradient-to-r from-brand-red-dark to-brand-coral-dark relative overflow-hidden">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-10 left-10 w-32 h-32 border-4 border-white rounded-full"></div>
@@ -53,7 +54,7 @@ export function VolunteerCTA() {
           {/* Right Stats */}
           <div className="grid grid-cols-2 gap-6">
             {[
-              { icon: Users, number: "292+", label: "Students Educated" },
+              { icon: Users, number: `${impact.studentsEducated}+`, label: "Students Educated" },
               { icon: HandHeart, number: "70+", label: "Women Trained" },
               { icon: Globe, number: "3", label: "SERC Centers" },
               { icon: GraduationCap, number: "5/20", label: "SUPER 20 Scholars" }

@@ -3,15 +3,9 @@
 import { motion } from 'framer-motion';
 import { Trophy, Medal } from 'lucide-react';
 
-interface Winner {
-    rank: number;
-    submissionId: string;
-    userDetails: any;
-    score: number;
-    totalPoints: number;
-}
+import type { PublicWinner } from '@/lib/types';
 
-export default function Podium({ winners }: { winners: Winner[] }) {
+export default function Podium({ winners }: { winners: PublicWinner[] }) {
     const gold = winners.find(w => w.rank === 1);
     const silver = winners.find(w => w.rank === 2);
     const bronze = winners.find(w => w.rank === 3);

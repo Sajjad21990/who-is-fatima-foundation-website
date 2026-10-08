@@ -1,14 +1,15 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { ChevronRight, ChevronLeft, Check, Trophy, Loader2, X } from 'lucide-react';
-import { Question, QuizEvent, RegistrationField } from '@/lib/types';
-import { toast } from 'sonner';
+import { ChevronRight, ChevronLeft, Check, Trophy, Loader2 } from 'lucide-react';
+import { Question, QuizEvent } from '@/lib/types';
 import { submitQuiz } from '@/app/actions/events';
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 
 interface QuizRunnerProps {
     event: QuizEvent;
@@ -16,6 +17,7 @@ interface QuizRunnerProps {
 }
 
 export function QuizRunner({ event, questions }: QuizRunnerProps) {
+    const router = useRouter();
     const [step, setStep] = useState(0);
     const [details, setDetails] = useState<Record<string, string>>({});
     const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -28,6 +30,10 @@ export function QuizRunner({ event, questions }: QuizRunnerProps) {
 
     const handleStart = (e: React.FormEvent) => {
         e.preventDefault();
+        if (!questions.length) {
+            setError('This quiz has no questions yet. Please check back later.');
+            return;
+        }
 
         // 1. Check required fields
         const missingFields = event.registrationFields?.filter(field => field.required && !details[field.id]);
@@ -52,6 +58,7 @@ export function QuizRunner({ event, questions }: QuizRunnerProps) {
             }
         }
 
+        setError(null);
         setStep(1);
     };
 
@@ -74,6 +81,8 @@ export function QuizRunner({ event, questions }: QuizRunnerProps) {
     };
 
     const handleSubmit = async () => {
+        if (isSubmitting) return;
+        setError(null);
         setIsSubmitting(true);
         try {
             // Map details to UserDetails interface expected by backend (mapping loosely for now)
@@ -109,82 +118,29 @@ export function QuizRunner({ event, questions }: QuizRunnerProps) {
 
     return (
         <div className="max-w-2xl mx-auto min-h-[600px] flex flex-col justify-center">
-            {/* Error Popup */}
             {error && (
-                <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-                    <motion.div
-                        initial={{ scale: 0.9, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        className="bg-white max-w-sm w-full rounded-3xl shadow-2xl p-6 text-center"
-                    >
-                        <div className="w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <X className="w-8 h-8" />
-                        </div>
-                        <h3 className="text-xl font-bold text-brand-navy mb-2">Error</h3>
-                        <p className="text-gray-600 mb-6">{error}</p>
-                        <Button
-                            onClick={() => setError(null)}
-                            className="w-full bg-brand-red hover:bg-brand-red/90 text-white rounded-xl"
-                        >
-                            Okay, got it
-                        </Button>
-                    </motion.div>
+                <div role="alert" className="mb-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-red-800">
+                    <p>{error}</p>
+                    <Button variant="ghost" onClick={() => setError(null)} className="mt-2">Dismiss error</Button>
                 </div>
             )}
 
             {isSubmitting && (
-                <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-white/80 backdrop-blur-sm">
+                <div role="status" className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-white/80 backdrop-blur-sm">
                     <Loader2 className="w-12 h-12 text-brand-red animate-spin mb-4" />
                     <p className="text-lg font-medium text-brand-navy">Submitting your answers...</p>
                 </div>
             )}
 
-            {/* Result Popup */}
-            {result && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-                    <motion.div
-                        initial={{ scale: 0.9, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        className="bg-white max-w-md w-full rounded-3xl shadow-2xl overflow-hidden relative"
-                    >
-                        <button
-                            onClick={() => window.location.href = '/events'}
-                            className="absolute top-4 right-4 p-2 rounded-full hover:bg-gray-100 transition-colors"
-                        >
-                            <X className="w-5 h-5 text-gray-500" />
-                        </button>
-
-                        <div className="p-8 text-center">
-                            <div className="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
-                                <Trophy className="w-10 h-10" />
-                            </div>
-
-                            <h2 className="text-2xl font-bold text-brand-navy mb-2">{result.message}</h2>
-
-                            {event.showScore && result.score !== undefined ? (
-                                <div className="my-6 p-4 bg-gray-50 rounded-2xl border border-gray-100">
-                                    <span className="block text-sm text-gray-500 uppercase tracking-wider mb-1">Your Score</span>
-                                    <div className="flex items-baseline justify-center gap-1">
-                                        <span className="text-5xl font-bold text-brand-red">{result.score}</span>
-                                        <span className="text-2xl text-gray-400">/{result.total}</span>
-                                    </div>
-                                </div>
-                            ) : (
-                                <p className="text-gray-600 mb-8">
-                                    Thank you for participating in <strong>{event.title}</strong>.
-                                    Your submission has been recorded.
-                                </p>
-                            )}
-
-                            <Button onClick={() => window.location.href = '/events'} className="w-full bg-brand-navy hover:bg-brand-navy/90 text-white h-12 text-lg">
-                                Back to Events
-                            </Button>
-                        </div>
-                        {/* Decorative bottom bar */}
-                        <div className="h-2 bg-gradient-to-r from-brand-navy to-brand-red" />
-                    </motion.div>
-                </div>
-            )}
+            <Dialog open={!!result} onOpenChange={open => { if (!open) router.push('/events'); }}>
+                <DialogContent className="rounded-3xl p-8 text-center">
+                    <Trophy className="w-12 h-12 text-green-700 mx-auto" />
+                    <DialogTitle className="text-2xl text-brand-navy">{result?.message || 'Quiz submitted'}</DialogTitle>
+                    <DialogDescription>Your submission for {event.title} has been recorded.</DialogDescription>
+                    {event.showScore && result?.score !== undefined && <p className="text-4xl font-bold text-brand-navy">{result.score} / {result.total}</p>}
+                    <Button onClick={() => router.push('/events')} className="bg-brand-navy text-white">Back to Events</Button>
+                </DialogContent>
+            </Dialog>
 
             <AnimatePresence mode='wait'>
                 {step === 0 ? (
@@ -243,25 +199,25 @@ export function QuizRunner({ event, questions }: QuizRunnerProps) {
                         </div>
 
                         <div className="p-8 md:p-10 min-h-[400px] flex flex-col">
-                            <div className="mb-4">
+                            <div className="mb-4" aria-live="polite">
                                 <span className="text-sm font-medium text-gray-400 uppercase tracking-widest">Question {step} of {questions.length}</span>
-                                <h3 className="text-2xl font-bold text-brand-navy mt-2">{currentQuestion?.text}</h3>
+                                <h3 id="quiz-question" className="text-2xl font-bold text-brand-navy mt-2">{currentQuestion?.text}</h3>
                             </div>
 
                             <div className="flex-1 space-y-4">
-                                {currentQuestion?.type === 'mcq' && (
-                                    <div className="space-y-3">
-                                        {currentQuestion.options.map((option, idx) => (
-                                            <button
+                                {(currentQuestion?.type === 'mcq' || currentQuestion?.type === 'boolean') && (
+                                    <fieldset aria-labelledby="quiz-question" className="space-y-3">
+                                        {(currentQuestion.type === 'boolean' ? ['true', 'false'] : currentQuestion.options).map((option, idx) => (
+                                            <label
                                                 key={option}
-                                                onClick={() => handleAnswer(currentQuestion.id, option)}
-                                                className={`w-full text-left py-3 px-6 rounded-full border-2 transition-all duration-200 flex items-center gap-4 group relative overflow-hidden
+                                                className={`w-full cursor-pointer text-left py-3 px-6 rounded-2xl border-2 transition-all duration-200 flex items-center gap-4 group relative overflow-hidden
                                                 ${answers[currentQuestion.id] === option
                                                         ? 'border-brand-red bg-[#FFFAFA] shadow-sm'
                                                         : 'border-gray-200 bg-white hover:bg-gray-50 hover:border-gray-300'
                                                     }`}
                                             >
-                                                <div className={`w-8 h-8 rounded-full flex items-center justify-center border-2 transition-colors shrink-0 ${answers[currentQuestion.id] === option
+                                                <input type="radio" name={`question-${currentQuestion.id}`} value={option} checked={answers[currentQuestion.id] === option} onChange={() => handleAnswer(currentQuestion.id, option)} className="h-5 w-5 accent-brand-navy shrink-0" />
+                                                <div aria-hidden="true" className={`w-8 h-8 rounded-full flex items-center justify-center border-2 transition-colors shrink-0 ${answers[currentQuestion.id] === option
                                                     ? 'border-brand-red bg-brand-red text-white'
                                                     : 'border-gray-300 text-gray-500 bg-gray-50 group-hover:border-gray-400'
                                                     }`}>
@@ -272,15 +228,16 @@ export function QuizRunner({ event, questions }: QuizRunnerProps) {
                                                     )}
                                                 </div>
                                                 <span className={`font-medium text-base leading-snug ${answers[currentQuestion.id] === option ? 'text-brand-navy' : 'text-gray-700'}`}>
-                                                    {option}
+                                                    {currentQuestion.type === 'boolean' ? (option === 'true' ? 'True' : 'False') : option}
                                                 </span>
-                                            </button>
+                                            </label>
                                         ))}
-                                    </div>
+                                    </fieldset>
                                 )}
 
                                 {currentQuestion?.type === 'text' && (
                                     <textarea
+                                        aria-labelledby="quiz-question"
                                         className="w-full p-4 rounded-xl border-2 border-gray-100 focus:border-brand-red focus:ring-0 min-h-[150px] resize-none"
                                         placeholder="Type your answer here..."
                                         value={answers[currentQuestion.id] || ''}
@@ -289,7 +246,7 @@ export function QuizRunner({ event, questions }: QuizRunnerProps) {
                                 )}
                             </div>
 
-                            <div className="mt-16 mb-2 flex justify-between items-center">
+                            <div className="mt-10 mb-2 flex flex-wrap gap-3 justify-between items-center">
                                 <Button
                                     onClick={handleBack}
                                     variant="ghost"
@@ -300,7 +257,7 @@ export function QuizRunner({ event, questions }: QuizRunnerProps) {
                                 </Button>
                                 <Button
                                     onClick={handleNext}
-                                    disabled={!answers[currentQuestion?.id]}
+                                    disabled={isSubmitting || !answers[currentQuestion?.id]?.trim()}
                                     className="bg-brand-navy hover:bg-brand-navy/90 text-white px-8 text-lg cursor-pointer rounded-xl"
                                 >
                                     {step === questions.length ? 'Submit Quiz' : 'Next Question'}
@@ -313,9 +270,4 @@ export function QuizRunner({ event, questions }: QuizRunnerProps) {
             </AnimatePresence>
         </div>
     );
-}
-
-// Helper specific to this component just in case
-function getFieldValue(details: Record<string, string>, key: string) {
-    return details[key] || '';
 }

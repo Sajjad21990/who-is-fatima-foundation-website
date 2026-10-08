@@ -6,6 +6,19 @@ import { useState } from 'react';
 import { getAllEventSubmissions } from '@/app/actions/admin';
 import { format } from 'date-fns';
 
+interface CsvSubmission {
+    id: string;
+    timestamp?: string;
+    userDetails?: {
+        name?: string;
+        email?: string;
+        phone?: string;
+        age?: string | number;
+        location?: string;
+    };
+    score?: number;
+}
+
 interface DownloadCsvButtonProps {
     slug: string;
 }
@@ -16,7 +29,7 @@ export function DownloadCsvButton({ slug }: DownloadCsvButtonProps) {
     const handleDownload = async () => {
         try {
             setIsLoading(true);
-            const submissions = await getAllEventSubmissions(slug);
+            const submissions = await getAllEventSubmissions(slug) as CsvSubmission[];
 
             if (!submissions || submissions.length === 0) {
                 alert('No submissions found to download.');
@@ -36,7 +49,7 @@ export function DownloadCsvButton({ slug }: DownloadCsvButtonProps) {
             ];
 
             // Map data to rows
-            const rows = submissions.map((sub: any) => {
+            const rows = submissions.map((sub) => {
                 const user = sub.userDetails || {};
                 return [
                     sub.id,
@@ -66,6 +79,7 @@ export function DownloadCsvButton({ slug }: DownloadCsvButtonProps) {
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
+            URL.revokeObjectURL(url);
         } catch (error) {
             console.error('Error downloading CSV:', error);
             alert('Failed to download CSV. Please try again.');

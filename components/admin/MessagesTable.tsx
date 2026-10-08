@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import type { ContactMessage } from './MessageDetailView';
 import Link from 'next/link';
 import {
     Table,
@@ -11,7 +11,7 @@ import {
     TableRow
 } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
-import { Mail, ArrowRight, User, Clock, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, Clock, ChevronLeft, ChevronRight } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 
@@ -20,7 +20,7 @@ export default function MessagesTable({
     hasMore,
     nextId
 }: {
-    messages: any[],
+    messages: ContactMessage[],
     hasMore: boolean,
     nextId: string | null
 }) {

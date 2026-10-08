@@ -1,5 +1,6 @@
 import { HandHeart, CheckCircle2 } from "lucide-react";
 import { VolunteerForm } from "@/components/VolunteerForm";
+import Image from "next/image";
 import { volunteers } from "@/lib/config/volunteers";
 
 export const metadata = {
@@ -11,7 +12,7 @@ export default function VolunteerPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="py-20 bg-gradient-to-r from-brand-red to-brand-coral text-white relative overflow-hidden">
+      <section className="py-20 bg-gradient-to-r from-brand-red-dark to-brand-coral-dark text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-10 left-10 w-32 h-32 border-4 border-white rounded-full"></div>
           <div className="absolute bottom-10 right-10 w-40 h-40 border-4 border-white rounded-full"></div>
@@ -50,6 +51,11 @@ export default function VolunteerPage() {
                   </li>
                 ))}
               </ul>
+              <div className="rounded-2xl bg-brand-cream p-6 space-y-3 text-brand-blue">
+                <h3 className="text-xl font-semibold text-brand-navy">Where and how to help</h3>
+                <p>Our centers are in Malwani, Mira Road, and Jogipura. Tell us your skills and preferred location in your application. Our team can discuss availability and a suitable role with you.</p>
+                <p>For questions before applying, <a href="tel:+919920111072" className="underline underline-offset-4">call +91 99201 11072</a> or <a href="mailto:admin@whoisfatima.org" className="underline underline-offset-4 break-all">email our team</a>.</p>
+              </div>
             </div>
 
             {/* Volunteer Form */}
@@ -74,7 +80,7 @@ export default function VolunteerPage() {
                 {/* Avatar Container */}
                 <div className="w-28 h-28 sm:w-40 sm:h-40 bg-white rounded-2xl flex items-center justify-center overflow-hidden mx-auto shadow-md border border-gray-100">
                   {volunteer.avatar ? (
-                    <img src={volunteer.avatar} alt={volunteer.name} className="w-14 h-14 sm:w-20 sm:h-20 object-contain" />
+                    <Image src={volunteer.avatar} alt={volunteer.name} width={80} height={80} className="w-14 h-14 sm:w-20 sm:h-20 object-contain" />
                   ) : (
                     <span className="text-4xl font-bold text-brand-navy">{volunteer.initial}</span>
                   )}
@@ -90,7 +96,7 @@ export default function VolunteerPage() {
           </div>
 
           {/* Icon Attributions */}
-          <p className="mt-12 text-xs text-gray-400">
+          <p className="mt-12 text-xs text-gray-600">
             Icons by{" "}
             <a href="https://www.flaticon.com/free-icons/influencer" className="hover:text-brand-blue/50" target="_blank" rel="noopener noreferrer">srip</a>
             {" & "}

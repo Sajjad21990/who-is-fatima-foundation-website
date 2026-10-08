@@ -2,7 +2,7 @@ import { adminDb } from '@/lib/firebase-admin';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, Users } from 'lucide-react';
-import VolunteerDetailView from '@/components/admin/VolunteerDetailView';
+import VolunteerDetailView, { type VolunteerApplication } from '@/components/admin/VolunteerDetailView';
 
 export default async function VolunteerDetailsPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
@@ -13,7 +13,7 @@ export default async function VolunteerDetailsPage({ params }: { params: Promise
         notFound();
     }
 
-    const volunteer = { id: doc.id, ...doc.data() };
+    const volunteer = { id: doc.id, ...doc.data() } as VolunteerApplication;
 
     return (
         <div className="space-y-8">

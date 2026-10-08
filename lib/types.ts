@@ -95,3 +95,12 @@ export interface UserProfile {
   role: 'admin' | 'editor' | 'viewer';
   createdAt: string; // ISO string
 }
+
+/** Public leaderboard view contains a participant name, never contact details. */
+export interface PublicWinner {
+  rank: number;
+  submissionId: string;
+  userDetails: Pick<UserDetails, 'name'>;
+  score: number;
+  totalPoints: number;
+}

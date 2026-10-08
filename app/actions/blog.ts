@@ -44,6 +44,7 @@ export async function createPost(data: Partial<BlogPost>) {
 
         const docRef = await adminDb.collection(COLLECTION).add(newPost);
 
+        revalidatePath('/');
         revalidatePath('/blog');
         revalidatePath('/admin/posts');
 
@@ -74,10 +75,13 @@ export async function updatePost(id: string, data: Partial<BlogPost>) {
             updateData.content = sanitizeBlogHtml(data.content);
         }
 
+        const previous = await adminDb.collection(COLLECTION).doc(id).get();
         await adminDb.collection(COLLECTION).doc(id).update(updateData);
+        if (previous.data()?.slug) revalidatePath(`/blog/${previous.data()!.slug}`);
 
+        revalidatePath('/');
         revalidatePath('/blog');
-        revalidatePath(`/blog/${data.slug}`); // If we knew the old slug, we should revalidate that too.
+        if (data.slug) revalidatePath(`/blog/${data.slug}`);
         revalidatePath('/admin/posts');
 
         return { success: true };
@@ -92,6 +96,7 @@ export async function getRecentPosts(limit: number = 3) {
         const snapshot = await adminDb.collection(COLLECTION)
             .where('isPublished', '==', true)
             .orderBy('createdAt', 'desc')
+            .select('slug', 'title', 'excerpt', 'createdAt', 'author.name', 'coverImage', 'tags')
             .limit(limit)
             .get();
 
@@ -117,7 +122,10 @@ export async function deletePost(id: string) {
     try {
         await requireEditor();
 
+        const previous = await adminDb.collection(COLLECTION).doc(id).get();
         await adminDb.collection(COLLECTION).doc(id).delete();
+        if (previous.data()?.slug) revalidatePath(`/blog/${previous.data()!.slug}`);
+        revalidatePath('/');
         revalidatePath('/blog');
         revalidatePath('/admin/posts');
         return { success: true };

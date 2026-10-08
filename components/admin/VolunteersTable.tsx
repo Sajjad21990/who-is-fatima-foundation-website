@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import type { VolunteerApplication } from './VolunteerDetailView';
 import Link from 'next/link';
 import {
     Table,
@@ -20,7 +20,7 @@ export default function VolunteersTable({
     hasMore,
     nextId
 }: {
-    volunteers: any[],
+    volunteers: VolunteerApplication[],
     hasMore: boolean,
     nextId: string | null
 }) {

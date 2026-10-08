@@ -1,75 +1,67 @@
-'use client';
-
-import { useMemo, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Search, Calendar, User, ArrowRight, FileText } from 'lucide-react';
 import Link from 'next/link';
 import { format } from 'date-fns';
-import type { BlogPost } from '@/lib/blog';
+import type { BlogCard } from '@/lib/blog';
+import { ImageWithFallback } from '@/components/figma/ImageWithFallback';
 import { getOptimizedUrl } from '@/lib/image';
 
 const CATEGORIES = ['All', 'Blog', 'News', 'Event'] as const;
 
-export function BlogList({ posts }: { posts: BlogPost[] }) {
-    const [query, setQuery] = useState('');
-    const [category, setCategory] = useState<(typeof CATEGORIES)[number]>('All');
-
-    const filtered = useMemo(() => {
-        const q = query.trim().toLowerCase();
-        return posts.filter((post) => {
-            const matchesCategory = category === 'All' || post.type === category.toLowerCase();
-            const matchesQuery =
-                !q ||
-                post.title?.toLowerCase().includes(q) ||
-                post.excerpt?.toLowerCase().includes(q);
-            return matchesCategory && matchesQuery;
-        });
-    }, [posts, query, category]);
-
+export function BlogList({ posts, search, category, page, total, pageSize }: { posts: BlogCard[]; search: string; category: string; page: number; total: number; pageSize: number }) {
+    const pageUrl = (targetPage: number, targetCategory = category) => {
+        const params = new URLSearchParams();
+        if (search) params.set('q', search);
+        if (targetCategory) params.set('category', targetCategory);
+        if (targetPage > 1) params.set('page', String(targetPage));
+        return `/blog${params.size ? `?${params}` : ''}`;
+    };
     return (
         <>
             {/* Search and Filter */}
             <div className="flex flex-col md:flex-row gap-6 justify-between items-center mb-16">
-                <div className="relative w-full md:w-96 group">
+                <form action="/blog" method="get" className="relative w-full md:w-96 group flex items-center gap-2">
+                    {category && <input type="hidden" name="category" value={category} />}
                     <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5 group-focus-within:text-brand-red transition-colors pointer-events-none" />
                     <Input
                         placeholder="Search articles..."
-                        value={query}
-                        onChange={(e) => setQuery(e.target.value)}
+                        name="q"
+                        defaultValue={search}
+                        maxLength={200}
                         aria-label="Search articles"
                         className="pl-14 h-12 border-gray-200 focus:border-brand-red focus:ring-brand-red rounded-full shadow-sm hover:shadow-md transition-shadow bg-white text-base"
                     />
-                </div>
+                    <Button type="submit" className="bg-brand-navy hover:bg-brand-navy/90 rounded-full">Search</Button>
+                </form>
                 <div className="flex gap-3 overflow-x-auto pb-4 md:pb-0 w-full md:w-auto no-scrollbar">
                     {CATEGORIES.map((cat) => (
                         <Button
+                            asChild
                             key={cat}
-                            onClick={() => setCategory(cat)}
-                            variant={cat === category ? 'default' : 'outline'}
-                            className={`whitespace-nowrap rounded-full px-6 h-10 transition-all ${cat === category
+                            variant={(cat === 'All' ? !category : cat.toLowerCase() === category) ? 'default' : 'outline'}
+                            className={`whitespace-nowrap rounded-full px-6 h-10 transition-all ${(cat === 'All' ? !category : cat.toLowerCase() === category)
                                 ? 'bg-brand-red hover:bg-brand-red/90 shadow-md hover:shadow-lg'
                                 : 'text-brand-navy border-gray-200 hover:border-brand-red hover:text-brand-red bg-white hover:bg-red-50'
                                 }`}
                         >
-                            {cat}
+                            <Link href={pageUrl(1, cat === 'All' ? '' : cat.toLowerCase())} aria-current={(cat === 'All' ? !category : cat.toLowerCase() === category) ? 'page' : undefined}>{cat}</Link>
                         </Button>
                     ))}
                 </div>
             </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {filtered.length === 0 ? (
+                {posts.length === 0 ? (
                     <div className="col-span-full text-center py-12 text-gray-500">
-                        {posts.length === 0 ? 'No posts published yet. Check back soon!' : 'No articles match your search.'}
+                        {search || category ? 'No articles match your search.' : 'No posts published yet. Check back soon!'}
                     </div>
                 ) : (
-                    filtered.map((post) => (
+                    posts.map((post) => (
                         <article key={post.id} className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group flex flex-col h-full transform hover:-translate-y-1">
                             <div className="relative h-56 overflow-hidden bg-gray-100">
                                 {post.coverImage ? (
-                                    // eslint-disable-next-line @next/next/no-img-element
-                                    <img
+                                    <ImageWithFallback
                                         src={getOptimizedUrl(post.coverImage, { width: 800, height: 448 })}
                                         alt={post.title}
                                         loading="lazy"
@@ -115,17 +107,22 @@ export function BlogList({ posts }: { posts: BlogPost[] }) {
                                     {post.excerpt || 'Click to read more...'}
                                 </p>
 
-                                <Link href={`/blog/${post.slug}`} className="mt-auto">
-                                    <Button variant="link" className="p-0 h-auto text-brand-red hover:text-brand-navy font-bold group/btn text-base">
+                                <Button asChild variant="link" className="p-0 h-auto text-brand-red hover:text-brand-navy font-bold group/btn text-base"><Link href={`/blog/${post.slug}`} className="mt-auto">
                                         {post.postFormat === 'pdf' ? 'View PDF' : 'Read Article'}
                                         <ArrowRight className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 transition-transform" />
-                                    </Button>
-                                </Link>
+                                    </Link></Button>
                             </div>
                         </article>
                     ))
                 )}
             </div>
+            {total > 0 && (
+                <nav aria-label="Article pages" className="mt-12 flex flex-wrap items-center justify-center gap-4">
+                    {page > 1 && <Button variant="outline" asChild><Link href={pageUrl(page - 1)}>Previous</Link></Button>}
+                    <p className="text-sm text-brand-navy">Page {page} of {Math.ceil(total / pageSize)} · {total} articles</p>
+                    {page * pageSize < total && <Button variant="outline" asChild><Link href={pageUrl(page + 1)}>Next</Link></Button>}
+                </nav>
+            )}
         </>
     );
 }

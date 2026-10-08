@@ -19,15 +19,14 @@ export default async function SubmissionDetailsPage({ params }: { params: Promis
         notFound();
     }
 
-    const submission = submissionData as any;
+    const submission = submissionData;
     const event = await getEventBySlug(submission.slug, true);
 
     if (!event) {
         return <div>Event data not found for slug: {submission.slug}</div>;
     }
 
-    // Cast to any to access quiz-specific fields without strict type guards for now
-    const questions = (event.content as any).questions || [];
+    const questions = event.type === 'quiz' ? event.content.questions : [];
 
     return (
         <div className="space-y-8">
@@ -48,7 +47,7 @@ export default async function SubmissionDetailsPage({ params }: { params: Promis
                         </div>
 
                         <div className="space-y-6">
-                            {questions.map((question: any, index: number) => {
+                            {questions.map((question, index) => {
                                 const userAnswer = submission.answers?.[question.id];
                                 let isCorrect = false;
                                 let correctAnswerText = '';
@@ -67,11 +66,14 @@ export default async function SubmissionDetailsPage({ params }: { params: Promis
                                 } else if (question.type === 'boolean') {
                                     isCorrect = String(question.correctAnswer) === userAnswer;
                                     correctAnswerText = String(question.correctAnswer);
-                                } else if (question.type === 'text' || question.autoGrade) {
-                                    // For text/autoGrade, we consider it correct if answered (based on our scoring logic update)
-                                    // Or strictly speaking, we might not want to mark it red/green if it's subjective, 
-                                    // but since we awarded points for it, we can visually indicate it as "accepted".
-                                    isCorrect = !!userAnswer;
+                                } else if (question.type === 'text') {
+                                    if (question.correctAnswer) {
+                                        const normalize = (value: string) => value.trim().toLowerCase().replace(/\s+/g, ' ');
+                                        correctAnswerText = question.correctAnswer;
+                                        isCorrect = normalize(userAnswer ?? '') === normalize(question.correctAnswer);
+                                    } else {
+                                        isCorrect = Boolean((question as { autoGrade?: boolean }).autoGrade && userAnswer?.trim());
+                                    }
                                 }
 
                                 return (
@@ -101,7 +103,7 @@ export default async function SubmissionDetailsPage({ params }: { params: Promis
                                                         </p>
                                                     </div>
 
-                                                    {!isCorrect && question.type !== 'text' && !question.autoGrade && (
+                                                    {!isCorrect && question.type !== 'text' && (
                                                         <div className="mt-2 pt-2 border-t border-black/5">
                                                             <span className="text-xs text-gray-400 block mb-0.5">Correct Answer</span>
                                                             <p className="font-medium text-brand-navy">
@@ -171,7 +173,7 @@ export default async function SubmissionDetailsPage({ params }: { params: Promis
                             {/* Timeline line */}
                             <div className="absolute left-[11px] top-2 bottom-2 w-px bg-gray-200" />
 
-                            {auditLogs.map((log: any) => (
+                            {auditLogs.map((log) => (
                                 <div key={log.id} className="relative pl-6 text-sm">
                                     <div className="absolute left-0 top-1.5 w-6 h-6 bg-white rounded-full border-2 border-gray-200 flex items-center justify-center">
                                         <div className="w-2 h-2 bg-gray-400 rounded-full" />

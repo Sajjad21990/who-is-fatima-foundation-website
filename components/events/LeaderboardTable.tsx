@@ -5,10 +5,11 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import SearchInput from '@/components/ui/SearchInput';
 import AnswerVerificationModal from './AnswerVerificationModal';
+import type { PublicWinner } from '@/lib/types';
 import { Eye } from 'lucide-react';
 
 interface LeaderboardTableProps {
-    winners: any[];
+    winners: PublicWinner[];
 }
 
 export default function LeaderboardTable({ winners }: LeaderboardTableProps) {
@@ -47,7 +48,7 @@ export default function LeaderboardTable({ winners }: LeaderboardTableProps) {
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-gray-100">
-                                {filteredWinners.map((winner: any) => (
+                                {filteredWinners.map((winner) => (
                                     <tr key={winner.submissionId} className="hover:bg-gray-50 transition-colors">
                                         <td className="px-3 py-3 md:px-6 md:py-4 text-gray-900 font-medium">#{winner.rank}</td>
                                         <td className="px-3 py-3 md:px-6 md:py-4 text-gray-600">

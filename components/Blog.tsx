@@ -65,20 +65,18 @@ export async function Blog() {
                   </div>
                   <div className="flex items-center gap-1">
                     <Calendar className="w-4 h-4" />
-                    <span>{new Date(post.date).toLocaleDateString()}</span>
+                    <span>{new Date(post.date).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric' })}</span>
                   </div>
                 </div>
 
                 {/* Read More */}
-                <Link href={`/blog/${post.slug}`}>
-                  <Button
+                <Button asChild
                     variant="ghost"
                     className="text-brand-red hover:text-brand-red hover:bg-brand-cream p-0 h-auto gap-1 mt-4"
-                  >
+                  ><Link href={`/blog/${post.slug}`}>
                     Read More
                     <ArrowRight className="w-4 h-4" />
-                  </Button>
-                </Link>
+                  </Link></Button>
               </div>
             </article>
           ))}
@@ -86,14 +84,12 @@ export async function Blog() {
 
         {/* View All Button */}
         <div className="text-center mt-12">
-          <Link href="/blog">
-            <Button
+          <Button asChild
               variant="outline"
               className="border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white px-8"
-            >
+            ><Link href="/blog">
               View All Articles
-            </Button>
-          </Link>
+            </Link></Button>
         </div>
       </div>
     </section>

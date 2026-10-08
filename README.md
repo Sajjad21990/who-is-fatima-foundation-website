@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Who is Fatima Foundation
 
-## Getting Started
+Next.js website with public projects, donations, volunteer/contact forms, a blog,
+events, and a Firebase-backed staff dashboard.
 
-First, run the development server:
+## Local development
 
-```bash
+Use Node.js 22 or newer, then run:
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. The Storage bucket's existing CORS configuration
+allows this hostname; `127.0.0.1` is a different origin and cannot load PDFs until
+that origin is added to the bucket's CORS settings. `cors.json` records the
+current intended origins.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Copy `.env.example` to `.env.local` and fill in the Firebase web app configuration
+from Firebase Console or `firebase apps:sdkconfig WEB <APP_ID> --project <PROJECT_ID>`.
+The current checkout's `.env.local` has been reconstructed from the registered
+web app and the supplied Admin key; it is ignored by Git.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Firebase Admin credentials are chosen in this order:
 
-## Learn More
+1. `FIREBASE_ADMIN_PROJECT_ID`, `FIREBASE_ADMIN_CLIENT_EMAIL`, and
+   `FIREBASE_ADMIN_PRIVATE_KEY` environment variables.
+2. The ignored `firebase-admin-service-account.json` in the project root.
+3. Application Default Credentials (for a Google-managed runtime such as App Hosting).
 
-To learn more about Next.js, take a look at the following resources:
+Never commit either local credential file. Browser variables begin with
+`NEXT_PUBLIC_`; the Admin private key must remain server-only. The optional
+`NEXT_PUBLIC_IMAGEKIT_URL` enables ImageKit transforms; Next Image also optimizes
+local and Firebase Storage images without it.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+App Hosting environment values and Secret Manager secrets can only be recovered
+if they exist in the deployed project and the signed-in account has access. The
+original local `.env` file itself is not stored by Firebase. IAM does not provide
+a way to download an existing service-account private key again.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Validation and production preview
 
-## Deploy on Vercel
+```sh
+npm run lint
+npx tsc --noEmit
+npm run build
+npm run start
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Contact and volunteer forms write to the live Firebase project when valid forms
+are submitted. Use a Firebase test project for submission testing. Staff routes
+require Firebase authentication and a role in the project's `users` collection.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Public blog cards use server search and pagination. Search scans projected card
+metadata; a much larger archive should use a search index. Galleries display
+12 items at a time and load videos only when opened.

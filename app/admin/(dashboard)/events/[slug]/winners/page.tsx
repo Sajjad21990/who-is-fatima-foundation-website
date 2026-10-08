@@ -41,7 +41,7 @@ export default async function WinnerSelectionPage({
 
             <WinnerSelectionInterface
                 slug={slug}
-                submissions={submissions}
+                submissions={submissions.map(sub => ({ ...sub, userDetails: { ...sub.userDetails }, score: sub.score ?? 0 }))}
                 existingWinners={existingWinnersData ? existingWinnersData.winners : null}
             />
         </div>

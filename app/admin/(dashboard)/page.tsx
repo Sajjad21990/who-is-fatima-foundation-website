@@ -122,7 +122,7 @@ export default async function AdminDashboard() {
                     <h2 className="text-lg font-semibold text-brand-navy">Recent Submissions</h2>
                 </div>
                 <div className="divide-y divide-gray-100">
-                    {stats.recentSubmissions.map((sub: any) => (
+                    {stats.recentSubmissions.map((sub) => (
                         <div key={sub.id} className="p-4 flex items-center justify-between hover:bg-gray-50">
                             <div className="flex items-start gap-4">
                                 <div className="bg-gray-100 p-2 rounded-full">

@@ -3,9 +3,14 @@
 import { adminDb } from '@/lib/firebase-admin';
 import { getEvents, loadRawEvent } from '@/lib/events';
 import { gradeQuiz } from '@/lib/grade';
-import { QuizEvent } from '@/lib/types';
+import { QuizEvent, Submission, UserProfile } from '@/lib/types';
+
+export type StoredSubmission = Submission & { id: string; slug: string; userDetails: Submission['userDetails'] & { dob?: string } };
+export interface SubmissionAuditLog { id: string; timestamp: string; oldScore?: number; newScore?: number; performedBy?: string; }
 import { requireStaff, requireEditor, requireAdmin } from '@/lib/auth';
 import { revalidatePath } from 'next/cache';
+import type { ContactMessage } from '@/components/admin/MessageDetailView';
+import type { VolunteerApplication } from '@/components/admin/VolunteerDetailView';
 
 function errorMessage(error: unknown): string {
     return error instanceof Error ? error.message : 'Something went wrong';
@@ -16,7 +21,7 @@ export interface DashboardStats {
     totalSubmissions: number;
     totalVolunteers: number;
     totalMessages: number;
-    recentSubmissions: Record<string, unknown>[];
+    recentSubmissions: StoredSubmission[];
 }
 
 export async function getDashboardStats(): Promise<DashboardStats> {
@@ -28,7 +33,7 @@ export async function getDashboardStats(): Promise<DashboardStats> {
             getEvents(),
             adminDb.collection('quiz_submissions').count().get(),
             adminDb.collection('volunteer_applications').count().get(),
-            adminDb.collection('contact_messages').count().get(),
+            adminDb.collection('contact_submissions').count().get(),
             adminDb.collection('quiz_submissions').orderBy('timestamp', 'desc').limit(5).get(),
         ]);
 
@@ -42,7 +47,7 @@ export async function getDashboardStats(): Promise<DashboardStats> {
             totalSubmissions: submissionsSnapshot.data().count,
             totalVolunteers: volunteersSnapshot.data().count,
             totalMessages: messagesSnapshot.data().count,
-            recentSubmissions
+            recentSubmissions: recentSubmissions as StoredSubmission[]
         };
     } catch (error) {
         console.error('Error fetching dashboard stats:', error);
@@ -80,7 +85,7 @@ export async function getSubmissionCounts(): Promise<Record<string, number>> {
     }
 }
 
-export async function getEventSubmissions(slug: string, limit: number = 20, afterId?: string) {
+export async function getEventSubmissions(slug: string, limit: number = 20, afterId?: string): Promise<{ items: StoredSubmission[]; nextId: string | null; hasMore: boolean }> {
     try {
         await requireStaff();
 
@@ -105,14 +110,14 @@ export async function getEventSubmissions(slug: string, limit: number = 20, afte
         const items = hasMore ? results.slice(0, limit) : results;
         const nextId = hasMore ? items[items.length - 1].id : null;
 
-        return { items, nextId, hasMore };
+        return { items: items as StoredSubmission[], nextId, hasMore };
     } catch (error) {
         console.error('Error fetching event submissions:', error);
         return { items: [], nextId: null, hasMore: false };
     }
 }
 
-export async function searchEventSubmissions(slug: string, query: string, limit: number = 20) {
+export async function searchEventSubmissions(slug: string, query: string, limit: number = 20): Promise<{ items: StoredSubmission[]; nextId: string | null; hasMore: boolean }> {
     try {
         await requireStaff();
 
@@ -126,7 +131,7 @@ export async function searchEventSubmissions(slug: string, query: string, limit:
         const allSubmissions = snapshot.docs.map(doc => ({
             id: doc.id,
             ...doc.data()
-        })) as Array<{ id: string; userDetails?: { name?: string } }>;
+        })) as StoredSubmission[];
 
         const lowerQuery = query.toLowerCase();
 
@@ -146,7 +151,7 @@ export async function searchEventSubmissions(slug: string, query: string, limit:
     }
 }
 
-export async function getAllEventSubmissions(slug: string) {
+export async function getAllEventSubmissions(slug: string): Promise<StoredSubmission[]> {
     try {
         await requireStaff();
 
@@ -158,20 +163,20 @@ export async function getAllEventSubmissions(slug: string) {
         return snapshot.docs.map(doc => ({
             id: doc.id,
             ...doc.data()
-        }));
+        }) as StoredSubmission);
     } catch (error) {
         console.error('Error fetching all event submissions:', error);
         return [];
     }
 }
 
-export async function getSubmission(id: string) {
+export async function getSubmission(id: string): Promise<StoredSubmission | null> {
     try {
         await requireStaff();
 
         const doc = await adminDb.collection('quiz_submissions').doc(id).get();
         if (!doc.exists) return null;
-        return { id: doc.id, ...doc.data() };
+        return { id: doc.id, ...doc.data() } as StoredSubmission;
     } catch (error) {
         console.error('Error fetching submission:', error);
         return null;
@@ -275,7 +280,7 @@ export async function recalculateEventScores(slug: string) {
     }
 }
 
-export async function getAuditLogs(submissionId: string) {
+export async function getAuditLogs(submissionId: string): Promise<SubmissionAuditLog[]> {
     try {
         await requireStaff();
 
@@ -286,7 +291,7 @@ export async function getAuditLogs(submissionId: string) {
         const logs = snapshot.docs.map(doc => ({
             id: doc.id,
             ...doc.data()
-        })) as Array<{ id: string; timestamp: string }>;
+        })) as SubmissionAuditLog[];
 
         // Sorted in memory to avoid a composite index on a small per-submission set.
         return logs.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
@@ -299,7 +304,7 @@ export async function getAuditLogs(submissionId: string) {
 // User Management
 import { getAuth } from 'firebase-admin/auth';
 
-export async function getUsers() {
+export async function getUsers(): Promise<Array<UserProfile & { id: string }>> {
     try {
         await requireAdmin();
 
@@ -310,7 +315,7 @@ export async function getUsers() {
         return snapshot.docs.map(doc => ({
             id: doc.id,
             ...doc.data()
-        }));
+        }) as UserProfile & { id: string });
     } catch (error) {
         console.error('Error fetching users:', error);
         return [];
@@ -351,7 +356,7 @@ export async function createAdminUser(email: string, password: string, displayNa
 }
 
 // Volunteer Management
-export async function getVolunteers(limit: number = 20, afterId?: string) {
+export async function getVolunteers(limit: number = 20, afterId?: string): Promise<{ items: VolunteerApplication[]; nextId: string | null; hasMore: boolean }> {
     try {
         await requireStaff();
 
@@ -375,7 +380,7 @@ export async function getVolunteers(limit: number = 20, afterId?: string) {
         const items = hasMore ? results.slice(0, limit) : results;
         const nextId = hasMore ? items[items.length - 1].id : null;
 
-        return { items, nextId, hasMore };
+        return { items: items as VolunteerApplication[], nextId, hasMore };
     } catch (error) {
         console.error('Error fetching volunteers:', error);
         return { items: [], nextId: null, hasMore: false };
@@ -398,15 +403,15 @@ export async function updateVolunteerStatus(id: string, status: string) {
 }
 
 // Contact Management
-export async function getContactMessages(limit: number = 20, afterId?: string) {
+export async function getContactMessages(limit: number = 20, afterId?: string): Promise<{ items: ContactMessage[]; nextId: string | null; hasMore: boolean }> {
     try {
         await requireStaff();
 
-        let query = adminDb.collection('contact_messages')
+        let query = adminDb.collection('contact_submissions')
             .orderBy('createdAt', 'desc');
 
         if (afterId) {
-            const startDoc = await adminDb.collection('contact_messages').doc(afterId).get();
+            const startDoc = await adminDb.collection('contact_submissions').doc(afterId).get();
             if (startDoc.exists) {
                 query = query.startAfter(startDoc);
             }
@@ -422,7 +427,7 @@ export async function getContactMessages(limit: number = 20, afterId?: string) {
         const items = hasMore ? results.slice(0, limit) : results;
         const nextId = hasMore ? items[items.length - 1].id : null;
 
-        return { items, nextId, hasMore };
+        return { items: items as ContactMessage[], nextId, hasMore };
     } catch (error) {
         console.error('Error fetching contact messages:', error);
         return { items: [], nextId: null, hasMore: false };
@@ -433,7 +438,7 @@ export async function markMessageRead(id: string) {
     try {
         await requireEditor();
 
-        await adminDb.collection('contact_messages').doc(id).update({
+        await adminDb.collection('contact_submissions').doc(id).update({
             status: 'read',
             readAt: new Date().toISOString()
         });
@@ -531,11 +536,11 @@ export async function resetEventWinners(slug: string) {
 }
 
 // Public: the winners leaderboard is shown on the public results page.
-export async function getEventWinners(slug: string) {
+export async function getEventWinners(slug: string): Promise<{ winners: Winner[]; lockedBy?: string } | null> {
     try {
         const doc = await adminDb.collection('event_winners').doc(slug).get();
         if (!doc.exists) return null;
-        return doc.data();
+        return doc.data() as { winners: Winner[]; lockedBy?: string };
     } catch (error) {
         console.error('Error fetching event winners:', error);
         return null;

@@ -15,8 +15,9 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
 
     return (
         <>
+            <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-md focus:bg-brand-navy focus:px-4 focus:py-3 focus:text-white">Skip to main content</a>
             <Header />
-            <main>{children}</main>
+            <main id="main-content" tabIndex={-1} className="scroll-mt-20 focus:outline-none">{children}</main>
             <Footer />
             <FloatingSocials />
         </>

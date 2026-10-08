@@ -74,7 +74,7 @@ export function Testimonials() {
 
                     {/* Quote */}
                     <p className="text-brand-blue italic leading-relaxed">
-                      "{testimonial.quote}"
+                      &ldquo;{testimonial.quote}&rdquo;
                     </p>
 
                     {/* Author */}
@@ -83,6 +83,9 @@ export function Testimonials() {
                         <ImageWithFallback
                           src={testimonial.image}
                           alt={testimonial.name}
+                          sizes="56px"
+                          width={112}
+                          height={112}
                           className="w-full h-full object-cover"
                         />
                       </div>

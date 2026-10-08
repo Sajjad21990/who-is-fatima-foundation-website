@@ -2,12 +2,13 @@
 
 import { Users, Heart, Globe, TrendingUp } from "lucide-react";
 import { useEffect, useState } from "react";
+import { impact } from "@/lib/config/impact";
 
 export function CounterStats() {
   const stats = [
     {
       icon: Users,
-      end: 292,
+      end: impact.studentsEducated,
       label: "Students Educated",
       suffix: "+"
     },
@@ -71,6 +72,10 @@ function Counter({ end, prefix = "", suffix = "" }: { end: number; prefix?: stri
   const [count, setCount] = useState(0);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const frame = requestAnimationFrame(() => setCount(end));
+      return () => cancelAnimationFrame(frame);
+    }
     const duration = 2000;
     const steps = 60;
     const increment = end / steps;
@@ -101,9 +106,12 @@ function Counter({ end, prefix = "", suffix = "" }: { end: number; prefix?: stri
 
   return (
     <span>
-      {prefix}
-      {count >= 1000 ? formatNumber(count) : count}
-      {suffix}
+      <span className="sr-only">{prefix}{formatNumber(end)}{suffix}</span>
+      <span aria-hidden="true">
+        {prefix}
+        {count >= 1000 ? formatNumber(count) : count}
+        {suffix}
+      </span>
     </span>
   );
 }

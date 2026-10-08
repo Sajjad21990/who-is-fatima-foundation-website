@@ -2,12 +2,22 @@
 
 import { useEffect } from 'react';
 import { markMessageRead } from '@/app/actions/admin';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Mail, User, Clock, MessageSquare, ArrowLeft } from 'lucide-react';
 import { format } from 'date-fns';
 import Link from 'next/link';
 
-export default function MessageDetailView({ message }: { message: any }) {
+export interface ContactMessage {
+    id: string;
+    name: string;
+    email: string;
+    subject: string;
+    message: string;
+    createdAt: string;
+    status: string;
+}
+
+export default function MessageDetailView({ message }: { message: ContactMessage }) {
     useEffect(() => {
         if (message.status !== 'read') {
             markMessageRead(message.id);

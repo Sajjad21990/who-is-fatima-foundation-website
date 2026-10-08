@@ -11,16 +11,14 @@ export interface ImageTransform {
 /**
  * Rewrite a Firebase Storage download URL to an ImageKit-optimized URL with
  * on-the-fly resizing and automatic format (WebP/AVIF) negotiation.
- * Falls back to the original URL when ImageKit isn't configured or the URL isn't
- * a Firebase Storage URL.
+ * Returns the original URL when ImageKit isn't configured or the URL isn't
+ * a Firebase Storage URL. Public thumbnails use Next Image for optimization
+ * independently, so ImageKit remains optional.
  */
 export function getOptimizedUrl(url: string, transform?: ImageTransform): string {
     const endpoint = process.env.NEXT_PUBLIC_IMAGEKIT_URL;
 
     if (!endpoint || !url.includes('firebasestorage.googleapis.com')) {
-        if (process.env.NODE_ENV !== 'production' && !endpoint && url.includes('firebasestorage.googleapis.com')) {
-            console.warn('NEXT_PUBLIC_IMAGEKIT_URL is not set — serving unoptimized full-size images.');
-        }
         return url;
     }
 

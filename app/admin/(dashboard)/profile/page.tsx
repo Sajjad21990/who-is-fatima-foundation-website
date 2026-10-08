@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { FirebaseError } from 'firebase/app';
 import { useAuth } from '@/components/auth/AuthProvider';
 import { updatePassword, EmailAuthProvider, reauthenticateWithCredential } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
@@ -55,9 +56,9 @@ export default function AdminProfilePage() {
                 setNewPassword('');
                 setConfirmPassword('');
             }
-        } catch (error: any) {
+        } catch (error: unknown) {
             console.error(error);
-            const errorMessage = error.code === 'auth/wrong-password'
+            const errorMessage = error instanceof FirebaseError && (error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential')
                 ? 'Current password is incorrect'
                 : 'Failed to update password. Please try again.';
             toast.error(errorMessage);

@@ -11,7 +11,16 @@ import {
 } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
-import { formatDistance, format } from 'date-fns';
+import { formatDistance } from 'date-fns';
+import type { StoredSubmission } from '@/app/actions/admin';
+
+type SortKey = 'name' | 'email' | 'score' | 'timestamp';
+type SortConfig = { key: SortKey; direction: 'asc' | 'desc' };
+function SortIcon({ columnKey, sortConfig }: { columnKey: SortKey; sortConfig: SortConfig | null }) {
+    if (sortConfig?.key !== columnKey) return <span className="ml-2 text-gray-300" aria-hidden="true">↕</span>;
+    return <span className="ml-2 text-brand-red" aria-hidden="true">{sortConfig.direction === 'asc' ? '↑' : '↓'}</span>;
+}
+
 import Link from 'next/link';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 
@@ -20,14 +29,14 @@ export default function SubmissionsTable({
     hasMore,
     nextId
 }: {
-    submissions: any[],
+    submissions: StoredSubmission[],
     hasMore: boolean,
     nextId: string | null
 }) {
     const router = useRouter();
     const pathname = usePathname();
     const searchParams = useSearchParams();
-    const [sortConfig, setSortConfig] = useState<{ key: string, direction: 'asc' | 'desc' } | null>(null);
+    const [sortConfig, setSortConfig] = useState<SortConfig | null>(null);
 
     const handleNextPage = () => {
         const params = new URLSearchParams(searchParams.toString());
@@ -43,7 +52,7 @@ export default function SubmissionsTable({
         router.push(`${pathname}?${params.toString()}`);
     };
 
-    const handleSort = (key: string) => {
+    const handleSort = (key: SortKey) => {
         let direction: 'asc' | 'desc' = 'asc';
         if (sortConfig && sortConfig.key === key && sortConfig.direction === 'asc') {
             direction = 'desc';
@@ -54,31 +63,20 @@ export default function SubmissionsTable({
     const sortedSubmissions = [...submissions].sort((a, b) => {
         if (!sortConfig) return 0;
 
-        let aValue = a[sortConfig.key];
-        let bValue = b[sortConfig.key];
-
-        // Handle nested specific keys if needed
-        if (sortConfig.key === 'name') {
-            aValue = a.userDetails?.name || '';
-            bValue = b.userDetails?.name || '';
-        } else if (sortConfig.key === 'email') {
-            aValue = a.userDetails?.email || '';
-            bValue = b.userDetails?.email || '';
-        }
-
-        if (aValue < bValue) {
-            return sortConfig.direction === 'asc' ? -1 : 1;
-        }
-        if (aValue > bValue) {
-            return sortConfig.direction === 'asc' ? 1 : -1;
-        }
-        return 0;
+        const getValue = (submission: StoredSubmission) => {
+            switch (sortConfig.key) {
+                case 'name': return submission.userDetails?.name ?? '';
+                case 'email': return submission.userDetails?.email ?? '';
+                case 'score': return submission.score ?? 0;
+                case 'timestamp': return submission.timestamp ?? '';
+            }
+        };
+        const aValue = getValue(a);
+        const bValue = getValue(b);
+        const result = typeof aValue === 'number' && typeof bValue === 'number'
+            ? aValue - bValue : String(aValue).localeCompare(String(bValue));
+        return sortConfig.direction === 'asc' ? result : -result;
     });
-
-    const SortIcon = ({ columnKey }: { columnKey: string }) => {
-        if (sortConfig?.key !== columnKey) return <span className="ml-2 text-gray-300">↕</span>;
-        return sortConfig.direction === 'asc' ? <span className="ml-2 text-brand-red">↑</span> : <span className="ml-2 text-brand-red">↓</span>;
-    };
 
     return (
         <div className="space-y-4">
@@ -87,22 +85,22 @@ export default function SubmissionsTable({
                     <TableHeader className="bg-gray-50/50">
                         <TableRow>
                             <TableHead className="font-bold text-brand-navy cursor-pointer hover:bg-gray-100 transition-colors" onClick={() => handleSort('name')}>
-                                User Name <SortIcon columnKey="name" />
+                                User Name <SortIcon columnKey="name" sortConfig={sortConfig} />
                             </TableHead>
                             <TableHead className="font-bold text-brand-navy cursor-pointer hover:bg-gray-100 transition-colors hidden md:table-cell" onClick={() => handleSort('email')}>
-                                Contact <SortIcon columnKey="email" />
+                                Contact <SortIcon columnKey="email" sortConfig={sortConfig} />
                             </TableHead>
                             <TableHead className="font-bold text-brand-navy cursor-pointer hover:bg-gray-100 transition-colors" onClick={() => handleSort('score')}>
-                                Score <SortIcon columnKey="score" />
+                                Score <SortIcon columnKey="score" sortConfig={sortConfig} />
                             </TableHead>
                             <TableHead className="font-bold text-brand-navy cursor-pointer hover:bg-gray-100 transition-colors hidden md:table-cell" onClick={() => handleSort('timestamp')}>
-                                Submitted <SortIcon columnKey="timestamp" />
+                                Submitted <SortIcon columnKey="timestamp" sortConfig={sortConfig} />
                             </TableHead>
                             <TableHead className="text-right font-bold text-brand-navy">Actions</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
-                        {sortedSubmissions.map((sub: any) => (
+                        {sortedSubmissions.map((sub) => (
                             <TableRow key={sub.id} className="hover:bg-gray-50/50 transition-colors">
                                 <TableCell className="font-medium">
                                     {sub.userDetails?.name || 'Anonymous'}
@@ -113,8 +111,8 @@ export default function SubmissionsTable({
                                 </TableCell>
                                 <TableCell>
                                     {sub.score !== undefined ? (
-                                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ${(sub.score / sub.totalPoints) >= 0.8 ? 'bg-green-50 text-green-700 border border-green-100' :
-                                            (sub.score / sub.totalPoints) >= 0.5 ? 'bg-yellow-50 text-yellow-700 border border-yellow-100' :
+                                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ${(sub.score / (sub.totalPoints || 1)) >= 0.8 ? 'bg-green-50 text-green-700 border border-green-100' :
+                                            (sub.score / (sub.totalPoints || 1)) >= 0.5 ? 'bg-yellow-50 text-yellow-700 border border-yellow-100' :
                                                 'bg-red-50 text-brand-red border border-red-100'
                                             }`}>
                                             {sub.score} / {sub.totalPoints}

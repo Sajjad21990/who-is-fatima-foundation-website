@@ -1,7 +1,8 @@
 import { About as AboutComponent } from "@/components/About";
 import { CounterStats } from "@/components/CounterStats";
 import { VolunteerCTA } from "@/components/VolunteerCTA";
-import { Target, Eye, Users, BookOpen } from "lucide-react";
+import Image from "next/image";
+import { Target, Eye } from "lucide-react";
 
 export const metadata = {
   title: "About Us",
@@ -69,7 +70,10 @@ export default function AboutPage() {
             {/* Anwar Merchant */}
             <div className="bg-gray-50 rounded-3xl overflow-hidden border border-gray-100 hover:shadow-lg transition-all duration-300">
               <div className="p-8 flex justify-center bg-white border-b border-gray-100">
-                <img
+                <Image
+                  width={192}
+                  height={192}
+                  sizes="(max-width: 639px) 144px, 192px"
                   src="/images/team/anwar-merchant.png"
                   alt="Mr. Anwar Merchant"
                   className="rounded-full object-cover object-top shadow-lg border-4 border-white w-36 h-36 sm:w-48 sm:h-48"
@@ -110,7 +114,10 @@ export default function AboutPage() {
             {/* Abrar Husain Syed */}
             <div className="bg-gray-50 rounded-3xl overflow-hidden border border-gray-100 hover:shadow-lg transition-all duration-300">
               <div className="p-8 flex justify-center bg-white border-b border-gray-100">
-                <img
+                <Image
+                  width={192}
+                  height={192}
+                  sizes="(max-width: 639px) 144px, 192px"
                   src="/images/team/abrar.jpg"
                   alt="Mr. Abrar Husain Syed"
                   className="rounded-full object-cover object-top shadow-lg border-4 border-white w-36 h-36 sm:w-48 sm:h-48"
@@ -131,15 +138,15 @@ export default function AboutPage() {
                     <h4 className="font-semibold text-brand-navy mb-2 uppercase tracking-wide text-xs">Key Roles</h4>
                     <ul className="space-y-1 list-disc pl-4 marker:text-brand-red">
                       <li>Gen. Secretary – Mumbai Suburban Social Welfare Committee</li>
-                      <li>Founder & CEO – Prof Sompson's Teacher Training Institute</li>
+                      <li>Founder & CEO – Prof Sompson&apos;s Teacher Training Institute</li>
                       <li>Founder – Who is Fatima S.A. Foundation</li>
                     </ul>
                   </div>
 
                   <div>
                     <h4 className="font-semibold text-brand-navy mb-2 uppercase tracking-wide text-xs">Visionary Projects</h4>
-                    <p className="mb-2">Founder of "Super-20" Mission (Competitive exam prep) at Baqariya & Haidery Jama Masjid.</p>
-                    <p>Aiming to establish Hazrat Fatima Women's University.</p>
+                    <p className="mb-2">Founder of &quot;Super-20&quot; Mission (Competitive exam prep) at Baqariya & Haidery Jama Masjid.</p>
+                    <p>Aiming to establish Hazrat Fatima Women&apos;s University.</p>
                   </div>
 
                   <div>

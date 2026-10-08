@@ -12,17 +12,17 @@ export function About() {
     {
       icon: Users,
       title: "Volunteer Network",
-      description: "Join thousands of volunteers worldwide making a real difference in people's lives every day."
+      description: "Share your skills in teaching, computer education, workshops, and community events."
     },
     {
       icon: Target,
       title: "Clear Mission",
-      description: "Our transparent approach ensures every donation reaches those who need it most."
+      description: "We focus on education and skill development through our centers and school."
     },
     {
       icon: Award,
-      title: "Proven Impact",
-      description: "Over 15 years of experience delivering measurable results and positive change."
+      title: "Education Centers",
+      description: "Our education programs serve communities in Malad, Mira Road, and Jogipura."
     }
   ];
 

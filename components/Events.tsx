@@ -104,7 +104,7 @@ export function Events() {
         {/* View All Button */}
         <div className="text-center mt-12">
           <Button
-            className="bg-gradient-to-r from-brand-red to-brand-coral text-white hover:opacity-90 px-8"
+            className="bg-brand-red-dark text-white hover:bg-brand-navy px-8"
           >
             View All Events
           </Button>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { FirebaseError } from 'firebase/app';
 import { signInWithEmailAndPassword, signOut } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { useRouter } from 'next/navigation';
@@ -40,9 +41,9 @@ export default function AdminLoginPage() {
             toast.success('Login successful');
             // Full navigation so the server layout picks up the new session cookie.
             window.location.assign('/admin');
-        } catch (error: any) {
+        } catch (error: unknown) {
             console.error(error);
-            const errorMessage = error.code === 'auth/invalid-credential'
+            const errorMessage = error instanceof FirebaseError && error.code === 'auth/invalid-credential'
                 ? 'Invalid email or password'
                 : 'Failed to login. Please try again.';
             toast.error(errorMessage);

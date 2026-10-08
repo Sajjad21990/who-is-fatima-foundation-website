@@ -3,6 +3,7 @@ import { Progress } from "@/components/ui/progress";
 import { ImageWithFallback } from "@/components/figma/ImageWithFallback";
 import { ArrowRight, GraduationCap, BookOpen, Gift, Users } from "lucide-react";
 import Link from "next/link";
+import { illustrations } from "@/lib/config/illustrations";
 
 export function Causes() {
   const causes = [
@@ -10,13 +11,13 @@ export function Causes() {
       title: "Sakina Education & Research Center",
       category: "Skill Development",
       description: "Providing modern education and skill development within the Shia community. Located inside Shia Jama Masjids.",
-      image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=1080&auto=format&fit=crop",
+      image: illustrations.malwani,
     },
     {
       title: "Edulight Global School",
       category: "Formal Education",
       description: "Giving children in rural areas access to structured education. Affiliated with Delhi Board.",
-      image: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?q=80&w=1080&auto=format&fit=crop",
+      image: illustrations.school,
     }
   ];
 
@@ -113,7 +114,7 @@ export function Causes() {
                   <div className="absolute inset-6 rounded-full border-2 border-white/5" />
 
                   {/* Center circle */}
-                  <div className="absolute inset-12 bg-gradient-to-br from-brand-red to-brand-coral rounded-full flex flex-col items-center justify-center shadow-xl shadow-brand-red/20">
+                  <div className="absolute inset-12 bg-gradient-to-br from-brand-red-dark to-brand-coral-dark rounded-full flex flex-col items-center justify-center shadow-xl shadow-brand-red/20">
                     <span className="text-6xl lg:text-7xl font-black text-white">20</span>
                     <span className="text-white/90 font-medium text-sm tracking-wider uppercase mt-1">Scholars</span>
                   </div>
@@ -143,8 +144,8 @@ export function Causes() {
               {/* Image */}
               <div className="relative overflow-hidden h-56">
                 <ImageWithFallback
-                  src={cause.image}
-                  alt={cause.title}
+                  src={cause.image.src}
+                  alt={cause.image.alt}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 />
                 <div className="absolute top-4 left-4">
@@ -167,6 +168,7 @@ export function Causes() {
         </div>
 
         {/* View All Button */}
+        <p className="mt-6 text-center text-sm text-brand-blue">Project images are AI-generated illustrations of our education programmes.</p>
         <div className="text-center mt-12">
           <Link href="/projects">
             <Button

@@ -6,23 +6,22 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { AlertCircle, CheckCircle2, Dice5, Lock, Save, Trophy } from 'lucide-react';
 import { toast } from 'sonner';
 import confetti from 'canvas-confetti';
-import { saveEventWinners, resetEventWinners } from '@/app/actions/admin';
+import { saveEventWinners, resetEventWinners, type Winner } from '@/app/actions/admin';
 import Podium from '@/components/ui/Podium';
 import SearchInput from '@/components/ui/SearchInput';
 import { cn } from '@/components/ui/utils';
 import { useRouter } from 'next/navigation';
 
-interface Winner {
-    rank: number;
-    submissionId: string;
-    userDetails: any;
+export interface WinnerSubmission {
+    id: string;
+    userDetails: Record<string, unknown>;
     score: number;
-    totalPoints: number;
+    totalPoints?: number;
 }
 
 interface WinnerSelectionInterfaceProps {
     slug: string;
-    submissions: any[];
+    submissions: WinnerSubmission[];
     existingWinners: Winner[] | null;
 }
 
@@ -33,18 +32,6 @@ export default function WinnerSelectionInterface({ slug, submissions, existingWi
     const [isSaving, setIsSaving] = useState(false);
     const [drawInProgress, setDrawInProgress] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
-
-    // Initial grouping of submissions by score
-    const submissionsByScore = useMemo(() => {
-        const sorted = [...submissions].sort((a, b) => b.score - a.score);
-        const grouped = new Map<number, any[]>();
-        sorted.forEach(sub => {
-            const list = grouped.get(sub.score) || [];
-            list.push(sub);
-            grouped.set(sub.score, list);
-        });
-        return grouped;
-    }, [submissions]);
 
     // Group submissions by score for statistics
     const scoreDistribution = useMemo(() => {
@@ -103,9 +90,6 @@ export default function WinnerSelectionInterface({ slug, submissions, existingWi
             .sort((a, b) => b.score - a.score);
     }, [submissions, winners]);
 
-    // The top remaining score (this variable is no longer directly used for candidate selection)
-    const topRemainingScore = availableSubmissions.length > 0 ? availableSubmissions[0].score : -1;
-
     const handleLuckyDraw = async () => {
         if (!currentTargetRank || nextRankCandidates.length === 0) return;
 
@@ -117,7 +101,8 @@ export default function WinnerSelectionInterface({ slug, submissions, existingWi
         await new Promise(resolve => setTimeout(resolve, duration));
 
         // Random selection
-        const randomIndex = Math.floor(Math.random() * nextRankCandidates.length);
+        const randomValue = crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
+        const randomIndex = Math.floor(randomValue * nextRankCandidates.length);
         const selected = nextRankCandidates[randomIndex];
 
         const newWinner: Winner = {
@@ -125,7 +110,7 @@ export default function WinnerSelectionInterface({ slug, submissions, existingWi
             submissionId: selected.id,
             userDetails: selected.userDetails,
             score: selected.score,
-            totalPoints: selected.totalPoints
+            totalPoints: selected.totalPoints ?? 0
         };
 
         setWinners(prev => [...prev, newWinner]);
@@ -134,27 +119,23 @@ export default function WinnerSelectionInterface({ slug, submissions, existingWi
         toast.success(`Winner for Rank ${currentTargetRank} selected!`);
     };
 
-    const handleAutoSelect = () => {
-        if (!currentTargetRank || nextRankCandidates.length !== 1) return;
-
-        const selected = nextRankCandidates[0];
-        const newWinner: Winner = {
-            rank: currentTargetRank,
-            submissionId: selected.id,
-            userDetails: selected.userDetails,
-            score: selected.score,
-            totalPoints: selected.totalPoints
-        };
-
-        setWinners(prev => [...prev, newWinner]);
-        toast.success(`Rank ${currentTargetRank} assigned automatically.`);
-    };
-
-    // Auto-select if there's only one candidate for the next rank
+    // Select untied candidates after render, cancelling stale work when the pool changes.
     useEffect(() => {
-        if (!isLocked && currentTargetRank && nextRankCandidates.length === 1 && !drawInProgress) {
-            handleAutoSelect();
-        }
+        if (isLocked || !currentTargetRank || nextRankCandidates.length !== 1 || drawInProgress) return;
+        const selected = nextRankCandidates[0];
+        const timer = setTimeout(() => {
+            const newWinner: Winner = {
+                rank: currentTargetRank,
+                submissionId: selected.id,
+                userDetails: selected.userDetails,
+                score: selected.score,
+                totalPoints: selected.totalPoints ?? 0,
+            };
+            setWinners(previous => previous.some(winner => winner.rank === currentTargetRank || winner.submissionId === selected.id)
+                ? previous : [...previous, newWinner]);
+            toast.success(`Rank ${currentTargetRank} assigned automatically.`);
+        }, 0);
+        return () => clearTimeout(timer);
     }, [currentTargetRank, nextRankCandidates, isLocked, drawInProgress]);
 
     const handleSave = async () => {
@@ -186,7 +167,6 @@ export default function WinnerSelectionInterface({ slug, submissions, existingWi
     };
 
     // Determine what UI to show
-    const showPodium = winners.length >= 3 || (winners.length > 0 && availableSubmissions.length === 0);
     const selectionComplete = winners.length >= 3;
 
     return (
@@ -243,7 +223,7 @@ export default function WinnerSelectionInterface({ slug, submissions, existingWi
                                         <div className="max-h-60 overflow-y-auto space-y-2 border rounded-md p-2 bg-gray-50/50">
                                             {nextRankCandidates.map(candidate => (
                                                 <div key={candidate.id} className="p-2 bg-white rounded shadow-sm border text-sm flex justify-between items-center">
-                                                    <span>{candidate.userDetails.name}</span>
+                                                    <span>{String(candidate.userDetails.name || "Unnamed participant")}</span>
                                                     {/* <span className="text-gray-400 text-xs">{candidate.id.slice(0, 4)}...</span> */}
                                                 </div>
                                             ))}
@@ -318,7 +298,7 @@ export default function WinnerSelectionInterface({ slug, submissions, existingWi
                         <div>
                             <h2 className="text-2xl font-bold text-center text-brand-navy mb-8">🏆 Top Winners</h2>
                             <div className="mb-8">
-                                <Podium winners={winners.filter(w => w.rank <= 3)} />
+                                <Podium winners={winners.filter(w => w.rank <= 3).map(winner => ({ ...winner, userDetails: { ...winner.userDetails, name: String(winner.userDetails.name || "Unnamed participant") } }))} />
                             </div>
                         </div>
                     )}
@@ -354,7 +334,7 @@ export default function WinnerSelectionInterface({ slug, submissions, existingWi
                                                 .filter(w => {
                                                     if (!searchQuery) return true;
                                                     const q = searchQuery.toLowerCase();
-                                                    return w.userDetails.name.toLowerCase().includes(q) ||
+                                                    return String(w.userDetails.name || "").toLowerCase().includes(q) ||
                                                         w.submissionId.toLowerCase().includes(q);
                                                 })
                                                 .sort((a, b) => a.rank - b.rank)
@@ -364,7 +344,7 @@ export default function WinnerSelectionInterface({ slug, submissions, existingWi
                                                             #{winner.rank}
                                                         </td>
                                                         <td className="px-3 py-3 md:px-4 font-medium text-gray-900">
-                                                            {winner.userDetails.name}
+                                                            {String(winner.userDetails.name || "Unnamed participant")}
                                                         </td>
                                                         <td className="px-3 py-3 md:px-4">
                                                             <span className="px-2 py-1 bg-brand-navy text-white rounded text-xs font-bold">
@@ -416,10 +396,10 @@ export default function WinnerSelectionInterface({ slug, submissions, existingWi
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            {winners.sort((a, b) => a.rank - b.rank).map(w => (
+                                            {[...winners].sort((a, b) => a.rank - b.rank).map(w => (
                                                 <tr key={w.submissionId} className="border-t">
                                                     <td className="px-4 py-3">#{w.rank}</td>
-                                                    <td className="px-4 py-3 font-medium">{w.userDetails.name}</td>
+                                                    <td className="px-4 py-3 font-medium">{String(w.userDetails.name || "Unnamed participant")}</td>
                                                     <td className="px-4 py-3">{w.score}</td>
                                                 </tr>
                                             ))}

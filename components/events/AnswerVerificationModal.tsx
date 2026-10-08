@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -21,10 +21,11 @@ export default function AnswerVerificationModal({
     submissionId,
     participantName
 }: AnswerVerificationModalProps) {
+    const phoneId = useId();
     const [phone, setPhone] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState('');
-    const [submissionData, setSubmissionData] = useState<any>(null);
+    const [submissionData, setSubmissionData] = useState<NonNullable<Awaited<ReturnType<typeof verifyAndGetSubmission>>['submission']> & { questions: NonNullable<Awaited<ReturnType<typeof verifyAndGetSubmission>>['questions']> } | null>(null);
 
     const handleVerify = async () => {
         if (!phone.trim()) {
@@ -39,8 +40,8 @@ export default function AnswerVerificationModal({
 
         setIsLoading(false);
 
-        if (result.success) {
-            setSubmissionData(result);
+        if (result.success && result.submission && result.questions) {
+            setSubmissionData({ ...result.submission, questions: result.questions });
         } else {
             setError(result.message || 'Verification failed');
         }
@@ -70,10 +71,14 @@ export default function AnswerVerificationModal({
                         </p>
 
                         <div className="space-y-2">
-                            <label className="text-sm font-medium text-gray-700">Phone Number</label>
+                            <label htmlFor={phoneId} className="text-sm font-medium text-gray-700">Phone Number</label>
                             <Input
+                                id={phoneId}
                                 type="tel"
-                                placeholder="Enter last 4 digits or full number"
+                                autoComplete="tel"
+                                aria-invalid={!!error}
+                                aria-describedby={error ? `${phoneId}-error` : undefined}
+                                placeholder="Enter your full phone number"
                                 value={phone}
                                 onChange={(e) => setPhone(e.target.value)}
                                 onKeyDown={(e) => e.key === 'Enter' && handleVerify()}
@@ -81,7 +86,7 @@ export default function AnswerVerificationModal({
                         </div>
 
                         {error && (
-                            <div className="flex items-center gap-2 text-sm text-red-600 bg-red-50 p-3 rounded-lg">
+                            <div id={`${phoneId}-error`} role="alert" className="flex items-center gap-2 text-sm text-red-600 bg-red-50 p-3 rounded-lg">
                                 <AlertCircle className="w-4 h-4 shrink-0" />
                                 {error}
                             </div>
@@ -105,9 +110,9 @@ export default function AnswerVerificationModal({
                     <div className="flex-1 overflow-hidden">
                         <SubmissionAnswersDisplay
                             questions={submissionData.questions}
-                            answers={submissionData.submission.answers}
-                            score={submissionData.submission.score}
-                            totalPoints={submissionData.submission.totalPoints}
+                            answers={submissionData.answers ?? {}}
+                            score={submissionData.score ?? 0}
+                            totalPoints={submissionData.totalPoints ?? 0}
                         />
                     </div>
                 )}

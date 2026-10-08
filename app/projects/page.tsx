@@ -3,6 +3,8 @@ import { Progress } from "@/components/ui/progress";
 import { ImageWithFallback } from "@/components/figma/ImageWithFallback";
 import { ArrowRight, School, BookOpen, Target, ExternalLink, GraduationCap, Gift, Users } from "lucide-react";
 import Link from "next/link";
+import { impact } from "@/lib/config/impact";
+import { illustrations } from "@/lib/config/illustrations";
 
 export const metadata = {
   title: "Our Projects",
@@ -16,25 +18,25 @@ export default function ProjectsPage() {
       location: "Baqariya Shia Jama Masjid, Malwani, Mumbai",
       description: "Providing modern education and skill development within the Shia community. Located inside Shia Jama Masjids, making education accessible and safe.",
       features: ["Computer Basics", "Web Development", "Digital Literacy"],
-      image: "/images/projects/serc-malwani.png",
+      image: illustrations.malwani,
       category: "Skill Development",
       stats: { label: "Students Completed Courses", value: 50 },
     },
     {
       title: "Sakina Education & Research Center",
       location: "Haidery Shia Jama Masjid, Mira Road",
-      description: "Empowering youth with technical skills and career guidance. A hub for learning and growth.",
+      description: `Empowering youth with technical skills and career guidance. Our Haidery centre now serves ${impact.haideryStudents} students.`,
       features: ["Computer Basics", "Web Development Crash Course", "Career Counseling"],
-      image: "/images/projects/serc-miraroad.png",
+      image: illustrations.haidery,
       category: "Skill Development",
-      stats: { label: "Students Completed Courses", value: 90 },
+      stats: { label: "Students Served", value: impact.haideryStudents },
     },
     {
       title: "Sakina Education & Research Center",
       location: "Dargah-e-Alia, Najaf-e-Hind, Jogipura, Bijnor, UP",
       description: "Bringing quality education to rural areas. 94 students have completed basic courses including Computer Basics, MS Office, and Typing.",
       features: ["Computer Basics", "MS Office", "Typing"],
-      image: "/images/hero/hero-3.jpg",
+      image: illustrations.jogipura,
       category: "Skill Development",
       stats: { label: "Students Completed Courses", value: 94 },
     },
@@ -43,7 +45,7 @@ export default function ProjectsPage() {
       location: "Dargah-e-Alia, Najaf-e-Hind, Jogipura, Bijnor, UP",
       description: "Giving children in rural areas access to structured education. Affiliated with Delhi Board, focusing on quality teaching and community values.",
       features: ["Pre-Primary", "Primary", "Recognized Curriculum", "Community Values"],
-      image: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?q=80&w=1080&auto=format&fit=crop",
+      image: illustrations.school,
       category: "Formal Education",
       href: "/projects/edulight-global-academy",
       stats: { label: "Students Enrolled", value: 72 },
@@ -53,7 +55,7 @@ export default function ProjectsPage() {
       location: "Dargah-e-Alia, Najaf-e-Hind, Jogipura, Bijnor, UP",
       description: "Empowering women with vocational skills to achieve financial independence.",
       features: ["Sewing Training", "Design Workshops", "Self-Employment Support"],
-      image: "/images/projects/serc-sewing.png",
+      image: illustrations.sewing,
       category: "Vocational Training",
       stats: { label: "Women Trained", value: 70 },
     }
@@ -65,21 +67,21 @@ export default function ProjectsPage() {
       description: "Establish an SERC at every Shia Jama Masjid in Mumbai to ensure every child has access to computer education.",
       icon: Target,
       location: "Haidery Shia Jama Masjid, Mira Road",
-      image: "/images/hero/hero-3.jpg",
+      image: illustrations.haidery,
     },
     {
       title: "Expand Edulight Global School",
       description: "Expand to primary, secondary and junior college levels (currently pre-primary).",
       icon: School,
       location: "Dargah-e-Alia, Najaf-e-Hind, Jogipura, Bijnor, UP",
-      image: "/images/hero/hero-2.jpg",
+      image: illustrations.school,
     },
     {
       title: "Hazrat Fatima Womens University",
       description: "A dedicated university for women's higher education.",
       icon: BookOpen,
       location: "Dargah-e-Alia, Najaf-e-Hind, Jogipura, Bijnor, UP",
-      image: "/images/hero/hero-1.jpg",
+      image: illustrations.university,
     }
   ];
 
@@ -177,7 +179,7 @@ export default function ProjectsPage() {
                 <div className="relative w-full aspect-square max-w-sm mx-auto">
                   <div className="absolute inset-0 rounded-full border-4 border-dashed border-white/10 animate-[spin_60s_linear_infinite]" />
                   <div className="absolute inset-6 rounded-full border-2 border-white/5" />
-                  <div className="absolute inset-12 bg-gradient-to-br from-brand-red to-brand-coral rounded-full flex flex-col items-center justify-center shadow-xl shadow-brand-red/20">
+                  <div className="absolute inset-12 bg-gradient-to-br from-brand-red-dark to-brand-coral-dark rounded-full flex flex-col items-center justify-center shadow-xl shadow-brand-red/20">
                     <span className="text-6xl lg:text-7xl font-black text-white">20</span>
                     <span className="text-white/90 font-medium text-sm tracking-wider uppercase mt-1">Scholars</span>
                   </div>
@@ -202,6 +204,7 @@ export default function ProjectsPage() {
           <div className="text-center mb-16">
             <span className="text-brand-red font-medium">Current Initiatives</span>
             <h2 className="text-3xl lg:text-4xl text-brand-navy mt-2">Making a Difference Today</h2>
+            <p className="mt-4 text-sm text-brand-blue">Project images are AI-generated illustrations of our programmes.</p>
           </div>
 
           <div className="grid lg:grid-cols-2 gap-8">
@@ -209,8 +212,8 @@ export default function ProjectsPage() {
               <div key={index} className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow group">
                 <div className="relative h-64 overflow-hidden">
                   <ImageWithFallback
-                    src={project.image}
-                    alt={project.title}
+                    src={project.image.src}
+                    alt={project.image.alt}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   />
                   <div className="absolute top-4 left-4">
@@ -262,6 +265,7 @@ export default function ProjectsPage() {
           <div className="text-center mb-16">
             <span className="text-brand-red font-medium">Our Vision</span>
             <h2 className="text-3xl lg:text-4xl text-brand-navy mt-2">Future Plans</h2>
+            <p className="mt-4 text-sm text-brand-blue">Illustrative images show our aspirations for education in India.</p>
           </div>
 
           <div className="grid lg:grid-cols-2 gap-8">
@@ -269,8 +273,8 @@ export default function ProjectsPage() {
               <div key={index} className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow group">
                 <div className="relative h-64 overflow-hidden">
                   <ImageWithFallback
-                    src={project.image}
-                    alt={project.title}
+                    src={project.image.src}
+                    alt={project.image.alt}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   />
                 </div>

@@ -1,4 +1,6 @@
 import { getEventBySlug } from '@/lib/events';
+import type { Winner } from '@/app/actions/admin';
+import type { PublicWinner } from '@/lib/types';
 import { getEventWinners } from '@/app/actions/admin';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -47,10 +49,17 @@ export default async function EventResultsPage({
         );
     }
 
-    const { winners, lockedBy } = winnersData;
+    const { lockedBy } = winnersData;
+    const winners: PublicWinner[] = (winnersData.winners as Winner[]).map(winner => ({
+        rank: winner.rank,
+        submissionId: winner.submissionId,
+        score: winner.score,
+        totalPoints: winner.totalPoints,
+        userDetails: { name: typeof winner.userDetails.name === 'string' ? winner.userDetails.name : 'Participant' },
+    }));
     const isLuckyDraw = lockedBy === 'lucky-draw-script';
-    const top3 = winners.filter((w: any) => w.rank <= 3);
-    const others = winners.filter((w: any) => w.rank > 3).sort((a: any, b: any) => a.rank - b.rank);
+    const top3 = winners.filter((w) => w.rank <= 3);
+    const others = winners.filter((w) => w.rank > 3).sort((a, b) => a.rank - b.rank);
 
     return (
         <div className="container mx-auto px-4 py-12 max-w-5xl">

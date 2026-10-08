@@ -111,3 +111,31 @@ export async function getAllPosts(): Promise<BlogPost[]> {
     return [];
   }
 }
+
+export type BlogCard = Pick<BlogPost, 'id' | 'title' | 'slug' | 'excerpt' | 'coverImage' | 'type' | 'postFormat' | 'createdAt'> & { author?: Pick<BlogPost['author'], 'name'> };
+const CARD_FIELDS = ['title', 'slug', 'excerpt', 'coverImage', 'type', 'postFormat', 'author.name', 'createdAt'];
+
+/** Read only card data: full HTML and attachment metadata stay on the detail page. */
+export async function getPublishedPostPage({ page = 1, search = '', type = '' }: { page?: number; search?: string; type?: string }) {
+  const pageSize = 12;
+  const currentPage = Math.max(1, Math.floor(page));
+  let query = adminDb.collection(COLLECTION).where('isPublished', '==', true).orderBy('createdAt', 'desc');
+  if (['blog', 'news', 'event'].includes(type)) query = query.where('type', '==', type);
+  const cardQuery = query.select(...CARD_FIELDS);
+  const normalizedSearch = search.trim().toLowerCase();
+  // Firestore has no substring-search operator. Search every published card on the
+  // server, instead of silently restricting matches to the first twenty posts.
+  if (normalizedSearch) {
+    const snapshot = await cardQuery.get();
+    const matches = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as BlogCard))
+      .filter(post => `${post.title || ''} ${post.excerpt || ''}`.toLowerCase().includes(normalizedSearch));
+    const total = matches.length;
+    const safePage = Math.min(currentPage, Math.max(1, Math.ceil(total / pageSize)));
+    return { posts: matches.slice((safePage - 1) * pageSize, safePage * pageSize), page: safePage, total, pageSize };
+  }
+  const count = await query.count().get();
+  const total = count.data().count;
+  const safePage = Math.min(currentPage, Math.max(1, Math.ceil(total / pageSize)));
+  const snapshot = await cardQuery.offset((safePage - 1) * pageSize).limit(pageSize).get();
+  return { posts: snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as BlogCard)), page: safePage, total, pageSize };
+}

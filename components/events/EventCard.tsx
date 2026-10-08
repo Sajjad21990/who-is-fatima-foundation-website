@@ -1,88 +1,37 @@
-'use client'
-
+import Image from 'next/image';
 import Link from 'next/link';
-import { Calendar, MonitorPlay, ChevronRight, Clock, ArrowRight } from 'lucide-react';
+import { Calendar, Clock, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Event, QuizEvent, WebinarEvent } from '@/lib/types';
-import { format } from 'date-fns';
+import { Event } from '@/lib/types';
 
-interface EventCardProps {
-    event: Event;
-}
+interface EventCardProps { event: Event; now: number; }
+const dateLabel = (date: string) => new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' }).format(new Date(date));
 
-export function EventCard({ event }: EventCardProps) {
+export function EventCard({ event, now }: EventCardProps) {
+    const ended = event.type === 'quiz' && !!event.endDate && now >= new Date(event.endDate).getTime();
+    const webinarStarted = event.type === 'webinar' && now >= new Date(event.startDate).getTime();
+    const status = event.type === 'quiz' ? (ended || !event.isActive ? 'Closed' : 'Open') : (webinarStarted ? 'Started' : 'Upcoming');
     return (
-        <div className="group relative overflow-hidden rounded-3xl bg-white shadow-sm hover:shadow-xl transition-all duration-300">
-            {/* Image */}
-            <div className="aspect-[16/9] w-full overflow-hidden">
-                <img
-                    src={event.thumbnailUrl}
-                    alt={event.title}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute top-4 left-4">
-                    <span className={`px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider ${event.type === 'quiz' ? 'bg-brand-red text-white' : 'bg-brand-navy text-white'
-                        }`}>
-                        {event.type}
-                    </span>
-                </div>
+        <article className="group flex flex-col overflow-hidden rounded-3xl bg-white shadow-sm hover:shadow-lg transition-shadow">
+            <div className="relative aspect-[16/9] w-full overflow-hidden">
+                <Image src={event.thumbnailUrl || '/logo.png'} alt={event.title} fill sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw" className="object-cover" />
+                <span className="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold bg-brand-navy text-white">{event.type} · {status}</span>
             </div>
-
-            {/* Content */}
-            <div className="p-6">
-                <h3 className="text-xl font-semibold text-brand-navy mb-2 line-clamp-2">
-                    {event.title}
-                </h3>
-                <p className="text-gray-600 mb-4 line-clamp-2 text-sm">
-                    {event.description}
-                </p>
-
-                <div className="flex items-center gap-4 text-sm text-gray-500 mb-6">
-                    {event.type === 'webinar' && event.startDate && (
-                        <div className="flex items-center gap-1.5">
-                            <Calendar className="w-4 h-4" />
-                            <span>{format(new Date(event.startDate), 'MMM d, yyyy')}</span>
-                        </div>
-                    )}
-                    {event.type === 'webinar' && event.content.duration && (
-                        <div className="flex items-center gap-1.5">
-                            <Clock className="w-4 h-4" />
-                            <span>{event.content.duration}</span>
-                        </div>
-                    )}
-                    {event.type === 'quiz' && event.endDate && (
-                        <div className="flex items-center gap-1.5">
-                            <Calendar className="w-4 h-4" />
-                            <span>Ends {format(new Date(event.endDate), 'MMM d, yyyy')}</span>
-                        </div>
-                    )}
+            <div className="p-6 flex flex-col grow">
+                <h3 className="text-xl font-semibold text-brand-navy mb-2">{event.title}</h3>
+                <p className="text-gray-600 mb-4 line-clamp-3 text-sm">{event.description}</p>
+                <div className="space-y-2 text-sm text-gray-600 mb-6">
+                    {event.type === 'webinar' && event.startDate && <p className="flex items-start gap-2"><Calendar className="w-4 h-4 shrink-0 mt-0.5" /><span>{dateLabel(event.startDate)} IST</span></p>}
+                    {event.type === 'webinar' && event.content.duration && <p className="flex items-center gap-2"><Clock className="w-4 h-4" />{event.content.duration}</p>}
+                    {event.type === 'quiz' && event.endDate && <p className="flex items-start gap-2"><Calendar className="w-4 h-4 shrink-0 mt-0.5" /><span>{ended ? 'Closed' : 'Closes'} {dateLabel(event.endDate)} IST</span></p>}
                 </div>
-
-
-                {/* determine if we should show Start Quiz or View Results */}
-                {/* Note: In client component we might not know if winners exist without fetching. 
-                    Simple logic: If date passed, show "Ended" or "Results".
-                    Ideally we should pass a prop 'hasResults' or similar. 
-                    For now, let's assume if it's past endDate, we show Results link.
-                    Or better, just check dates. */}
-
-                {/* determine if we should show Start Quiz or View Results */}
-                {(event.type === 'quiz' && event.endDate && new Date() > new Date(event.endDate)) ? (
-                    <Link href={`/events/${event.slug}/results`} className="block w-full">
-                        <Button className="w-full bg-brand-navy hover:bg-brand-navy-dark text-white">
-                            View Results
-                            <ArrowRight className="w-4 h-4 ml-2" />
-                        </Button>
+                {event.type === 'quiz' && !event.isActive && !ended ? <Button disabled className="w-full mt-auto">Registration closed</Button> : <Button asChild className="w-full mt-auto bg-brand-navy hover:bg-brand-navy/90 text-white">
+                    <Link href={`/events/${event.slug}${ended ? '/results' : ''}`}>
+                        {event.type === 'quiz' ? (ended ? 'View Results' : 'Start Quiz') : (webinarStarted ? 'View Event' : 'View & Register')}
+                        <ArrowRight className="w-4 h-4 ml-2" />
                     </Link>
-                ) : (
-                    <Link href={`/events/${event.slug}`} className="block w-full">
-                        <Button className="w-full bg-brand-navy hover:bg-brand-navy-dark text-white">
-                            {event.type === 'quiz' ? 'Start Quiz' : 'Register Now'}
-                            <ArrowRight className="w-4 h-4 ml-2" />
-                        </Button>
-                    </Link>
-                )}
+                </Button>}
             </div>
-        </div>
+        </article>
     );
 }

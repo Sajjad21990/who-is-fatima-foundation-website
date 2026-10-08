@@ -83,15 +83,16 @@
 
   /* Brand palette — single source of truth. Use bg-brand-*, text-brand-*, etc.
      instead of hardcoded arbitrary hex values scattered across components. */
-  --color-brand-red: #E63946;
+  --color-brand-red: #D32F3D;
   --color-brand-red-dark: #D32F3D;
   --color-brand-navy: #1D3557;
   --color-brand-navy-dark: #162A47;
   --color-brand-navy-2: #264773;
-  --color-brand-blue: #457B9D;
+  --color-brand-blue: #3D6A88;
   --color-brand-blue-dark: #3D6A88;
   --color-brand-cream: #F1FAEE;
   --color-brand-coral: #FF6B6B;
+  --color-brand-coral-dark: #B82535;
 
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
@@ -129,5 +130,21 @@
   .bg-input-background {
     background-color: #F1FAEE;
     /* Matching the light greenish/grey from the reference site theme */
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-brand-navy);
+    outline-offset: 4px;
   }
 }

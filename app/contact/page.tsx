@@ -14,7 +14,7 @@ export default function ContactPage() {
         <div className="max-w-[1440px] mx-auto px-6 lg:px-20">
           <h1 className="text-4xl lg:text-5xl font-bold mb-6">Contact Us</h1>
           <p className="text-xl text-white/80 max-w-2xl mx-auto">
-            We'd love to hear from you. Reach out to us for any queries, support, or feedback.
+            We would love to hear from you. Reach out to us for any queries, support, or feedback.
           </p>
         </div>
       </section>
@@ -29,6 +29,7 @@ export default function ContactPage() {
                 <p className="text-brand-blue mb-8">
                   Have questions about our programs or want to get involved? We are here to help.
                 </p>
+                <a href="#contact-form" className="inline-flex min-h-11 items-center text-brand-navy underline underline-offset-4">Send a message</a>
               </div>
 
               <div className="space-y-6">
@@ -41,15 +42,15 @@ export default function ContactPage() {
                     <div className="flex flex-col gap-4 text-brand-blue text-sm">
                       <div>
                         <p className="font-medium text-brand-navy mb-0.5">Baqariya Shia Jama Masjid</p>
-                        <p>Malwani, Mumbai</p>
+                        <p>Malwani, Mumbai</p><a href="https://www.google.com/maps/search/?api=1&query=Baqariya+Shia+Jama+Masjid+Malwani+Mumbai" target="_blank" rel="noopener noreferrer" className="inline-block mt-1 text-brand-navy underline underline-offset-4">Find on Google Maps</a>
                       </div>
                       <div>
                         <p className="font-medium text-brand-navy mb-0.5">Haidery Shia Jama Masjid</p>
-                        <p>Mira Road</p>
+                        <p>Mira Road</p><a href="https://www.google.com/maps/search/?api=1&query=Haidery+Shia+Jama+Masjid+Mira+Road" target="_blank" rel="noopener noreferrer" className="inline-block mt-1 text-brand-navy underline underline-offset-4">Find on Google Maps</a>
                       </div>
                       <div>
                         <p className="font-medium text-brand-navy mb-0.5">Dargah E Najaf E Hind</p>
-                        <p>Jogipura, Bijnore UP</p>
+                        <p>Jogipura, Bijnore UP</p><a href="https://www.google.com/maps/search/?api=1&query=Dargah+E+Najaf+E+Hind+Jogipura+Bijnore" target="_blank" rel="noopener noreferrer" className="inline-block mt-1 text-brand-navy underline underline-offset-4">Find on Google Maps</a>
                       </div>
                     </div>
                   </div>
@@ -61,7 +62,8 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="font-bold text-brand-navy mb-1">Phone / WhatsApp</h3>
-                    <p className="text-brand-blue">9920111072</p>
+                    <a href="tel:+919920111072" className="block text-brand-blue underline underline-offset-4">+91 99201 11072</a>
+                    <a href="https://wa.me/919920111072" target="_blank" rel="noopener noreferrer" className="inline-block mt-2 text-brand-navy underline underline-offset-4">Open WhatsApp</a>
                   </div>
                 </div>
 
@@ -71,14 +73,14 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="font-bold text-brand-navy mb-1">Email Us</h3>
-                    <p className="text-brand-blue">admin@whoisfatima.org</p>
+                    <a href="mailto:admin@whoisfatima.org" className="text-brand-blue underline underline-offset-4 break-all">admin@whoisfatima.org</a>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Contact Form */}
-            <ContactForm />
+            <div id="contact-form" className="scroll-mt-28"><ContactForm /></div>
           </div>
         </div>
       </section>

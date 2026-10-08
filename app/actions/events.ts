@@ -32,6 +32,10 @@ export async function submitQuiz(slug: string, answers: Record<string, string>, 
         }
         const quiz = event as QuizEvent;
 
+        if (!quiz.isActive || (quiz.endDate && new Date(quiz.endDate).getTime() <= Date.now())) {
+            return { success: false, message: 'This quiz is no longer accepting submissions.' };
+        }
+
         // Basic input validation.
         const name = (userDetails?.name || '').trim();
         if (!name) {
