@@ -3,6 +3,7 @@ import { Progress } from "@/components/ui/progress";
 import { ImageWithFallback } from "@/components/figma/ImageWithFallback";
 import { ArrowRight, GraduationCap, BookOpen, Gift, Users } from "lucide-react";
 import Link from "next/link";
+import { impact, super20Remaining, super20Progress } from "@/lib/config/impact";
 import { illustrations } from "@/lib/config/illustrations";
 
 export function Causes() {
@@ -60,13 +61,13 @@ export function Causes() {
                   We select the <span className="text-white font-semibold">20 brightest minds</span> from our community and support them with college fees, coaching, mentorship, and monthly hampers — everything they need to succeed.
                 </p>
 
-                {/* Progress: 5 / 20 */}
+                {/* Scholarship enrolment progress */}
                 <div className="space-y-3">
                   <div className="flex items-end justify-between">
                     <span className="text-white font-semibold text-sm">Students Enrolled</span>
-                    <span className="text-brand-red font-bold text-2xl">5<span className="text-white/60 text-base font-normal"> / 20</span></span>
+                    <span className="text-brand-red font-bold text-2xl">{impact.super20Enrolled}<span className="text-white/60 text-base font-normal"> / 20</span></span>
                   </div>
-                  <Progress value={25} className="h-3 bg-white/15 [&>[data-slot=progress-indicator]]:bg-gradient-to-r [&>[data-slot=progress-indicator]]:from-brand-red [&>[data-slot=progress-indicator]]:to-brand-coral" />
+                  <Progress value={super20Progress} className="h-3 bg-white/15 [&>[data-slot=progress-indicator]]:bg-gradient-to-r [&>[data-slot=progress-indicator]]:from-brand-red [&>[data-slot=progress-indicator]]:to-brand-coral" />
                 </div>
 
                 {/* What we provide */}
@@ -121,11 +122,11 @@ export function Causes() {
 
                   {/* Floating stat badges */}
                   <div className="absolute top-4 right-4 bg-white rounded-xl px-4 py-2 shadow-lg">
-                    <span className="text-brand-navy font-bold text-lg">5</span>
+                    <span className="text-brand-navy font-bold text-lg">{impact.super20Enrolled}</span>
                     <span className="text-brand-blue text-xs block">Enrolled</span>
                   </div>
                   <div className="absolute bottom-4 left-4 bg-white rounded-xl px-4 py-2 shadow-lg">
-                    <span className="text-brand-red font-bold text-lg">15</span>
+                    <span className="text-brand-red font-bold text-lg">{super20Remaining}</span>
                     <span className="text-brand-blue text-xs block">Remaining</span>
                   </div>
                 </div>

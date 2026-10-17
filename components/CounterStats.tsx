@@ -14,7 +14,7 @@ export function CounterStats() {
     },
     {
       icon: Heart,
-      end: 70,
+      end: impact.sewingStudents,
       label: "Women Trained",
       suffix: "+"
     },
@@ -26,9 +26,9 @@ export function CounterStats() {
     },
     {
       icon: TrendingUp,
-      end: 5,
+      end: impact.super20Enrolled,
       label: "SUPER 20 Scholars",
-      suffix: "/20"
+      suffix: `/${impact.super20Capacity}`
     }
   ];
 

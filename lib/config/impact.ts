@@ -1,5 +1,12 @@
-// Student figures updated after 44 additional students at SERC Haidery.
+// Shared programme figures for project cards and impact counters.
 export const impact = {
   studentsEducated: 336,
   haideryStudents: 134,
+  jogipuraCourseCompletions: 120,
+  sewingStudents: 85,
+  super20Enrolled: 10,
+  super20Capacity: 20,
 } as const;
+
+export const super20Remaining = impact.super20Capacity - impact.super20Enrolled;
+export const super20Progress = (impact.super20Enrolled / impact.super20Capacity) * 100;

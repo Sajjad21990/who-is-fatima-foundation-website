@@ -55,9 +55,9 @@ export function VolunteerCTA() {
           <div className="grid grid-cols-2 gap-6">
             {[
               { icon: Users, number: `${impact.studentsEducated}+`, label: "Students Educated" },
-              { icon: HandHeart, number: "70+", label: "Women Trained" },
+              { icon: HandHeart, number: `${impact.sewingStudents}+`, label: "Women Trained" },
               { icon: Globe, number: "3", label: "SERC Centers" },
-              { icon: GraduationCap, number: "5/20", label: "SUPER 20 Scholars" }
+              { icon: GraduationCap, number: `${impact.super20Enrolled}/${impact.super20Capacity}`, label: "SUPER 20 Scholars" }
             ].map((stat, index) => (
               <div
                 key={index}

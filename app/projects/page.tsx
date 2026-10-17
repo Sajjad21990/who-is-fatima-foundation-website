@@ -3,7 +3,7 @@ import { Progress } from "@/components/ui/progress";
 import { ImageWithFallback } from "@/components/figma/ImageWithFallback";
 import { ArrowRight, School, BookOpen, Target, ExternalLink, GraduationCap, Gift, Users } from "lucide-react";
 import Link from "next/link";
-import { impact } from "@/lib/config/impact";
+import { impact, super20Remaining, super20Progress } from "@/lib/config/impact";
 import { illustrations } from "@/lib/config/illustrations";
 
 export const metadata = {
@@ -34,11 +34,11 @@ export default function ProjectsPage() {
     {
       title: "Sakina Education & Research Center",
       location: "Dargah-e-Alia, Najaf-e-Hind, Jogipura, Bijnor, UP",
-      description: "Bringing quality education to rural areas. 94 students have completed basic courses including Computer Basics, MS Office, and Typing.",
+      description: `Bringing quality education to rural areas. ${impact.jogipuraCourseCompletions} students have completed computer courses including Computer Basics, MS Office, and Typing.`,
       features: ["Computer Basics", "MS Office", "Typing"],
       image: illustrations.jogipura,
       category: "Skill Development",
-      stats: { label: "Students Completed Courses", value: 94 },
+      stats: { label: "Students Completed Courses", value: impact.jogipuraCourseCompletions },
     },
     {
       title: "Edulight Global Academy",
@@ -57,7 +57,7 @@ export default function ProjectsPage() {
       features: ["Sewing Training", "Design Workshops", "Self-Employment Support"],
       image: illustrations.sewing,
       category: "Vocational Training",
-      stats: { label: "Women Trained", value: 70 },
+      stats: { label: "Women Trained", value: impact.sewingStudents },
     }
   ];
 
@@ -120,14 +120,14 @@ export default function ProjectsPage() {
                   Our core mission — we identify and select <span className="text-white font-semibold">20 exceptional students</span> from the community and provide comprehensive support so they can focus entirely on their education and future.
                 </p>
 
-                {/* Progress: 5 / 20 */}
+                {/* Scholarship enrolment progress */}
                 <div className="space-y-3">
                   <div className="flex items-end justify-between">
                     <span className="text-white font-semibold">Students Enrolled</span>
-                    <span className="text-brand-red font-bold text-2xl">5<span className="text-white/60 text-base font-normal"> / 20</span></span>
+                    <span className="text-brand-red font-bold text-2xl">{impact.super20Enrolled}<span className="text-white/60 text-base font-normal"> / 20</span></span>
                   </div>
-                  <Progress value={25} className="h-3 bg-white/15 [&>[data-slot=progress-indicator]]:bg-gradient-to-r [&>[data-slot=progress-indicator]]:from-brand-red [&>[data-slot=progress-indicator]]:to-brand-coral" />
-                  <p className="text-white/50 text-sm">5 girls currently enrolled — 15 spots remaining</p>
+                  <Progress value={super20Progress} className="h-3 bg-white/15 [&>[data-slot=progress-indicator]]:bg-gradient-to-r [&>[data-slot=progress-indicator]]:from-brand-red [&>[data-slot=progress-indicator]]:to-brand-coral" />
+                  <p className="text-white/50 text-sm">{impact.super20Enrolled} girls currently enrolled — {super20Remaining} spots remaining</p>
                 </div>
 
                 {/* What we provide */}
@@ -184,11 +184,11 @@ export default function ProjectsPage() {
                     <span className="text-white/90 font-medium text-sm tracking-wider uppercase mt-1">Scholars</span>
                   </div>
                   <div className="absolute top-4 right-4 bg-white rounded-xl px-4 py-2 shadow-lg">
-                    <span className="text-brand-navy font-bold text-lg">5</span>
+                    <span className="text-brand-navy font-bold text-lg">{impact.super20Enrolled}</span>
                     <span className="text-brand-blue text-xs block">Enrolled</span>
                   </div>
                   <div className="absolute bottom-4 left-4 bg-white rounded-xl px-4 py-2 shadow-lg">
-                    <span className="text-brand-red font-bold text-lg">15</span>
+                    <span className="text-brand-red font-bold text-lg">{super20Remaining}</span>
                     <span className="text-brand-blue text-xs block">Remaining</span>
                   </div>
                 </div>
