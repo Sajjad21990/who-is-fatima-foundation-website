@@ -48,6 +48,13 @@ npm run build
 npm run start
 ```
 
+The build first runs `npm run test:firebase-admin`, which disables Node's
+`require(ESM)` compatibility to reproduce the production serverless loader. The
+scoped `jwks-rsa` → `jose@5.10.0` override keeps Firebase Admin compatible with
+that loader; the checks also verify RSA and EC signing-key handling. Revisit the
+override when the [upstream loading issue](https://github.com/auth0/node-jwks-rsa/issues/507)
+is resolved.
+
 Contact and volunteer forms write to the live Firebase project when valid forms
 are submitted. Use a Firebase test project for submission testing. Staff routes
 require Firebase authentication and a role in the project's `users` collection.

@@ -4,9 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "npm run test:firebase-admin",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:firebase-admin": "node --no-experimental-require-module --test tests/firebase-admin-runtime.test.cjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
@@ -83,7 +85,10 @@
     "typescript": "^5"
   },
   "overrides": {
-    "@grpc/grpc-js": "1.14.5"
+    "@grpc/grpc-js": "1.14.5",
+    "jwks-rsa": {
+      "jose": "5.10.0"
+    }
   },
   "engines": {
     "node": ">=22"
