@@ -6,8 +6,8 @@ export const metadata = {
     description: 'Glimpses of our activities, events, and the smiles we strive to protect at Who is Fatima Foundation.',
 };
 
-// Server-rendered and revalidated every 10 minutes so new uploads appear without a redeploy.
-export const revalidate = 600;
+// The next request after 60 seconds triggers a background refresh.
+export const revalidate = 60;
 
 export default async function GalleryPage() {
     const { folders, items, error } = await getGalleryData();
