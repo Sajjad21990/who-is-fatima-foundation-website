@@ -9,8 +9,7 @@ service firebase.storage {
         && firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role in ['admin', 'editor'];
     }
 
-    // All stored media is delivered publicly on the website (gallery, blog covers,
-    // PDFs), so reads are open. Writes/deletes are restricted to staff accounts —
+    // All stored media is delivered publicly on the website (gallery, PDFs), so reads are open. Writes/deletes are restricted to staff accounts —
     // this closes the hole where anyone could upload arbitrary files to the bucket.
     match /{allPaths=**} {
       allow read: if true;

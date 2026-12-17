@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Who is Fatima Foundation website — a Next.js 16 charity foundation site with public pages, admin dashboard, quiz/event system, and blog CMS. Built with React 19, TypeScript, and Firebase backend.
+Who is Fatima Foundation website — a Next.js 16 charity foundation site with public pages, admin dashboard, and quiz/event system. Built with React 19, TypeScript, and Firebase backend.
 
 ## Commands
 
@@ -26,15 +26,15 @@ node scripts/fix-q4-scores.mjs   # Q4 score correction
 
 ### Routing (App Router)
 
-- **Public pages:** `/`, `/about`, `/blog`, `/events`, `/gallery`, `/projects`, `/contact`, `/donate`, `/volunteer`
+- **Public pages:** `/`, `/about`, `/events`, `/gallery`, `/projects`, `/contact`, `/donate`, `/volunteer`
 - **Admin dashboard:** `/admin/login` and `/admin/(dashboard)/*` — admin routes skip the public header/footer via `LayoutWrapper.tsx`
-- Dynamic routes: `/blog/[slug]`, `/events/[slug]`
+- Dynamic routes: `/events/[slug]`
 
 ### Data Layer — Hybrid Storage
 
-- **Firestore** (via Firebase Admin SDK): Blog posts, contact submissions, volunteer applications, quiz submissions, user profiles, newsletter subscribers
+- **Firestore** (via Firebase Admin SDK): Contact submissions, volunteer applications, quiz submissions, user profiles, newsletter subscribers
 - **JSON files** in `/content/events/`: Event/quiz definitions — versioned in git, loaded at build/request time via `lib/events.ts`. Validated with a Zod schema (`lib/validations/event.ts`) that rejects out-of-range MCQ answer indices at load time.
-- **Server Actions** in `app/actions/`: `contact.ts`, `admin.ts`, `blog.ts`, `events.ts`, `volunteer.ts`, `newsletter.ts` — handle mutations server-side. Every admin/mutation action calls a role guard from `lib/auth.ts` first.
+- **Server Actions** in `app/actions/`: `contact.ts`, `admin.ts`, `events.ts`, `volunteer.ts`, `newsletter.ts` — handle mutations server-side. Every admin/mutation action calls a role guard from `lib/auth.ts` first.
 
 ### Auth (server-enforced)
 
@@ -52,8 +52,7 @@ Firebase Storage → ImageKit proxy (`ik.imagekit.io/whoisfatima`) for on-the-fl
 
 - **UI:** Radix UI primitives + shadcn pattern (`components/ui/`)
 - **Forms:** react-hook-form + Zod validation (`lib/validations/`)
-- **Rich text:** TipTap editor (admin blog editing)
-- **PDF:** react-pdf for document viewing
+- **PDF:** react-pdf for document viewing (`components/PdfDocument.tsx`, used on the Edulight page)
 - **Animations:** Framer Motion, canvas-confetti
 - **Fonts:** Poppins (English) + Amiri (Arabic) loaded in root layout
 
@@ -61,14 +60,13 @@ Firebase Storage → ImageKit proxy (`ik.imagekit.io/whoisfatima`) for on-the-fl
 
 - `components/ui/` — Radix/shadcn primitives
 - `components/admin/` — Admin dashboard components
-- `components/blog/`, `components/events/` — Feature-specific components
+- `components/events/` — Feature-specific components
 - `components/auth/` — Authentication components
 - Top-level components (`Hero.tsx`, `Header.tsx`, `Footer.tsx`, etc.) — public page sections
 
 ### Type Definitions (`lib/types.ts`)
 
 - **Events:** Union type `QuizEvent | WebinarEvent` with question types (`MCQQuestion`, `TextQuestion`, `BooleanQuestion`)
-- **Blog:** `BlogPost` with formats (rich-text, pdf) and types (blog, news, event)
 - **Users:** `UserProfile` with roles (admin, editor, viewer)
 - **Submissions:** Quiz answers with scoring
 

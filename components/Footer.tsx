@@ -8,7 +8,6 @@ const explore = [
   { label: "Our projects", href: "/projects" },
   { label: "Edulight Global Academy", href: "/projects/edulight-global-academy" },
   { label: "Gallery", href: "/gallery" },
-  { label: "Blog", href: "/blog" },
 ];
 
 const takePart = [

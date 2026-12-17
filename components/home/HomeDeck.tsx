@@ -1,10 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowRight, BookOpen, CalendarDays, Gift, GraduationCap, HandHeart, Laptop, Mail,
-  MapPin, Monitor, Phone, School, Sparkles, Users,
+  ArrowRight, BookOpen, CalendarDays, Gift, GraduationCap, HandHeart, Images, Laptop, Mail,
+  MapPin, Phone, School, Sparkles, Users,
 } from "lucide-react";
-import { getRecentPosts } from "@/app/actions/blog";
 import { DeckNav } from "@/components/home/DeckNav";
 import { ShapedPhoto } from "@/components/site/Arch";
 import { DomeDoodle, HeartDoodle, Sparks, Squiggle } from "@/components/site/Doodles";
@@ -14,9 +13,6 @@ import { impact, super20Remaining } from "@/lib/config/impact";
 /** Stagger position for a slide's entrance (see `.deck .slide [data-in]`). */
 const step = (i: number) => ({ "--i": i }) as React.CSSProperties;
 const delay = (seconds: number) => ({ "--d": `${seconds}s` }) as React.CSSProperties;
-
-const formatDate = (date: string | number | Date) =>
-  new Date(date).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric" });
 
 const rupees = (amount: number) =>
   new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(amount);
@@ -117,9 +113,7 @@ function TextLink({ href, children }: { href: string; children: React.ReactNode 
 }
 
 /** The home page: eleven full-screen slides that together say who the foundation is and what it does. */
-export async function HomeDeck() {
-  const posts = await getRecentPosts(3);
-
+export function HomeDeck() {
   return (
     <div className="deck">
       <DeckNav slides={slides} />
@@ -499,22 +493,13 @@ export async function HomeDeck() {
               <ArrowRight className="mt-auto h-5 w-5 pt-1 text-crimson" aria-hidden="true" />
             </article>
 
-            <article data-in style={step(4)} className="soft-card flex flex-col p-7">
-              <span className="icon-blob"><Monitor className="h-6 w-6" aria-hidden="true" /></span>
-              <h3 className="display-3 mt-5 text-ink">Latest news</h3>
-              {posts.length > 0 ? (
-                <ul className="mt-3 divide-y divide-line">
-                  {posts.map((post) => (
-                    <li key={post.slug} className="py-2.5">
-                      <Link href={`/blog/${post.slug}`} className="font-semibold leading-snug text-ink transition-colors hover:text-crimson">{post.title}</Link>
-                      <p className="text-sm text-ink-soft"><time>{formatDate(post.date)}</time></p>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="mt-2 leading-relaxed text-ink-soft">Stories and updates from our centers and school.</p>
-              )}
-              <p className="mt-auto pt-3"><TextLink href="/blog">All articles</TextLink></p>
+            <article data-in style={step(4)} className="soft-card relative flex flex-col p-7">
+              <span className="icon-blob"><Images className="h-6 w-6" aria-hidden="true" /></span>
+              <h3 className="display-3 mt-5 text-ink"><Link href="/gallery" className="after:absolute after:inset-0">Gallery</Link></h3>
+              <p className="mt-2 leading-relaxed text-ink-soft">
+                See photos from our centers, our school and our events.
+              </p>
+              <ArrowRight className="mt-auto h-5 w-5 pt-1 text-crimson" aria-hidden="true" />
             </article>
           </div>
         </div>

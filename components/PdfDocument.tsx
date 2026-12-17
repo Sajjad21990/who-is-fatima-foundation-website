@@ -16,12 +16,12 @@ const PdfViewer = dynamic(() => import("./PdfViewer"), {
     ),
 });
 
-interface PdfPostContentProps {
+interface PdfDocumentProps {
     url: string;
     title: string;
 }
 
-export function PdfPostContent({ url, title }: PdfPostContentProps) {
+export function PdfDocument({ url, title }: PdfDocumentProps) {
     return (
         <div className="w-full">
             <PdfViewer url={url} title={title} />

@@ -8,7 +8,7 @@ import { LogoMark } from "@/components/site/Arch";
 
 const links = [
   ["/about", "About"], ["/projects", "Projects"], ["/events", "Events"],
-  ["/volunteer", "Volunteer"], ["/gallery", "Gallery"], ["/blog", "Blog"],
+  ["/volunteer", "Volunteer"], ["/gallery", "Gallery"],
   ["/contact", "Contact"],
 ];
 

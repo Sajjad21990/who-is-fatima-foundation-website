@@ -7,7 +7,7 @@ import dynamic from 'next/dynamic';
 import { getImages, StorageItem, getOptimizedUrl } from '@/lib/storage';
 import { Loader2, Building2, Ruler, IndianRupee, CheckCircle2, HardHat, Heart, FileText, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { PdfPostContent } from '@/components/blog/PdfPostContent';
+import { PdfDocument } from '@/components/PdfDocument';
 import Link from 'next/link';
 
 const GalleryLightbox = dynamic(() => import('@/components/gallery/GalleryLightbox'), { ssr: false });
@@ -161,7 +161,7 @@ export default function EdulightGlobalAcademyPage() {
                         </p>
                     </div>
                     <div className="max-w-4xl mx-auto">
-                        <PdfPostContent url={ESTIMATE_PDF_URL} title="Edulight Global Academy — Construction Estimate" />
+                        <PdfDocument url={ESTIMATE_PDF_URL} title="Edulight Global Academy — Construction Estimate" />
                     </div>
                 </div>
             </section>

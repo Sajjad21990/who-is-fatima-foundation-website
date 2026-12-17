@@ -11,7 +11,6 @@ import {
     Users,
     LogOut,
     Settings,
-    FileText,
     Mail,
     User
 } from 'lucide-react';
@@ -45,7 +44,6 @@ export function AdminSidebar() {
         { label: 'Dashboard', href: '/admin', icon: LayoutDashboard },
         { label: 'Events', href: '/admin/events', icon: Calendar },
         { label: 'Volunteers', href: '/admin/volunteers', icon: Users },
-        { label: 'Posts', href: '/admin/posts', icon: FileText },
         { label: 'Messages', href: '/admin/messages', icon: Mail },
         { label: 'Users', href: '/admin/users', icon: User },
         { label: 'Profile', href: '/admin/profile', icon: Settings },
