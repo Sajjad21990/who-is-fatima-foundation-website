@@ -1,6 +1,7 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone, Share2 } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { PageHero } from "@/components/site/PageHero";
+import { SocialLinks } from "@/components/site/SocialLinks";
 import { centers, foundation } from "@/lib/config/foundation";
 
 export const metadata = {
@@ -68,6 +69,14 @@ export default function ContactPage() {
                       ))}
                     </ul>
                   </dd>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <span className="icon-blob shrink-0"><Share2 className="h-6 w-6" aria-hidden="true" /></span>
+                <div>
+                  <dt className="font-semibold text-ink">Follow us</dt>
+                  <dd className="mt-3"><SocialLinks /></dd>
                 </div>
               </div>
             </dl>

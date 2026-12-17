@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LogoMark } from "@/components/site/Arch";
+import { SocialLinks } from "@/components/site/SocialLinks";
 
 const links = [
   ["/about", "About"], ["/projects", "Projects"], ["/events", "Events"],
@@ -84,6 +85,7 @@ export function Header() {
                 </Link>
               ))}
               <Link href="/donate" className="btn-primary mt-4 w-full" onClick={() => setIsMenuOpen(false)}>Donate</Link>
+              <SocialLinks className="mt-5 justify-center" />
             </div>
           </nav>
         )}

@@ -1,7 +1,7 @@
-import { Facebook, Instagram, Youtube } from "lucide-react";
 import Link from "next/link";
 import { DomeEdge, LogoMark } from "@/components/site/Arch";
 import { Newsletter } from "@/components/Newsletter";
+import { SocialLinks } from "@/components/site/SocialLinks";
 
 const explore = [
   { label: "About us", href: "/about" },
@@ -15,12 +15,6 @@ const takePart = [
   { label: "Become a volunteer", href: "/volunteer" },
   { label: "Events and quizzes", href: "/events" },
   { label: "Contact", href: "/contact" },
-];
-
-const socialLinks = [
-  { icon: Youtube, href: "https://youtube.com/@whoisfatima_org?si=ou2yq1VMVpkgkhA8", label: "YouTube" },
-  { icon: Facebook, href: "https://www.facebook.com/share/1AFBAeJawu/", label: "Facebook" },
-  { icon: Instagram, href: "https://www.instagram.com/whoisfatima_org?igsh=YW03d2Y1dDM5anZu", label: "Instagram" },
 ];
 
 const linkClass = "inline-flex min-h-9 items-center text-white/80 transition-colors hover:text-white";
@@ -69,20 +63,7 @@ export function Footer({ from }: { from?: string }) {
               <p><a href="tel:+919920111072" className="underline underline-offset-4 hover:text-white">+91 99201 11072</a></p>
               <p><a href="mailto:admin@whoisfatima.org" className="break-all underline underline-offset-4 hover:text-white">admin@whoisfatima.org</a></p>
             </address>
-            <div className="mt-6 flex items-center gap-3">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 transition-colors hover:border-white hover:bg-white hover:text-oxblood"
-                >
-                  <social.icon className="h-5 w-5" />
-                </a>
-              ))}
-            </div>
+            <SocialLinks tone="light" className="mt-6" />
           </div>
         </div>
 

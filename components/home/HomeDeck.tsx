@@ -8,6 +8,7 @@ import { DeckNav } from "@/components/home/DeckNav";
 import { ShapedPhoto } from "@/components/site/Arch";
 import { SeatGrid } from "@/components/site/SeatGrid";
 import { DomeDoodle, HeartDoodle, Sparks, Squiggle } from "@/components/site/Doodles";
+import { SocialLinks } from "@/components/site/SocialLinks";
 import { illustrations } from "@/lib/config/illustrations";
 import { centers, edulight, foundation, futurePlans, givingOptions, registration, rupees, sewing, super20Support } from "@/lib/config/foundation";
 import { impact, super20Remaining } from "@/lib/config/impact";
@@ -497,6 +498,8 @@ export function HomeDeck() {
                 <Link href="/contact" className="btn-primary">Send a message</Link>
                 <Link href="/donate" className="btn-quiet">Donate</Link>
               </p>
+              <h3 className="mt-6 font-semibold text-ink">Follow us</h3>
+              <SocialLinks className="mt-3" />
             </div>
 
             <dl data-in style={step(4)} className="rounded-3xl border border-line p-7">
