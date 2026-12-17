@@ -1,10 +1,11 @@
 export const dynamic = 'force-dynamic';
 
 import { EventCard } from '@/components/events/EventCard';
+import { PageHero } from '@/components/site/PageHero';
 import { getEvents } from '@/lib/events';
 
 export const metadata = {
-  title: 'Events & Quizzes | Who is Fatima',
+  title: 'Events & Quizzes',
   description: 'Participate in our interactive quizzes and enlightening webinars to learn, grow, and connect with the community.',
 };
 
@@ -17,47 +18,37 @@ export default async function EventsPage() {
   const previous = events.filter(event => !current.includes(event));
 
   return (
-    <div className="min-h-screen bg-white">
-      {/* Hero Section */}
-      <section className="py-20 bg-brand-navy text-white">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-20 text-center">
-          <h1 className="text-4xl lg:text-5xl font-bold mb-6">Events & Quizzes</h1>
-          <p className="text-xl text-white/80 max-w-3xl mx-auto">
-            Participate in our interactive quizzes and enlightening webinars to learn, grow, and connect with the community.
-          </p>
-        </div>
-      </section>
+    <>
+      <PageHero
+        title="Events and quizzes"
+        lead="Participate in our interactive quizzes and enlightening webinars to learn, grow, and connect with the community."
+      />
 
-      {/* Events Grid Section */}
-      <section className="py-20 bg-brand-cream">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-20">
-
-          {/* Section Header */}
-          <div className="text-center mb-16">
-            <span className="text-brand-red font-medium">Join Us</span>
-            <h2 className="text-3xl lg:text-4xl text-brand-navy mt-2">Explore Our Activities</h2>
+      <section className="bg-paper py-16 lg:py-24">
+        <div className="site-container space-y-14">
+          <div>
+            <h2 className="display-3 text-ink">Open quizzes and upcoming webinars</h2>
+            {current.length > 0 ? (
+              <div className="mt-7 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {current.map(event => <EventCard key={event.id} event={event} now={now} />)}
+              </div>
+            ) : (
+              <p className="mt-5 rounded-3xl border border-dashed border-line bg-blush p-7 text-ink-soft">
+                No quiz or webinar is open right now. Check back soon.
+              </p>
+            )}
           </div>
 
-          {[
-            { title: 'Open quizzes & upcoming webinars', items: current },
-            { title: 'Previous quizzes & webinars', items: previous },
-          ].map(group => group.items.length > 0 && (
-            <div key={group.title} className="mb-12">
-              <h2 className="text-2xl font-semibold text-brand-navy mb-6">{group.title}</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {group.items.map(event => <EventCard key={event.id} event={event} now={now} />)}
+          {previous.length > 0 && (
+            <div>
+              <h2 className="display-3 text-ink">Previous quizzes and webinars</h2>
+              <div className="mt-7 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {previous.map(event => <EventCard key={event.id} event={event} now={now} />)}
               </div>
-            </div>
-          ))}
-
-          {/* Empty State */}
-          {events.length === 0 && (
-            <div className="text-center py-20 bg-white rounded-2xl border border-dashed border-gray-200">
-              <p className="text-gray-500">No active events at the moment. Check back soon!</p>
             </div>
           )}
         </div>
       </section>
-    </div>
+    </>
   );
 }

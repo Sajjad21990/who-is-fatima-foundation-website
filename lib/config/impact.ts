@@ -1,8 +1,10 @@
 // Shared programme figures for project cards and impact counters.
 export const impact = {
-  studentsEducated: 336,
+  studentsEducated: 376,
   haideryStudents: 134,
   jogipuraCourseCompletions: 120,
+  baqariyaCourseCompletions: 50,
+  edulightEnrolled: 72,
   sewingStudents: 85,
   super20Enrolled: 10,
   super20Capacity: 20,

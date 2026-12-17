@@ -42,10 +42,10 @@ export function ContactForm() {
   };
 
   return (
-    <div className="bg-white p-5 sm:p-8 rounded-2xl shadow-lg border border-gray-100">
+    <div className="soft-card border border-line p-6 sm:p-9">
       <div className="flex items-center gap-3 mb-6">
-        <MessageSquare className="w-6 h-6 text-brand-red" />
-        <h3 className="text-2xl font-bold text-brand-navy">Send a Message</h3>
+        <MessageSquare className="h-6 w-6 text-crimson" aria-hidden="true" />
+        <h2 className="display-3 text-ink">Send a message</h2>
       </div>
 
       <Dialog open={showPopup} onOpenChange={setShowPopup}>
@@ -57,9 +57,9 @@ export function ContactForm() {
             <div aria-hidden="true" className={`w-16 h-16 ${formState.success ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"} rounded-full flex items-center justify-center mx-auto`}>
               {formState.success ? <CheckCircle className="w-8 h-8" /> : <X className="w-8 h-8" />}
             </div>
-            <DialogTitle className="text-xl font-bold text-brand-navy">{formState.success ? "Thank you!" : "Submission unsuccessful"}</DialogTitle>
-            <DialogDescription className="text-gray-600">{formState.message}</DialogDescription>
-            <Button type="button" onClick={() => setShowPopup(false)} className="w-full bg-brand-navy hover:bg-brand-navy/90 text-white rounded-xl h-11">
+            <DialogTitle className="display-3 text-ink">{formState.success ? "Thank you!" : "Submission unsuccessful"}</DialogTitle>
+            <DialogDescription className="text-ink-soft">{formState.message}</DialogDescription>
+            <Button type="button" onClick={() => setShowPopup(false)} className="w-full bg-crimson hover:bg-oxblood text-white rounded-full h-11">
               {formState.success ? "Done" : "Return to form"}
             </Button>
           </DialogContent>
@@ -67,11 +67,11 @@ export function ContactForm() {
       </Dialog>
 
       <form noValidate onSubmit={handleSubmit(onSubmit)} aria-busy={isSubmitting} className="space-y-4">
-        <p className="text-sm text-gray-600">All fields are required.</p>
+        <p className="text-sm text-ink-soft">All fields are required.</p>
         <p className="sr-only" role="status">{isSubmitting ? "Sending your submission. Please wait." : ""}</p>
         <div className="grid md:grid-cols-2 gap-4">
           <div className="space-y-2">
-            <label htmlFor="contact-name" className="text-sm font-medium text-brand-navy">Name</label>
+            <label htmlFor="contact-name" className="text-sm font-medium text-ink">Name</label>
             <Input
               autoComplete="name" placeholder="Your Name"
               id="contact-name"
@@ -86,7 +86,7 @@ export function ContactForm() {
             )}
           </div>
           <div className="space-y-2">
-            <label htmlFor="contact-email" className="text-sm font-medium text-brand-navy">Email</label>
+            <label htmlFor="contact-email" className="text-sm font-medium text-ink">Email</label>
             <Input
               autoComplete="email" placeholder="your@email.com"
               type="email"
@@ -103,7 +103,7 @@ export function ContactForm() {
           </div>
         </div>
         <div className="space-y-2">
-          <label htmlFor="contact-subject" className="text-sm font-medium text-brand-navy">Subject</label>
+          <label htmlFor="contact-subject" className="text-sm font-medium text-ink">Subject</label>
           <Input
             placeholder="How can we help?"
             id="contact-subject"
@@ -118,7 +118,7 @@ export function ContactForm() {
           )}
         </div>
         <div className="space-y-2">
-          <label htmlFor="contact-message" className="text-sm font-medium text-brand-navy">Message</label>
+          <label htmlFor="contact-message" className="text-sm font-medium text-ink">Message</label>
           <Textarea
             placeholder="Write your message here..."
             className={`min-h-[120px] ${errors.message ? "border-red-500" : ""}`}
@@ -136,7 +136,7 @@ export function ContactForm() {
           ref={submitButton}
           type="submit"
           disabled={isSubmitting}
-          className="w-full bg-brand-red-dark hover:bg-brand-navy text-white h-12"
+          className="h-12 w-full rounded-full bg-crimson text-base font-semibold text-white hover:bg-oxblood"
         >
           {isSubmitting ? (
             <>

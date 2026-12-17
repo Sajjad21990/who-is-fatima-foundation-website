@@ -42,8 +42,8 @@ export function VolunteerForm() {
   };
 
   return (
-    <div className="bg-white p-5 sm:p-8 rounded-2xl shadow-lg border border-gray-100">
-      <h3 className="text-2xl font-bold text-brand-navy mb-6">Volunteer Sign Up</h3>
+    <div className="soft-card border border-line p-6 sm:p-9">
+      <h2 className="display-3 mb-6 text-ink">Volunteer sign up</h2>
 
       <Dialog open={showPopup} onOpenChange={setShowPopup}>
         {formState && (
@@ -54,9 +54,9 @@ export function VolunteerForm() {
             <div aria-hidden="true" className={`w-16 h-16 ${formState.success ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"} rounded-full flex items-center justify-center mx-auto`}>
               {formState.success ? <CheckCircle className="w-8 h-8" /> : <X className="w-8 h-8" />}
             </div>
-            <DialogTitle className="text-xl font-bold text-brand-navy">{formState.success ? "Thank you!" : "Submission unsuccessful"}</DialogTitle>
-            <DialogDescription className="text-gray-600">{formState.message}</DialogDescription>
-            <Button type="button" onClick={() => setShowPopup(false)} className="w-full bg-brand-navy hover:bg-brand-navy/90 text-white rounded-xl h-11">
+            <DialogTitle className="display-3 text-ink">{formState.success ? "Thank you!" : "Submission unsuccessful"}</DialogTitle>
+            <DialogDescription className="text-ink-soft">{formState.message}</DialogDescription>
+            <Button type="button" onClick={() => setShowPopup(false)} className="w-full bg-crimson hover:bg-oxblood text-white rounded-full h-11">
               {formState.success ? "Done" : "Return to form"}
             </Button>
           </DialogContent>
@@ -64,11 +64,11 @@ export function VolunteerForm() {
       </Dialog>
 
       <form noValidate onSubmit={handleSubmit(onSubmit)} aria-busy={isSubmitting} className="space-y-4">
-        <p className="text-sm text-gray-600">All fields are required. Applicants must be at least 16 years old.</p>
+        <p className="text-sm text-ink-soft">All fields are required. Applicants must be at least 16 years old.</p>
         <p className="sr-only" role="status">{isSubmitting ? "Sending your submission. Please wait." : ""}</p>
         <div className="grid md:grid-cols-2 gap-4">
           <div className="space-y-2">
-            <label htmlFor="volunteer-name" className="text-sm font-medium text-brand-navy">Full Name</label>
+            <label htmlFor="volunteer-name" className="text-sm font-medium text-ink">Full Name</label>
             <Input
               autoComplete="name" placeholder="Your Name"
               id="volunteer-name"
@@ -83,7 +83,7 @@ export function VolunteerForm() {
             )}
           </div>
           <div className="space-y-2">
-            <label htmlFor="volunteer-age" className="text-sm font-medium text-brand-navy">Age</label>
+            <label htmlFor="volunteer-age" className="text-sm font-medium text-ink">Age</label>
             <Input
               min={16} max={100} step={1} placeholder="25"
               type="number"
@@ -101,7 +101,7 @@ export function VolunteerForm() {
         </div>
         <div className="grid md:grid-cols-2 gap-4">
           <div className="space-y-2">
-            <label htmlFor="volunteer-phone" className="text-sm font-medium text-brand-navy">Phone</label>
+            <label htmlFor="volunteer-phone" className="text-sm font-medium text-ink">Phone</label>
             <Input
               type="tel" autoComplete="tel" placeholder="+91 98765 43210"
               id="volunteer-phone"
@@ -116,7 +116,7 @@ export function VolunteerForm() {
             )}
           </div>
           <div className="space-y-2">
-            <label htmlFor="volunteer-email" className="text-sm font-medium text-brand-navy">Email</label>
+            <label htmlFor="volunteer-email" className="text-sm font-medium text-ink">Email</label>
             <Input
               autoComplete="email" placeholder="your@email.com"
               type="email"
@@ -133,7 +133,7 @@ export function VolunteerForm() {
           </div>
         </div>
         <div className="space-y-2">
-          <label htmlFor="volunteer-location" className="text-sm font-medium text-brand-navy">Location</label>
+          <label htmlFor="volunteer-location" className="text-sm font-medium text-ink">Location</label>
           <Input
             autoComplete="address-level2" placeholder="Your City, Country"
             id="volunteer-location"
@@ -148,7 +148,7 @@ export function VolunteerForm() {
           )}
         </div>
         <div className="space-y-2">
-          <label htmlFor="volunteer-areaOfInterest" className="text-sm font-medium text-brand-navy">Area of Interest</label>
+          <label htmlFor="volunteer-areaOfInterest" className="text-sm font-medium text-ink">Area of Interest</label>
           <Input
             placeholder="Choose a role or describe your skills"
             list="volunteer-role-options"
@@ -171,7 +171,7 @@ export function VolunteerForm() {
           ref={submitButton}
           type="submit"
           disabled={isSubmitting}
-          className="w-full bg-brand-red-dark hover:bg-brand-navy text-white h-12"
+          className="h-12 w-full rounded-full bg-crimson text-base font-semibold text-white hover:bg-oxblood"
         >
           {isSubmitting ? (
             <>

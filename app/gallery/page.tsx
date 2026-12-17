@@ -1,5 +1,6 @@
 import { getGalleryData } from '@/lib/gallery';
 import { GalleryView } from '@/components/gallery/GalleryView';
+import { PageHero } from '@/components/site/PageHero';
 
 export const metadata = {
     title: 'Gallery',
@@ -13,25 +14,21 @@ export default async function GalleryPage() {
     const { folders, items, error } = await getGalleryData();
 
     return (
-        <div className="min-h-screen bg-white">
-            <section className="py-20 bg-brand-navy text-white text-center">
-                <div className="max-w-[1440px] mx-auto px-6 lg:px-20">
-                    <h1 className="text-4xl lg:text-5xl font-bold mb-6">Our Gallery</h1>
-                    <p className="text-xl text-white/80 max-w-2xl mx-auto">
-                        Glimpses of our activities, events, and the smiles we strive to protect.
-                    </p>
-                </div>
-            </section>
+        <>
+            <PageHero
+                title="Our gallery"
+                lead="Glimpses of our activities, events, and the smiles we strive to protect."
+            />
 
-            <section className="py-12 min-h-[500px]">
-                <div className="max-w-[1440px] mx-auto px-6 lg:px-20 space-y-8">
+            <section className="min-h-[500px] bg-paper py-14 lg:py-20">
+                <div className="site-container space-y-8">
                     {error ? (
-                        <div className="text-center py-20 text-gray-500">
-                            <p className="font-medium text-brand-navy">We couldn&apos;t load the gallery right now.</p>
+                        <div className="py-20 text-center text-ink-soft">
+                            <p className="font-semibold text-ink">We couldn&apos;t load the gallery right now.</p>
                             <p className="text-sm mt-2">Please refresh the page or check back shortly.</p>
                         </div>
                     ) : items.length === 0 ? (
-                        <div className="text-center py-20 text-gray-500">
+                        <div className="py-20 text-center text-ink-soft">
                             <p>No images or videos have been added yet.</p>
                             <p className="text-sm mt-2">Check back soon for glimpses of our work.</p>
                         </div>
@@ -40,6 +37,6 @@ export default async function GalleryPage() {
                     )}
                 </div>
             </section>
-        </div>
+        </>
     );
 }

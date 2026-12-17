@@ -26,7 +26,7 @@ export function WebinarRegister({ event }: WebinarRegisterProps) {
         <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-10 items-start">
             {/* Event Info */}
             <div className="space-y-6">
-                <div className="aspect-video rounded-2xl overflow-hidden shadow-sm">
+                <div className="aspect-video rounded-3xl overflow-hidden">
                     <ImageWithFallback
                         src={event.thumbnailUrl}
                         alt={event.title}
@@ -35,24 +35,24 @@ export function WebinarRegister({ event }: WebinarRegisterProps) {
                     />
                 </div>
                 <div>
-                    <h1 className="text-3xl font-bold text-brand-navy mb-3">{event.title}</h1>
-                    <p className="text-gray-600 mb-6">{event.description}</p>
+                    <h1 className="display-2 text-ink mb-3">{event.title}</h1>
+                    <p className="text-ink-soft mb-6">{event.description}</p>
 
                     <div className="space-y-3">
                         {event.content.speaker && (
-                            <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-xl text-blue-900">
+                            <div className="flex items-center gap-3 p-3 bg-rose/60 rounded-2xl text-oxblood">
                                 <User className="w-5 h-5" />
                                 <span className="font-medium">Speaker: {event.content.speaker}</span>
                             </div>
                         )}
                         {event.startDate && (
-                            <div className="flex items-center gap-3 text-gray-600">
+                            <div className="flex items-center gap-3 text-ink-soft">
                                 <Calendar className="w-5 h-5" />
                                 <span>{new Date(event.startDate).toLocaleString()}</span>
                             </div>
                         )}
                         {event.content.duration && (
-                            <div className="flex items-center gap-3 text-gray-600">
+                            <div className="flex items-center gap-3 text-ink-soft">
                                 <Clock className="w-5 h-5" />
                                 <span>{event.content.duration}</span>
                             </div>
@@ -62,14 +62,14 @@ export function WebinarRegister({ event }: WebinarRegisterProps) {
             </div>
 
             {/* Registration Form */}
-            <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
-                <h2 className="text-2xl font-bold text-brand-navy mb-6">Ask About Registration</h2>
-                <p className="text-sm text-gray-600 mb-6">The foundation team arranges webinar registration and confirms your place. Fill in your details to prepare an email inquiry.</p>
+            <div className="soft-card border border-line p-8">
+                <h2 className="display-3 text-ink mb-6">Ask About Registration</h2>
+                <p className="text-sm text-ink-soft mb-6">The foundation team arranges webinar registration and confirms your place. Fill in your details to prepare an email inquiry.</p>
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="space-y-2">
                         <Label htmlFor="name">Full Name</Label>
                         <div className="relative">
-                            <User className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
+                            <User className="absolute left-3 top-3 w-4 h-4 text-ink-soft" />
                             <Input
                                 id="name"
                                 className="pl-10"
@@ -83,7 +83,7 @@ export function WebinarRegister({ event }: WebinarRegisterProps) {
                     <div className="space-y-2">
                         <Label htmlFor="email">Email Address</Label>
                         <div className="relative">
-                            <Mail className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
+                            <Mail className="absolute left-3 top-3 w-4 h-4 text-ink-soft" />
                             <Input
                                 id="email"
                                 type="email"
@@ -98,7 +98,7 @@ export function WebinarRegister({ event }: WebinarRegisterProps) {
                     <div className="space-y-2">
                         <Label htmlFor="phone">Phone (Optional)</Label>
                         <div className="relative">
-                            <Phone className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
+                            <Phone className="absolute left-3 top-3 w-4 h-4 text-ink-soft" />
                             <Input
                                 id="phone"
                                 type="tel"
@@ -112,16 +112,16 @@ export function WebinarRegister({ event }: WebinarRegisterProps) {
 
                     <Button
                         type="submit"
-                        className="w-full bg-brand-red hover:bg-brand-red/90 text-white mt-4 h-12 text-lg"
+                        className="w-full rounded-full bg-crimson hover:bg-oxblood text-white mt-4 h-12 text-base font-semibold"
                     >
                         Prepare Email Inquiry
                         <ArrowRight className="w-5 h-5 ml-2" />
                     </Button>
 
-                    <p className="text-xs text-center text-gray-400 mt-4">
+                    <p className="text-xs text-center text-ink-soft mt-4">
                         This opens your email app. Send the email to request registration; your place is confirmed by the foundation team.
                     </p>
-                    <p className="text-sm text-center text-gray-600">Prefer another way? <Link href="/contact" className="text-brand-red underline underline-offset-4">Contact the foundation</Link>.</p>
+                    <p className="text-sm text-center text-ink-soft">Prefer another way? <Link href="/contact" className="text-crimson underline underline-offset-4">Contact the foundation</Link>.</p>
                 </form>
             </div>
         </div>

@@ -11,7 +11,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
 
-    --primary: 221.2 55.2% 23.5%;
+    --primary: 10 25% 9%;
     --primary-foreground: 210 40% 98%;
 
     --secondary: 210 40% 96.1%;
@@ -26,9 +26,9 @@
     --destructive: 355 83% 56%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 12 20% 90%;
+    --input: 12 20% 90%;
+    --ring: 358 80% 42%;
 
     --radius: 0.5rem;
   }
@@ -71,28 +71,45 @@
 
   body {
     background-color: hsl(var(--background));
-    color: hsl(var(--foreground));
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background-color: var(--color-flame);
+    color: #fff;
   }
 }
 
 @theme {
-  /* Poppins is loaded via next/font in app/layout.tsx as the --font-poppins CSS
-     variable; wire it through --font-sans so the `font-sans` class actually renders it. */
-  --font-sans: var(--font-poppins), sans-serif;
+  /* Fonts are loaded via next/font in app/layout.tsx. Gloock ships one weight
+     (400): never pair `font-display` with `font-bold`. */
+  --font-sans: var(--font-hanken), sans-serif;
+  --font-display: var(--font-gloock), serif;
   --font-amiri: var(--font-amiri), serif;
 
-  /* Brand palette — single source of truth. Use bg-brand-*, text-brand-*, etc.
-     instead of hardcoded arbitrary hex values scattered across components. */
-  --color-brand-red: #D32F3D;
-  --color-brand-red-dark: #D32F3D;
-  --color-brand-navy: #1D3557;
-  --color-brand-navy-dark: #162A47;
-  --color-brand-navy-2: #264773;
-  --color-brand-blue: #3D6A88;
-  --color-brand-blue-dark: #3D6A88;
-  --color-brand-cream: #F1FAEE;
-  --color-brand-coral: #FF6B6B;
-  --color-brand-coral-dark: #B82535;
+  /* Brand palette, taken from the logo. Use these in new and rebuilt code. */
+  --color-paper: #FFFFFF;
+  --color-blush: #FAF1EF;
+  --color-flame: #EC2222;      /* logo red: large display type and motif only */
+  --color-crimson: #C2161C;    /* buttons, links, small text (6.1:1 on white) */
+  --color-oxblood: #5C1519;    /* dark sections */
+  --color-ink: #1E1412;        /* body text */
+  --color-ink-soft: #6B5753;   /* secondary text (6.8:1 on white) */
+  --color-line: #EADBD7;       /* hairlines on paper and blush */
+  --color-rose: #F7DDD8;       /* icon shapes and soft tinted cards */
+
+  /* Legacy names, remapped onto the new palette so pages that have not been
+     rebuilt yet stay coherent. Do not use these in new code. */
+  --color-brand-red: #C2161C;
+  --color-brand-red-dark: #C2161C;
+  --color-brand-navy: #1E1412;
+  --color-brand-navy-dark: #120B0A;
+  --color-brand-navy-2: #3A2320;
+  --color-brand-blue: #6B5753;
+  --color-brand-blue-dark: #6B5753;
+  --color-brand-cream: #FAF1EF;
+  --color-brand-coral: #EC2222;
+  --color-brand-coral-dark: #8F1015;
 
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
@@ -128,8 +145,7 @@
 
 @layer utilities {
   .bg-input-background {
-    background-color: #F1FAEE;
-    /* Matching the light greenish/grey from the reference site theme */
+    background-color: var(--color-blush);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -144,7 +160,220 @@
 
 @layer base {
   :focus-visible {
-    outline: 2px solid var(--color-brand-navy);
+    outline: 2px solid var(--color-crimson);
     outline-offset: 4px;
   }
+  /* Crimson is only 2.2:1 against oxblood, so dark sections use a white ring. */
+  .bg-oxblood :focus-visible {
+    outline-color: #fff;
+  }
 }
+
+/* ---------- Site components ---------- */
+@layer components {
+  .site-container {
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 1024px) {
+    .site-container { padding-inline: 3rem; }
+  }
+
+  .display-1 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.75rem, 7.2vw, 6.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.015em;
+  }
+  .display-2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2rem, 4.2vw, 3.5rem);
+    line-height: 1.06;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+  .display-3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.5rem, 2.4vw, 2.125rem);
+    line-height: 1.15;
+  }
+
+  .btn-primary,
+  .btn-quiet,
+  .btn-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1;
+    white-space: nowrap;
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s, transform 0.15s;
+  }
+  .btn-primary { background: var(--color-crimson); color: #fff; }
+  .btn-primary:hover { background: var(--color-ink); }
+  .btn-quiet { border: 1.5px solid var(--color-ink); color: var(--color-ink); }
+  .btn-quiet:hover { background: var(--color-ink); color: #fff; }
+  .btn-light { background: #fff; color: var(--color-oxblood); }
+  .btn-light:hover { background: var(--color-blush); }
+  .btn-primary:active, .btn-quiet:active, .btn-light:active { transform: scale(0.97); }
+  .btn-primary svg, .btn-quiet svg, .btn-light svg { margin-left: 0.5rem; transition: transform 0.25s; }
+  .btn-primary:hover svg, .btn-quiet:hover svg, .btn-light:hover svg { transform: translateX(3px); }
+  .btn-primary:disabled { opacity: 0.6; pointer-events: none; }
+
+  /* Text link whose underline retracts to the right on hover. */
+  .link-line {
+    font-weight: 600;
+    color: var(--color-crimson);
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 100% 1.5px;
+    padding-bottom: 3px;
+    transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .link-line:hover { background-size: 0% 1.5px; background-position: 100% 100%; }
+
+  /* Photo crops, defined once in ShapeDefs: the logo's pointed arch and the
+     soft organic shapes used across the home page. */
+  .arch { clip-path: url(#wf-arch); }
+  .blob-1 { clip-path: url(#wf-blob-1); }
+  .blob-2 { clip-path: url(#wf-blob-2); }
+  .card-cut { clip-path: url(#wf-card-cut); }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-crimson);
+  }
+
+  .soft-card {
+    background: #fff;
+    border-radius: 1.5rem;
+    box-shadow: 0 1px 2px rgb(92 21 25 / 0.04), 0 12px 32px -16px rgb(92 21 25 / 0.18);
+    transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s;
+  }
+  .soft-card:has(a:hover) {
+    transform: translateY(-4px);
+    box-shadow: 0 1px 2px rgb(92 21 25 / 0.04), 0 22px 40px -18px rgb(92 21 25 / 0.28);
+  }
+
+  /* Round tinted shape behind a line icon. */
+  .icon-blob {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    background: var(--color-rose);
+    color: var(--color-crimson);
+    border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%;
+  }
+}
+
+/* ---------- Motion ---------- */
+@keyframes wf-rise {
+  from { transform: translateY(105%); }
+  to { transform: translateY(0); }
+}
+@keyframes wf-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes wf-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes wf-settle {
+  from { transform: scale(1.16); }
+  to { transform: scale(1); }
+}
+
+.rise-line { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.rise-line > span {
+  display: block;
+  animation: wf-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0s);
+}
+.arc-draw {
+  stroke-dasharray: 1;
+  animation: wf-draw 1.6s cubic-bezier(0.6, 0, 0.2, 1) both;
+  animation-delay: var(--d, 0s);
+}
+.fade-in {
+  animation: wf-fade 0.8s ease both;
+  animation-delay: var(--d, 0s);
+}
+
+/* Photos ease into place as they scroll into view. Browsers without
+   scroll-driven animations simply show the photo. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .settle-on-scroll {
+      animation: wf-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+
+/* ---------- Home page deck: one full-screen slide per section ---------- */
+.slide {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 6.5rem 3rem;
+}
+
+/* Full-screen snapping only where there is room for it. Phones and short
+   windows scroll normally, so a slide taller than the screen is never trapped. */
+@media (min-width: 1024px) and (min-height: 700px) {
+  html:has(.deck) { scroll-snap-type: y mandatory; }
+  .deck .slide {
+    min-height: 100vh;
+    min-height: 100svh;
+    scroll-snap-align: start;
+    padding-block: 6rem 2rem;
+  }
+  html:has(.deck) footer { scroll-snap-align: end; }
+}
+
+/* On narrower desktops the dot navigation sits over the page gutter, so keep
+   slide content clear of it. */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .deck .slide > .site-container { padding-inline-end: 4.75rem; }
+}
+
+/* Each slide's content rises in once, the first time the slide arrives. The
+   first slide ships with `on`, and DeckNav adds it to the rest. Only in the
+   full-screen deck: where slides stack and scroll normally, a tall slide
+   would otherwise sit blank until its middle reached the screen. */
+@media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .deck .slide [data-in] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+  .deck .slide.on [data-in] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* A phrase in a headline, picked out with a soft block behind it. */
+.mark {
+  background: var(--color-rose);
+  border-radius: 0.18em;
+  padding: 0 0.16em;
+  margin: 0 -0.06em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.bg-oxblood .mark { background: rgb(255 255 255 / 0.14); }

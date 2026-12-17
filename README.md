@@ -1,6 +1,6 @@
 # Who is Fatima Foundation
 
-Next.js website with public projects, donations, volunteer/contact forms, a blog,
+Next.js website with public projects, donations, volunteer/contact forms,
 events, and a Firebase-backed staff dashboard.
 
 ## Local development
@@ -59,6 +59,5 @@ Contact and volunteer forms write to the live Firebase project when valid forms
 are submitted. Use a Firebase test project for submission testing. Staff routes
 require Firebase authentication and a role in the project's `users` collection.
 
-Public blog cards use server search and pagination. Search scans projected card
-metadata; a much larger archive should use a search index. Galleries display
+Galleries display
 12 items at a time and load videos only when opened.
