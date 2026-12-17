@@ -1,117 +1,114 @@
 'use client'
 
-import { Users, Heart, Globe, TrendingUp } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { ArrowRight, BookOpenCheck, Laptop, School, Users } from "lucide-react";
+import { ImageWithFallback } from "@/components/figma/ImageWithFallback";
+import { Sparks, Wave } from "@/components/site/Doodles";
+import { illustrations } from "@/lib/config/illustrations";
 import { impact } from "@/lib/config/impact";
 
+// Centre-level figures, as published on the projects page. The headline totals
+// sit in the row under the hero, so these do not repeat them.
+const results = [
+  { icon: Users, end: impact.haideryStudents, label: "Students served", note: "Haidery Shia Jama Masjid, Mira Road" },
+  { icon: BookOpenCheck, end: impact.jogipuraCourseCompletions, label: "Course completions", note: "Computer courses in Jogipura" },
+  { icon: School, end: 72, label: "Children enrolled", note: "Edulight Global Academy" },
+  { icon: Laptop, end: 50, label: "Course completions", note: "Baqariya Shia Jama Masjid, Malwani" },
+];
+
 export function CounterStats() {
-  const stats = [
-    {
-      icon: Users,
-      end: impact.studentsEducated,
-      label: "Students Educated",
-      suffix: "+"
-    },
-    {
-      icon: Heart,
-      end: impact.sewingStudents,
-      label: "Women Trained",
-      suffix: "+"
-    },
-    {
-      icon: Globe,
-      end: 3,
-      label: "SERC Centers",
-      suffix: ""
-    },
-    {
-      icon: TrendingUp,
-      end: impact.super20Enrolled,
-      label: "SUPER 20 Scholars",
-      suffix: `/${impact.super20Capacity}`
-    }
-  ];
-
   return (
-    <section className="py-20 lg:py-28 bg-gradient-to-r from-brand-blue to-brand-navy relative overflow-hidden">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-0 left-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
-      </div>
+    <section aria-labelledby="impact-heading" className="bg-blush">
+      <Wave from="bg-paper" fill="fill-blush" />
+      <div className="site-container pb-10 pt-10 lg:pb-14 lg:pt-12">
+        <div className="relative w-fit">
+          <p className="eyebrow">Our impact</p>
+          <h2 id="impact-heading" className="display-2 mt-4 text-ink">Center by center</h2>
+          <Sparks className="-right-14 -top-2 w-11 rotate-45 text-flame" />
+        </div>
 
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-20 relative z-10">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">
-          {stats.map((stat, index) => (
-            <div
-              key={index}
-              className="text-center space-y-4 group"
-            >
-              <div className="w-12 h-12 sm:w-16 sm:h-16 mx-auto bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
-                <stat.icon className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
-              </div>
-
-              <div>
-                <div className="text-3xl sm:text-4xl lg:text-5xl text-white mb-2">
-                  <Counter
-                    end={stat.end}
-                    suffix={stat.suffix}
-                  />
-                </div>
-                <div className="text-white/80">{stat.label}</div>
-              </div>
+        <dl className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {results.map((result) => (
+            <div key={result.note} className="soft-card flex flex-col items-center p-7 text-center">
+              <span className="icon-blob"><result.icon className="h-6 w-6" aria-hidden="true" /></span>
+              <dd className="mt-4 font-display text-4xl leading-none text-crimson sm:text-5xl">
+                <Counter end={result.end} />
+              </dd>
+              <dt className="mt-2 font-semibold text-ink">{result.label}</dt>
+              <dd className="mt-1 text-sm text-ink-soft">{result.note}</dd>
             </div>
           ))}
+        </dl>
+
+        {/* Donate banner: a colour panel with a soft edge laid over a photo. */}
+        <div className="relative mt-14 overflow-hidden rounded-[2rem] bg-oxblood lg:mt-20">
+          <ImageWithFallback
+            src={illustrations.school.src}
+            alt=""
+            fill
+            sizes="(max-width: 1023px) 100vw, 800px"
+            className="object-cover opacity-25 lg:left-auto lg:w-[62%] lg:opacity-100"
+          />
+          <div className="relative bg-oxblood/0 lg:w-[62%] lg:[clip-path:url(#wf-panel-cut)] lg:bg-oxblood">
+            <div className="px-7 py-12 text-white sm:px-12 lg:py-16 lg:pr-28">
+              <h2 className="display-2">Support our cause</h2>
+              <p className="mt-4 max-w-[30rem] text-lg leading-relaxed text-white/85">
+                Your support helps a child study. Every contribution brings us closer to our
+                mission of educating the community.
+              </p>
+              <Link href="/donate" className="btn-light mt-8">Donate now<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+            </div>
+          </div>
         </div>
+        <p className="mt-3 text-sm text-ink-soft">The banner image is an AI-generated illustration.</p>
       </div>
+      <Wave from="bg-paper" fill="fill-blush" flip />
     </section>
   );
 }
 
-function Counter({ end, prefix = "", suffix = "" }: { end: number; prefix?: string; suffix?: string }) {
-  const [count, setCount] = useState(0);
+/** Counts up once, the first time the number scrolls into view. */
+function Counter({ end, suffix = "" }: { end: number; suffix?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  // Start at the final value so the number is right before hydration and without JS.
+  const [count, setCount] = useState(end);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const frame = requestAnimationFrame(() => setCount(end));
-      return () => cancelAnimationFrame(frame);
-    }
-    const duration = 2000;
-    const steps = 60;
-    const increment = end / steps;
-    let current = 0;
+    const node = ref.current;
+    if (!node || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const timer = setInterval(() => {
-      current += increment;
-      if (current >= end) {
-        setCount(end);
-        clearInterval(timer);
-      } else {
-        setCount(Math.floor(current));
+    let frame = 0;
+    const observer = new IntersectionObserver(([entry]) => {
+      // While the number is still off-screen, reset it so the count-up starts from zero.
+      if (!entry.isIntersecting) {
+        setCount(0);
+        return;
       }
-    }, duration / steps);
+      if (entry.intersectionRatio < 0.5) return;
+      observer.disconnect();
+      const duration = 1600;
+      const start = performance.now();
+      const tick = (now: number) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        setCount(Math.round(end * eased));
+        if (progress < 1) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    }, { threshold: [0, 0.5] });
 
-    return () => clearInterval(timer);
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
   }, [end]);
 
-  const formatNumber = (num: number) => {
-    if (num >= 1000000) {
-      return (num / 1000000).toFixed(1) + "M";
-    }
-    if (num >= 1000) {
-      return (num / 1000).toFixed(0) + "K";
-    }
-    return num.toString();
-  };
-
   return (
-    <span>
-      <span className="sr-only">{prefix}{formatNumber(end)}{suffix}</span>
-      <span aria-hidden="true">
-        {prefix}
-        {count >= 1000 ? formatNumber(count) : count}
-        {suffix}
-      </span>
+    <span ref={ref}>
+      <span className="sr-only">{end}{suffix}</span>
+      <span aria-hidden="true" className="tabular-nums">{count}{suffix}</span>
     </span>
   );
 }

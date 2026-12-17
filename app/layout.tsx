@@ -1,13 +1,20 @@
 import type { Metadata } from 'next'
-import { Poppins, Amiri } from 'next/font/google'
+import { Gloock, Hanken_Grotesk, Amiri } from 'next/font/google'
 import './globals.css'
 import { Toaster } from '@/components/ui/sonner'
 import { LayoutWrapper } from '@/components/LayoutWrapper'
+import { ShapeDefs } from '@/components/site/Arch'
 
-const poppins = Poppins({
+const hanken = Hanken_Grotesk({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-poppins',
+  variable: '--font-hanken',
+})
+
+// Display face for headlines. Gloock has a single weight.
+const gloock = Gloock({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-gloock',
 })
 
 const amiri = Amiri({
@@ -40,8 +47,9 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${poppins.variable} ${amiri.variable}`}>
+    <html lang="en" className={`${hanken.variable} ${gloock.variable} ${amiri.variable}`}>
       <body className="min-h-screen bg-white font-sans antialiased">
+        <ShapeDefs />
         <LayoutWrapper>{children}</LayoutWrapper>
         <Toaster />
       </body>
