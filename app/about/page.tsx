@@ -81,7 +81,6 @@ export default function AboutPage() {
             <ShapedPhoto shape="blob-2" src={illustrations.haidery.src} alt={illustrations.haidery.alt} preload sizes="(max-width: 1023px) 92vw, 448px" className="relative aspect-[5/4]" />
             <Sparks className="-left-3 -top-4 w-12 -rotate-12 text-flame sm:-left-6 sm:w-14" />
             <Squiggle className="-bottom-2 right-6 w-16 text-crimson sm:w-20" />
-            <figcaption className="mt-4 text-center text-sm text-ink-soft">AI-generated illustration</figcaption>
           </figure>
         }
       >

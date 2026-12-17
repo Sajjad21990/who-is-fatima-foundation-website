@@ -129,7 +129,6 @@ export function HomeDeck() {
                 <HeartDoodle draw className="-right-1 bottom-10 w-9 rotate-12 text-flame sm:-right-4 sm:w-11" style={delay(1.1)} />
                 <Squiggle draw className="-bottom-3 left-8 w-16 text-crimson sm:w-20" style={delay(1.2)} />
               </div>
-              <figcaption className="mt-5 text-center text-sm text-ink-soft">AI-generated illustration</figcaption>
             </figure>
           </div>
 
@@ -238,7 +237,6 @@ export function HomeDeck() {
             </ul>
             <TextLink href="/projects">See the centers</TextLink>
           </div>
-          <p data-in style={step(6)} className="mt-3 text-xs text-ink-soft">The classroom and programme pictures on this page are AI-generated illustrations.</p>
         </div>
       </section>
 

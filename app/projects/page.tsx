@@ -105,7 +105,6 @@ export default function ProjectsPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-sm text-ink-soft">Project images are AI-generated illustrations of our programmes.</p>
         </div>
       </section>
 
