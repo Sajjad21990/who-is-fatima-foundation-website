@@ -58,7 +58,7 @@ export default function AnswerVerificationModal({
         <Dialog open={isOpen} onOpenChange={handleClose}>
             <DialogContent className="sm:max-w-lg max-h-[90vh] overflow-hidden flex flex-col">
                 <DialogHeader>
-                    <DialogTitle className="text-brand-navy flex items-center gap-2">
+                    <DialogTitle className="text-ink flex items-center gap-2">
                         <Eye className="w-5 h-5" />
                         {submissionData ? 'Your Answers' : 'View Your Answers'}
                     </DialogTitle>
@@ -66,12 +66,12 @@ export default function AnswerVerificationModal({
 
                 {!submissionData ? (
                     <div className="space-y-4 py-4">
-                        <p className="text-sm text-gray-600">
+                        <p className="text-sm text-ink-soft">
                             To view the answers for <strong>{participantName}</strong>, please enter the phone number used during quiz submission.
                         </p>
 
                         <div className="space-y-2">
-                            <label htmlFor={phoneId} className="text-sm font-medium text-gray-700">Phone Number</label>
+                            <label htmlFor={phoneId} className="text-sm font-medium text-ink">Phone Number</label>
                             <Input
                                 id={phoneId}
                                 type="tel"
@@ -95,7 +95,7 @@ export default function AnswerVerificationModal({
                         <Button
                             onClick={handleVerify}
                             disabled={isLoading}
-                            className="w-full bg-brand-red hover:bg-[#d62828]"
+                            className="w-full bg-crimson hover:bg-[#d62828]"
                         >
                             {isLoading ? (
                                 <span className="flex items-center gap-2">

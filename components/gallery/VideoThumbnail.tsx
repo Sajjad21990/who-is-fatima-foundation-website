@@ -24,7 +24,7 @@ export function VideoThumbnail({ src, caption }: { src: string; caption: string 
     }, [src]);
 
     return (
-        <div ref={container} className="w-full h-full bg-brand-navy relative">
+        <div ref={container} className="w-full h-full bg-oxblood relative">
             {visible && !failed && (
                 <video
                     src={src}

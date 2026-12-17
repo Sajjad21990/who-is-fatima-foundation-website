@@ -33,7 +33,7 @@ export function Header() {
         <div className="flex h-14 items-center justify-between gap-4 pl-5 pr-2 sm:h-16 sm:pl-6 sm:pr-3">
           <Link href="/" className="flex min-h-11 shrink-0 items-center gap-3" aria-label="Who is Fatima Foundation home" onClick={() => setIsMenuOpen(false)}>
             <LogoMark width={48} />
-            <span className="font-display text-xl leading-none text-ink">Who is Fatima</span>
+            <span className="whitespace-nowrap font-display text-[1.05rem] leading-none text-ink sm:text-xl">Who is Fatima Foundation</span>
           </Link>
 
           <nav aria-label="Main navigation" className="hidden items-center gap-6 xl:flex">

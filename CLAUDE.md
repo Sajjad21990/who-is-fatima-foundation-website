@@ -62,7 +62,13 @@ Firebase Storage → ImageKit proxy (`ik.imagekit.io/whoisfatima`) for on-the-fl
 - `components/admin/` — Admin dashboard components
 - `components/events/` — Feature-specific components
 - `components/auth/` — Authentication components
-- Top-level components (`Hero.tsx`, `Header.tsx`, `Footer.tsx`, etc.) — public page sections
+- `components/home/` — the home page slide deck (`HomeDeck.tsx`, `DeckNav.tsx`)
+- `components/site/` — shared public-page pieces: `PageHero`, `DonateBand`, `SeatGrid`, shapes and doodles
+- Top-level components (`Header.tsx`, `Footer.tsx`, forms, `DonationFlow.tsx`) — public site shell and features
+
+### Shared facts (`lib/config/`)
+
+`foundation.ts` holds centre names and places, contact details, registration, giving options and future plans; `impact.ts` holds the figures. Public pages import from these, so correct a name or number there, not in a page.
 
 ### Type Definitions (`lib/types.ts`)
 

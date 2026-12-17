@@ -1,89 +1,81 @@
-import { MapPin, Phone, Mail } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
+import { PageHero } from "@/components/site/PageHero";
+import { centers, foundation } from "@/lib/config/foundation";
 
 export const metadata = {
   title: "Contact Us",
   description: "Get in touch with Who is Fatima Foundation. We are here to answer your queries and welcome your support.",
 };
 
+const linkClass = "font-semibold text-ink underline underline-offset-4 hover:text-crimson";
+
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-white">
-      {/* Hero */}
-      <section className="py-20 bg-brand-navy text-white text-center">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-20">
-          <h1 className="text-4xl lg:text-5xl font-bold mb-6">Contact Us</h1>
-          <p className="text-xl text-white/80 max-w-2xl mx-auto">
-            We would love to hear from you. Reach out to us for any queries, support, or feedback.
-          </p>
-        </div>
-      </section>
+    <>
+      <PageHero
+        title="Contact us"
+        lead="We would love to hear from you. Reach out to us for any queries, support, or feedback."
+      />
 
-      <section className="py-20">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-20">
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-16">
-            {/* Contact Info */}
-            <div className="space-y-8">
-              <div>
-                <h2 className="text-3xl font-bold text-brand-navy mb-6">Get in Touch</h2>
-                <p className="text-brand-blue mb-8">
-                  Have questions about our programs or want to get involved? We are here to help.
-                </p>
-                <a href="#contact-form" className="inline-flex min-h-11 items-center text-brand-navy underline underline-offset-4">Send a message</a>
-              </div>
+      <section className="bg-paper py-16 lg:py-24">
+        <div className="site-container grid gap-12 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <h2 className="display-2 text-ink">Get in touch</h2>
+            <p className="mt-5 max-w-[34rem] text-lg leading-relaxed text-ink-soft">
+              Have questions about our programs or want to get involved? We are here to help.
+            </p>
 
-              <div className="space-y-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-brand-cream rounded-xl flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-6 h-6 text-brand-red" />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-brand-navy mb-3">Our Centers</h3>
-                    <div className="flex flex-col gap-4 text-brand-blue text-sm">
-                      <div>
-                        <p className="font-medium text-brand-navy mb-0.5">Baqariya Shia Jama Masjid</p>
-                        <p>Malwani, Mumbai</p><a href="https://www.google.com/maps/search/?api=1&query=Baqariya+Shia+Jama+Masjid+Malwani+Mumbai" target="_blank" rel="noopener noreferrer" className="inline-block mt-1 text-brand-navy underline underline-offset-4">Find on Google Maps</a>
-                      </div>
-                      <div>
-                        <p className="font-medium text-brand-navy mb-0.5">Haidery Shia Jama Masjid</p>
-                        <p>Mira Road</p><a href="https://www.google.com/maps/search/?api=1&query=Haidery+Shia+Jama+Masjid+Mira+Road" target="_blank" rel="noopener noreferrer" className="inline-block mt-1 text-brand-navy underline underline-offset-4">Find on Google Maps</a>
-                      </div>
-                      <div>
-                        <p className="font-medium text-brand-navy mb-0.5">Dargah E Najaf E Hind</p>
-                        <p>Jogipura, Bijnore UP</p><a href="https://www.google.com/maps/search/?api=1&query=Dargah+E+Najaf+E+Hind+Jogipura+Bijnore" target="_blank" rel="noopener noreferrer" className="inline-block mt-1 text-brand-navy underline underline-offset-4">Find on Google Maps</a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-brand-cream rounded-xl flex items-center justify-center flex-shrink-0">
-                    <Phone className="w-6 h-6 text-brand-red" />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-brand-navy mb-1">Phone / WhatsApp</h3>
-                    <a href="tel:+919920111072" className="block text-brand-blue underline underline-offset-4">+91 99201 11072</a>
-                    <a href="https://wa.me/919920111072" target="_blank" rel="noopener noreferrer" className="inline-block mt-2 text-brand-navy underline underline-offset-4">Open WhatsApp</a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-brand-cream rounded-xl flex items-center justify-center flex-shrink-0">
-                    <Mail className="w-6 h-6 text-brand-red" />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-brand-navy mb-1">Email Us</h3>
-                    <a href="mailto:admin@whoisfatima.org" className="text-brand-blue underline underline-offset-4 break-all">admin@whoisfatima.org</a>
-                  </div>
+            <dl className="mt-9 space-y-8">
+              <div className="flex items-start gap-4">
+                <span className="icon-blob shrink-0"><Phone className="h-6 w-6" aria-hidden="true" /></span>
+                <div>
+                  <dt className="font-semibold text-ink">Phone / WhatsApp</dt>
+                  <dd className="mt-1 flex flex-wrap gap-x-5 gap-y-1">
+                    <a href={foundation.phone.href} className={linkClass}>{foundation.phone.display}</a>
+                    <a href={foundation.phone.whatsapp} target="_blank" rel="noopener noreferrer" className={linkClass}>Open WhatsApp</a>
+                  </dd>
                 </div>
               </div>
-            </div>
 
-            {/* Contact Form */}
-            <div id="contact-form" className="scroll-mt-28"><ContactForm /></div>
+              <div className="flex items-start gap-4">
+                <span className="icon-blob shrink-0"><Mail className="h-6 w-6" aria-hidden="true" /></span>
+                <div>
+                  <dt className="font-semibold text-ink">Email us</dt>
+                  <dd className="mt-1"><a href={`mailto:${foundation.email}`} className={`${linkClass} break-all`}>{foundation.email}</a></dd>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <span className="icon-blob shrink-0"><MapPin className="h-6 w-6" aria-hidden="true" /></span>
+                <div>
+                  <dt className="font-semibold text-ink">Our centers</dt>
+                  <dd className="mt-3">
+                    <ul className="space-y-4">
+                      {centers.map((center) => (
+                        <li key={center.key}>
+                          <p className="font-semibold text-ink">{center.host}</p>
+                          <p className="text-ink-soft">{center.place}</p>
+                          <a
+                            href={`https://www.google.com/maps/search/?api=1&query=${center.mapQuery}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-1 inline-block text-sm text-crimson underline underline-offset-4"
+                          >
+                            Find {center.host} on Google Maps
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              </div>
+            </dl>
           </div>
+
+          <div id="contact-form" className="scroll-mt-28"><ContactForm /></div>
         </div>
       </section>
-    </div>
+    </>
   );
 }

@@ -65,7 +65,7 @@ export function Footer({ from }: { from?: string }) {
           <div>
             <h2 className="font-semibold">Reach us</h2>
             <address className="mt-4 space-y-2 not-italic text-white/80">
-              <p>Malwani and Mira Road, Mumbai<br />Jogipura, Bijnore, UP</p>
+              <p>Malwani and Mira Road, Mumbai<br />Jogipura, Bijnor, UP</p>
               <p><a href="tel:+919920111072" className="underline underline-offset-4 hover:text-white">+91 99201 11072</a></p>
               <p><a href="mailto:admin@whoisfatima.org" className="break-all underline underline-offset-4 hover:text-white">admin@whoisfatima.org</a></p>
             </address>

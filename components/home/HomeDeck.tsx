@@ -6,25 +6,28 @@ import {
 } from "lucide-react";
 import { DeckNav } from "@/components/home/DeckNav";
 import { ShapedPhoto } from "@/components/site/Arch";
+import { SeatGrid } from "@/components/site/SeatGrid";
 import { DomeDoodle, HeartDoodle, Sparks, Squiggle } from "@/components/site/Doodles";
 import { illustrations } from "@/lib/config/illustrations";
+import { centers, edulight, foundation, futurePlans, givingOptions, registration, rupees, sewing, super20Support } from "@/lib/config/foundation";
 import { impact, super20Remaining } from "@/lib/config/impact";
+
+const courses = ["Computer Basics", "MS Office", "Typing", "Web Development", "Digital Literacy", "Career Counseling"];
+const super20Icons = { fees: GraduationCap, coaching: BookOpen, mentorship: Users, hampers: Gift };
+
 
 /** Stagger position for a slide's entrance (see `.deck .slide [data-in]`). */
 const step = (i: number) => ({ "--i": i }) as React.CSSProperties;
 const delay = (seconds: number) => ({ "--d": `${seconds}s` }) as React.CSSProperties;
 
-const rupees = (amount: number) =>
-  new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(amount);
-
 // Order here is the order of the dots. Ids are the slide anchors.
 const slides = [
   { id: "home", label: "Who we are" },
-  { id: "name", label: "Our name" },
+  { id: "about", label: "About us" },
   { id: "mission", label: "Mission and vision" },
   { id: "centers", label: "Education centers" },
   { id: "school", label: "Edulight school" },
-  { id: "super20", label: "SUPER 20 scholarship" },
+  { id: "super20", label: "SUPER 20 programme" },
   { id: "next", label: "Women and what's next" },
   { id: "people", label: "The people" },
   { id: "give", label: "Give" },
@@ -43,27 +46,6 @@ const mission = [
   { icon: BookOpen, text: "Provide affordable and accessible education to underprivileged children." },
   { icon: School, text: "Run schools and learning centers that blend modern education with community values." },
   { icon: Laptop, text: "Empower youth with practical skills like computer education." },
-];
-
-const centers = [
-  { place: "Malwani, Mumbai", host: "Baqariya Shia Jama Masjid", value: 50, label: "students completed courses", image: illustrations.malwani },
-  { place: "Mira Road", host: "Haidery Shia Jama Masjid", value: impact.haideryStudents, label: "students served", image: illustrations.haidery },
-  { place: "Jogipura, Bijnor, UP", host: "Dargah-e-Alia, Najaf-e-Hind", value: impact.jogipuraCourseCompletions, label: "course completions", image: illustrations.jogipura },
-];
-
-const courses = ["Computer Basics", "MS Office", "Typing", "Web Development", "Digital Literacy", "Career Counseling"];
-
-const super20Support = [
-  { icon: GraduationCap, title: "College fees", text: "Full tuition support for higher education" },
-  { icon: BookOpen, title: "Coaching", text: "Professional coaching and academic guidance" },
-  { icon: Users, title: "Mentorship", text: "Dedicated mentors for personal growth" },
-  { icon: Gift, title: "Monthly hampers", text: "Dry fruits, clothes, and essentials every month" },
-];
-
-const plans = [
-  { title: "A SERC at every Shia Jama Masjid in Mumbai", text: "So every child has access to computer education." },
-  { title: "A bigger Edulight", text: "Growing to primary, secondary and junior college levels." },
-  { title: "Hazrat Fatima Womens University", text: "A dedicated university for women's higher education." },
 ];
 
 const people = [
@@ -89,20 +71,10 @@ const people = [
   },
 ];
 
-// Amounts mirror components/DonationFlow.tsx, where the donation is completed.
-const giving = [
-  { title: "Sponsor a child's tuition", amount: 10500, interval: "a year", text: "Tuition and term fees at Edulight Global Academy." },
-  { title: "Full child sponsorship", amount: 13000, interval: "a year", text: "Fees plus books, bag, uniform and stationery." },
-  { title: "Sponsor a SERC center", amount: 48000, interval: "a month", text: "Keep a Sakina Education & Research Center running." },
-  { title: "Donate a classroom", amount: 500000, interval: "one time", text: "Classroom construction at Edulight Global Academy." },
-];
-
-const registration = [
-  ["Registered name", "Who is Fatima Foundation"],
-  ["Registered as", "Society, under the Societies Registration Act, 1860"],
-  ["Registered at", "Palghar, Maharashtra, 25 May 2023"],
-  ["Registration no.", "Palghar/0000199/2023"],
-];
+function Super20Icon({ name }: { name: keyof typeof super20Icons }) {
+  const Icon = super20Icons[name];
+  return <Icon className="h-5 w-5" aria-hidden="true" />;
+}
 
 function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
@@ -132,7 +104,7 @@ export function HomeDeck() {
               <p className="fade-in mt-6 max-w-[33rem] text-lg leading-relaxed text-ink-soft sm:text-xl" style={delay(0.5)}>
                 Who is Fatima Foundation gives the children and youth of our community a
                 modern education alongside their faith, through learning centers inside
-                our masjids, a school, and a scholarship for our brightest students.
+                our masjids, a school, and a programme that supports bright girls in their studies.
               </p>
               <div className="fade-in mt-8 flex flex-wrap gap-3" style={delay(0.65)}>
                 <Link href="/donate" className="btn-primary">Donate now<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
@@ -172,21 +144,26 @@ export function HomeDeck() {
         </div>
       </section>
 
-      {/* 2. Our name */}
-      <section id="name" aria-labelledby="name-heading" className="slide overflow-hidden bg-oxblood text-white">
+      {/* 2. About */}
+      <section id="about" aria-labelledby="about-heading" className="slide overflow-hidden bg-oxblood text-white">
         <p aria-hidden="true" lang="ar" dir="rtl" className="pointer-events-none absolute -right-6 top-1/2 -translate-y-1/2 select-none font-amiri text-[38vw] leading-none text-white/[0.06] lg:text-[26rem]">
           فاطمة
         </p>
         <div className="site-container relative w-full">
           <div className="max-w-[46rem]">
-            <p data-in className="eyebrow !text-white/75">Our name</p>
-            <h2 data-in style={step(1)} id="name-heading" className="display-1 mt-5">Who is <span className="mark">Fatima?</span></h2>
-            {/* TODO(content): the foundation's own words on who the name honours and why it was chosen. */}
-            <p data-in style={step(2)} className="mt-8 rounded-2xl border border-dashed border-white/40 p-6 text-lg leading-relaxed text-white/85">
-              Placeholder: a few sentences, in the foundation&apos;s own words, on who Fatima
-              (s.a.) is and why the foundation carries her name.
+            <p data-in className="eyebrow !text-white/75">About Who is Fatima Foundation</p>
+            <h2 data-in style={step(1)} id="about-heading" className="display-1 mt-5">Uplifting our <span className="mark">community</span></h2>
+            <p data-in style={step(2)} className="mt-8 text-lg leading-relaxed text-white/85 sm:text-xl">
+              Founded with the vision of uplifting our community, Who is Fatima Foundation
+              is currently running Sakina Education &amp; Research Centers in {centers[0].place}{" "}
+              ({centers[0].host}), {centers[1].place} ({centers[1].host}), and Jogipura, UP
+              (Dargah-e-Alia). We are also running {edulight.name} in Jogipura.
             </p>
-            <p data-in style={step(3)} className="mt-8">
+            <p data-in style={step(3)} className="mt-5 text-lg leading-relaxed text-white/85 sm:text-xl">
+              Our dream is to establish education centers in every Shia Jama Masjid in
+              Mumbai, ensuring quality education is accessible to all.
+            </p>
+            <p data-in style={step(4)} className="mt-8">
               <Link href="/about" className="btn-light">About the foundation<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             </p>
           </div>
@@ -242,7 +219,7 @@ export function HomeDeck() {
 
           <ul className="mt-9 grid gap-5 md:grid-cols-3">
             {centers.map((center, index) => (
-              <li key={center.place} data-in style={step(3 + index)} className="soft-card overflow-hidden border border-line">
+              <li key={center.key} data-in style={step(3 + index)} className="soft-card overflow-hidden border border-line">
                 <ShapedPhoto shape="arch" src={center.image.src} alt={center.image.alt} sizes="(max-width: 767px) 92vw, 400px" className="relative mx-auto mt-5 aspect-[16/10] w-[calc(100%-2.5rem)] [@media(max-height:800px)]:aspect-[5/2]" />
                 <div className="p-5 pt-4">
                   <h3 className="display-3 text-ink">{center.place}</h3>
@@ -269,32 +246,32 @@ export function HomeDeck() {
       <section id="school" aria-labelledby="school-heading" className="slide bg-blush">
         <div className="site-container grid w-full items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <figure data-in className="relative mx-auto w-full max-w-[32rem]">
-            <ShapedPhoto shape="blob-2" src={illustrations.school.src} alt={illustrations.school.alt} sizes="(max-width: 1023px) 92vw, 512px" className="relative aspect-[5/4]" />
+            <ShapedPhoto shape="blob-2" src={edulight.image.src} alt={edulight.image.alt} sizes="(max-width: 1023px) 92vw, 512px" className="relative aspect-[5/4]" />
             <Sparks className="-left-3 -top-4 w-12 -rotate-12 text-flame sm:-left-6 sm:w-14" />
             <Squiggle className="-bottom-2 right-6 w-16 text-crimson sm:w-20" />
           </figure>
 
           <div>
-            <p data-in style={step(1)} className="eyebrow">Edulight Global Academy</p>
+            <p data-in style={step(1)} className="eyebrow">{edulight.name}</p>
             <h2 data-in style={step(2)} id="school-heading" className="display-2 mt-5 text-ink">
               A school for <span className="mark">rural children</span> in Jogipura
             </h2>
             <p data-in style={step(3)} className="mt-6 max-w-[33rem] text-lg leading-relaxed text-ink-soft">
-              Edulight gives children in rural Uttar Pradesh access to structured
-              education. It is affiliated with Delhi Board and focuses on quality teaching
+              Edulight is a pre-primary and primary school that gives children in rural
+              Uttar Pradesh access to structured education. It is affiliated with Delhi Board and focuses on quality teaching
               and community values. Its own building is under construction.
             </p>
             <dl data-in style={step(4)} className="mt-7 grid max-w-[30rem] grid-cols-2 gap-4">
               <div className="soft-card flex flex-col-reverse justify-end p-5">
                 <dt className="mt-2 text-ink-soft">children enrolled</dt>
-                <dd className="font-display text-4xl leading-none text-crimson">72</dd>
+                <dd className="font-display text-4xl leading-none text-crimson">{edulight.enrolled}</dd>
               </div>
               <div className="soft-card flex flex-col-reverse justify-end p-5">
                 <dt className="mt-2 text-ink-soft">sponsors a child&apos;s tuition for a year</dt>
                 <dd className="font-display text-4xl leading-none text-crimson">{rupees(10500)}</dd>
               </div>
             </dl>
-            <p data-in style={step(5)} className="mt-7"><TextLink href="/projects/edulight-global-academy">See the building progress</TextLink></p>
+            <p data-in style={step(5)} className="mt-7"><TextLink href={edulight.href}>See the building progress</TextLink></p>
           </div>
         </div>
       </section>
@@ -303,45 +280,30 @@ export function HomeDeck() {
       <section id="super20" aria-labelledby="super20-heading" className="slide bg-paper">
         <div className="site-container grid w-full items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <div>
-            <p data-in className="eyebrow">Flagship scholarship</p>
+            <p data-in className="eyebrow">Flagship programme</p>
             <h2 data-in style={step(1)} id="super20-heading" className="display-1 mt-4 text-ink">SUPER <span className="mark">20</span></h2>
             <p data-in style={step(2)} className="mt-6 max-w-[33rem] text-lg leading-relaxed text-ink-soft">
-              We select the 20 brightest minds from our community and give them
-              comprehensive support, so they can focus entirely on their education and
-              future.
+              SUPER 20 is our programme for bright girls from the community. We support
+              them in their studies so they can achieve their dreams.
             </p>
             <ul data-in style={step(3)} className="mt-7 grid max-w-[34rem] gap-x-6 gap-y-4 sm:grid-cols-2">
               {super20Support.map((item) => (
-                <li key={item.title} className="flex items-start gap-3">
-                  <span className="icon-blob !h-10 !w-10 shrink-0"><item.icon className="h-5 w-5" aria-hidden="true" /></span>
+                <li key={item.key} className="flex items-start gap-3">
+                  <span className="icon-blob !h-10 !w-10 shrink-0"><Super20Icon name={item.key} /></span>
                   <p className="text-sm leading-snug text-ink-soft"><span className="block font-semibold text-ink">{item.title}</span>{item.text}</p>
                 </li>
               ))}
             </ul>
-            <p data-in style={step(4)} className="mt-8"><TextLink href="/projects">About the scholarship</TextLink></p>
+            <p data-in style={step(4)} className="mt-8"><TextLink href="/projects#super20">About the programme</TextLink></p>
           </div>
 
           <div data-in style={step(2)} className="relative rounded-[2rem] bg-rose/60 p-8 sm:p-10">
             <HeartDoodle className="-right-2 -top-5 w-10 rotate-12 text-flame sm:w-12" />
             <p className="text-ink-soft" aria-hidden="true">
               <span className="font-display text-6xl text-crimson sm:text-7xl">{impact.super20Enrolled}</span>
-              <span className="ml-3 text-lg">of {impact.super20Capacity} students enrolled</span>
+              <span className="ml-3 text-lg">of {impact.super20Capacity} girls enrolled</span>
             </p>
-            <div
-              role="img"
-              aria-label={`${impact.super20Enrolled} of ${impact.super20Capacity} scholarship seats are filled; ${super20Remaining} remain.`}
-              className="mt-6 grid grid-cols-10 gap-2 sm:gap-3"
-            >
-              {Array.from({ length: impact.super20Capacity }, (_, seat) => (
-                <svg key={seat} viewBox="0 0 20 26" className="h-auto w-full" aria-hidden="true">
-                  <path
-                    d="M1,25 V9.7 C1,6.5 3.9,5 6.4,4 C8.2,3.3 9.5,2.1 10,1 C10.5,2.1 11.8,3.3 13.6,4 C16.1,5 19,6.5 19,9.7 V25 Z"
-                    className={seat < impact.super20Enrolled ? "fill-flame stroke-flame" : "fill-white stroke-crimson/35"}
-                    strokeWidth="1.25"
-                  />
-                </svg>
-              ))}
-            </div>
+            <div className="mt-6"><SeatGrid /></div>
             <p className="mt-5 text-ink-soft">{super20Remaining} seats are still open.</p>
           </div>
         </div>
@@ -356,9 +318,9 @@ export function HomeDeck() {
               Skills that lead to <span className="mark">independence</span>
             </h2>
             <div data-in style={step(2)} className="soft-card mt-7 flex max-w-[34rem] items-center gap-5 overflow-hidden p-4 pr-6">
-              <ShapedPhoto shape="blob-2" src={illustrations.sewing.src} alt={illustrations.sewing.alt} sizes="180px" className="relative aspect-square w-32 shrink-0 sm:w-40" />
+              <ShapedPhoto shape="blob-2" src={sewing.image.src} alt={sewing.image.alt} sizes="180px" className="relative aspect-square w-32 shrink-0 sm:w-40" />
               <div>
-                <p className="font-display text-5xl leading-none text-crimson">{impact.sewingStudents}+</p>
+                <p className="font-display text-5xl leading-none text-crimson">{sewing.trained}+</p>
                 <p className="mt-2 leading-snug text-ink-soft">
                   women trained in Jogipura, with sewing training, design workshops and
                   self-employment support.
@@ -370,7 +332,7 @@ export function HomeDeck() {
           <div>
             <p data-in style={step(2)} className="eyebrow flex items-center gap-2"><Sparkles className="h-4 w-4" aria-hidden="true" />What&apos;s next</p>
             <ul className="mt-5 border-t border-ink/15">
-              {plans.map((plan, index) => (
+              {futurePlans.map((plan, index) => (
                 <li key={plan.title} data-in style={step(3 + index)} className="border-b border-ink/15 py-5">
                   <h3 className="display-3 text-ink">{plan.title}</h3>
                   <p className="mt-1 text-ink-soft">{plan.text}</p>
@@ -441,12 +403,12 @@ export function HomeDeck() {
           </div>
 
           <ul className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {giving.map((option, index) => (
+            {givingOptions.map((option, index) => (
               <li key={option.title} data-in style={step(3 + index)} className="rounded-3xl border border-white/20 bg-white/[0.07] p-6">
                 <p className="font-display text-3xl leading-none sm:text-4xl">{rupees(option.amount)}</p>
                 <p className="mt-1 text-sm text-white/70">{option.interval}</p>
                 <h3 className="mt-4 font-semibold">{option.title}</h3>
-                <p className="mt-1 text-sm leading-snug text-white/80">{option.text}</p>
+                <p className="mt-1 text-sm leading-snug text-white/80">{option.short}</p>
               </li>
             ))}
           </ul>
@@ -455,7 +417,7 @@ export function HomeDeck() {
             <Link href="/donate" className="btn-light">Donate now<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             <p className="max-w-[44rem] text-sm leading-relaxed text-white/80">
               The foundation lists registration under sections 12A &amp; 80G. We hold an{" "}
-              <a href="/images/common/ijaza.jpg" target="_blank" rel="noopener noreferrer" className="font-semibold text-white underline underline-offset-4">
+              <a href={foundation.ijazaImage} target="_blank" rel="noopener noreferrer" className="font-semibold text-white underline underline-offset-4">
                 ijaza from Grand Ayatullah Sayyid Ali Husaini Sistani
               </a>{" "}
               to collect Sahme Imam, and accept Sahme Sadat for Sadat students and Sadqa of Imame Zamana (atfs).
@@ -519,18 +481,19 @@ export function HomeDeck() {
             <div data-in style={step(2)} className="rounded-3xl bg-oxblood p-7 text-white">
               <h3 className="display-3">Mumbai</h3>
               <ul className="mt-4 space-y-3 text-white/85">
-                <li className="flex gap-2.5"><MapPin className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />Baqariya Shia Jama Masjid, Malwani</li>
-                <li className="flex gap-2.5"><MapPin className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />Haidery Shia Jama Masjid, Mira Road</li>
+                {centers.slice(0, 2).map((center) => (
+                  <li key={center.key} className="flex gap-2.5"><MapPin className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />{center.address}</li>
+                ))}
               </ul>
               <h3 className="display-3 mt-6">Uttar Pradesh</h3>
-              <p className="mt-4 flex gap-2.5 text-white/85"><MapPin className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />Dargah-e-Alia, Najaf-e-Hind, Jogipura, Bijnor</p>
+              <p className="mt-4 flex gap-2.5 text-white/85"><MapPin className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />{centers[2].address}</p>
             </div>
 
             <div data-in style={step(3)} className="rounded-3xl bg-blush p-7">
               <h3 className="display-3 text-ink">Talk to us</h3>
               <ul className="mt-4 space-y-3">
-                <li className="flex flex-wrap items-center gap-x-2.5 gap-y-1"><Phone className="h-4 w-4 shrink-0 text-crimson" aria-hidden="true" /><a href="tel:+919920111072" className="whitespace-nowrap font-semibold text-ink underline underline-offset-4">+91 99201 11072</a><span className="whitespace-nowrap text-sm text-ink-soft">Phone / WhatsApp</span></li>
-                <li className="flex items-center gap-2.5"><Mail className="h-4 w-4 shrink-0 text-crimson" aria-hidden="true" /><a href="mailto:admin@whoisfatima.org" className="break-all font-semibold text-ink underline underline-offset-4">admin@whoisfatima.org</a></li>
+                <li className="flex flex-wrap items-center gap-x-2.5 gap-y-1"><Phone className="h-4 w-4 shrink-0 text-crimson" aria-hidden="true" /><a href={foundation.phone.href} className="whitespace-nowrap font-semibold text-ink underline underline-offset-4">{foundation.phone.display}</a><span className="whitespace-nowrap text-sm text-ink-soft">Phone / WhatsApp</span></li>
+                <li className="flex items-center gap-2.5"><Mail className="h-4 w-4 shrink-0 text-crimson" aria-hidden="true" /><a href={`mailto:${foundation.email}`} className="break-all font-semibold text-ink underline underline-offset-4">{foundation.email}</a></li>
               </ul>
               <p className="mt-6 flex flex-wrap gap-3">
                 <Link href="/contact" className="btn-primary">Send a message</Link>

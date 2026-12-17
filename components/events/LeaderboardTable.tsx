@@ -25,9 +25,9 @@ export default function LeaderboardTable({ winners }: LeaderboardTableProps) {
 
     return (
         <>
-            <Card className="max-w-3xl mx-auto border-t-4 border-t-brand-navy">
-                <CardHeader className="bg-gray-50 border-b flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4">
-                    <CardTitle className="text-xl text-brand-navy">Leaderboard</CardTitle>
+            <Card className="soft-card mx-auto max-w-3xl overflow-hidden border border-line">
+                <CardHeader className="bg-blush border-b border-line flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4">
+                    <CardTitle className="text-xl text-ink">Leaderboard</CardTitle>
                     <div className="w-full sm:w-64">
                         <SearchInput
                             placeholder="Search name or ID..."
@@ -39,7 +39,7 @@ export default function LeaderboardTable({ winners }: LeaderboardTableProps) {
                 <CardContent className="p-0">
                     <div className="overflow-x-auto">
                         <table className="w-full text-left">
-                            <thead className="bg-white text-gray-500 text-xs uppercase tracking-wider">
+                            <thead className="bg-white text-ink-soft text-sm">
                                 <tr>
                                     <th className="px-3 py-3 md:px-6 md:py-4 font-semibold">Rank</th>
                                     <th className="px-3 py-3 md:px-6 md:py-4 font-semibold">Participant</th>
@@ -47,13 +47,13 @@ export default function LeaderboardTable({ winners }: LeaderboardTableProps) {
                                     <th className="px-3 py-3 md:px-6 md:py-4 font-semibold text-right hidden sm:table-cell">Answers</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-gray-100">
+                            <tbody className="divide-y divide-line">
                                 {filteredWinners.map((winner) => (
-                                    <tr key={winner.submissionId} className="hover:bg-gray-50 transition-colors">
-                                        <td className="px-3 py-3 md:px-6 md:py-4 text-gray-900 font-medium">#{winner.rank}</td>
-                                        <td className="px-3 py-3 md:px-6 md:py-4 text-gray-600">
+                                    <tr key={winner.submissionId} className="hover:bg-blush transition-colors">
+                                        <td className="px-3 py-3 md:px-6 md:py-4 text-ink font-medium">#{winner.rank}</td>
+                                        <td className="px-3 py-3 md:px-6 md:py-4 text-ink-soft">
                                             <button
-                                                className="text-left sm:hidden hover:text-brand-red transition-colors"
+                                                className="text-left sm:hidden hover:text-crimson transition-colors"
                                                 onClick={() => setSelectedSubmission({
                                                     id: winner.submissionId,
                                                     name: winner.userDetails.name
@@ -63,7 +63,7 @@ export default function LeaderboardTable({ winners }: LeaderboardTableProps) {
                                             </button>
                                             <span className="hidden sm:inline">{winner.userDetails.name}</span>
                                         </td>
-                                        <td className="px-3 py-3 md:px-6 md:py-4 text-center font-mono text-brand-navy font-bold">
+                                        <td className="px-3 py-3 md:px-6 md:py-4 text-center font-display text-lg text-crimson">
                                             {winner.score}
                                         </td>
                                         <td className="px-3 py-3 md:px-6 md:py-4 text-right hidden sm:table-cell">
@@ -74,7 +74,7 @@ export default function LeaderboardTable({ winners }: LeaderboardTableProps) {
                                                     id: winner.submissionId,
                                                     name: winner.userDetails.name
                                                 })}
-                                                className="text-brand-navy hover:text-brand-red hover:bg-red-50"
+                                                className="rounded-full text-ink hover:bg-rose/60 hover:text-crimson"
                                             >
                                                 <Eye className="w-4 h-4 mr-1" />
                                                 View
@@ -84,7 +84,7 @@ export default function LeaderboardTable({ winners }: LeaderboardTableProps) {
                                 ))}
                                 {filteredWinners.length === 0 && (
                                     <tr>
-                                        <td colSpan={4} className="px-6 py-8 text-center text-gray-500">
+                                        <td colSpan={4} className="px-6 py-8 text-center text-ink-soft">
                                             No participants found matching &quot;{searchQuery}&quot;
                                         </td>
                                     </tr>

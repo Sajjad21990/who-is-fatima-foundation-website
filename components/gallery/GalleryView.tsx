@@ -42,7 +42,7 @@ export function GalleryView({ folders, items }: { folders: string[]; items: Gall
                         variant={selectedFolder === 'All' ? 'default' : 'outline'}
                         className={cn(
                             'capitalize rounded-full px-6',
-                            selectedFolder === 'All' ? 'bg-brand-navy hover:bg-brand-navy/90' : 'text-gray-600'
+                            selectedFolder === 'All' ? 'bg-crimson hover:bg-oxblood' : 'text-ink-soft'
                         )}
                     >
                         All
@@ -54,7 +54,7 @@ export function GalleryView({ folders, items }: { folders: string[]; items: Gall
                             variant={selectedFolder === folder ? 'default' : 'outline'}
                             className={cn(
                                 'capitalize rounded-full px-6',
-                                selectedFolder === folder ? 'bg-brand-navy hover:bg-brand-navy/90' : 'text-gray-600'
+                                selectedFolder === folder ? 'bg-crimson hover:bg-oxblood' : 'text-ink-soft'
                             )}
                         >
                             {folder.replace(/[-_]/g, ' ')}
@@ -76,7 +76,7 @@ export function GalleryView({ folders, items }: { folders: string[]; items: Gall
                                 type="button"
                                 onClick={openAt}
                                 aria-label={`View ${item.caption}`}
-                                className="aspect-square rounded-2xl overflow-hidden cursor-pointer group bg-gray-100 relative focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2"
+                                className="aspect-square rounded-2xl overflow-hidden cursor-pointer group bg-blush relative focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson focus-visible:ring-offset-2"
                             >
                                 {item.type === 'video' ? (
                                     <VideoThumbnail src={item.url} caption={item.caption} />
@@ -95,14 +95,14 @@ export function GalleryView({ folders, items }: { folders: string[]; items: Gall
                     })}
                 </div>
             ) : (
-                <div className="text-center py-20 text-gray-500">
+                <div className="text-center py-20 text-ink-soft">
                     <p>No images or videos in this category yet.</p>
                 </div>
             )}
 
             {visibleCount < filteredItems.length && (
                 <div className="text-center">
-                    <p className="mb-4 text-sm text-gray-600">Showing {Math.min(visibleCount, filteredItems.length)} of {filteredItems.length} items</p>
+                    <p className="mb-4 text-sm text-ink-soft">Showing {Math.min(visibleCount, filteredItems.length)} of {filteredItems.length} items</p>
                     <Button variant="outline" onClick={() => setVisibleCount(count => count + 12)}>Load more photos and videos</Button>
                 </div>
             )}

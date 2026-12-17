@@ -127,18 +127,18 @@ export function QuizRunner({ event, questions }: QuizRunnerProps) {
 
             {isSubmitting && (
                 <div role="status" className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-white/80 backdrop-blur-sm">
-                    <Loader2 className="w-12 h-12 text-brand-red animate-spin mb-4" />
-                    <p className="text-lg font-medium text-brand-navy">Submitting your answers...</p>
+                    <Loader2 className="w-12 h-12 text-crimson animate-spin mb-4" />
+                    <p className="text-lg font-medium text-ink">Submitting your answers...</p>
                 </div>
             )}
 
             <Dialog open={!!result} onOpenChange={open => { if (!open) router.push('/events'); }}>
                 <DialogContent className="rounded-3xl p-8 text-center">
-                    <Trophy className="w-12 h-12 text-green-700 mx-auto" />
-                    <DialogTitle className="text-2xl text-brand-navy">{result?.message || 'Quiz submitted'}</DialogTitle>
+                    <Trophy className="w-12 h-12 text-crimson mx-auto" />
+                    <DialogTitle className="text-2xl text-ink">{result?.message || 'Quiz submitted'}</DialogTitle>
                     <DialogDescription>Your submission for {event.title} has been recorded.</DialogDescription>
-                    {event.showScore && result?.score !== undefined && <p className="text-4xl font-bold text-brand-navy">{result.score} / {result.total}</p>}
-                    <Button onClick={() => router.push('/events')} className="bg-brand-navy text-white">Back to Events</Button>
+                    {event.showScore && result?.score !== undefined && <p className="font-display text-5xl text-crimson">{result.score} / {result.total}</p>}
+                    <Button onClick={() => router.push('/events')} className="rounded-full bg-crimson text-white hover:bg-oxblood">Back to Events</Button>
                 </DialogContent>
             </Dialog>
 
@@ -149,15 +149,15 @@ export function QuizRunner({ event, questions }: QuizRunnerProps) {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -20 }}
-                        className="bg-white p-8 rounded-3xl shadow-lg border border-gray-100"
+                        className="soft-card border border-line p-8"
                     >
-                        <h2 className="text-2xl font-bold text-brand-navy mb-2">Almost there!</h2>
-                        <p className="text-gray-600 mb-8">Please enter your details to start the quiz.</p>
+                        <h2 className="display-3 text-ink mb-2">Almost there!</h2>
+                        <p className="text-ink-soft mb-8">Please enter your details to start the quiz.</p>
 
                         <form onSubmit={handleStart} className="space-y-5">
                             {event.registrationFields?.map((field) => (
                                 <div key={field.id} className="space-y-2">
-                                    <Label htmlFor={field.id} className="text-base font-medium text-brand-navy">
+                                    <Label htmlFor={field.id} className="text-base font-medium text-ink">
                                         {field.label} {field.required && <span className="text-red-500">*</span>}
                                     </Label>
                                     <Input
@@ -166,16 +166,16 @@ export function QuizRunner({ event, questions }: QuizRunnerProps) {
                                         value={details[field.id] || ''}
                                         onChange={e => setDetails(prev => ({ ...prev, [field.id]: e.target.value }))}
                                         required={field.required}
-                                        className="h-12 px-4 rounded-xl border-gray-200 focus:border-brand-red focus:ring-brand-red/5"
+                                        className="h-12 px-4 rounded-xl border-line bg-blush/60 focus:border-crimson focus:ring-crimson/5"
                                     />
                                 </div>
                             ))}
 
                             {!event.registrationFields?.length && (
-                                <p className="text-sm text-gray-500 italic">No registration details required.</p>
+                                <p className="text-sm text-ink-soft italic">No registration details required.</p>
                             )}
 
-                            <Button type="submit" className="w-full h-12 text-lg bg-brand-red hover:bg-brand-red/90 text-white mt-4 rounded-xl shadow-md hover:shadow-lg transition-all">
+                            <Button type="submit" className="w-full h-12 text-base font-semibold bg-crimson hover:bg-oxblood text-white mt-4 rounded-full transition-colors">
                                 Start Quiz <ChevronRight className="w-5 h-5 ml-2" />
                             </Button>
                         </form>
@@ -186,12 +186,12 @@ export function QuizRunner({ event, questions }: QuizRunnerProps) {
                         initial={{ opacity: 0, x: 20 }}
                         animate={{ opacity: 1, x: 0 }}
                         exit={{ opacity: 0, x: -20 }}
-                        className="bg-white rounded-3xl shadow-lg overflow-hidden border border-gray-100"
+                        className="soft-card overflow-hidden border border-line"
                     >
                         {/* Progress Bar Inside Card */}
-                        <div className="h-2 bg-gray-100 w-full">
+                        <div className="h-2 bg-blush w-full">
                             <motion.div
-                                className="h-full bg-brand-red"
+                                className="h-full bg-crimson"
                                 initial={{ width: 0 }}
                                 animate={{ width: `${progress}%` }}
                                 transition={{ duration: 0.5 }}
@@ -200,8 +200,8 @@ export function QuizRunner({ event, questions }: QuizRunnerProps) {
 
                         <div className="p-8 md:p-10 min-h-[400px] flex flex-col">
                             <div className="mb-4" aria-live="polite">
-                                <span className="text-sm font-medium text-gray-400 uppercase tracking-widest">Question {step} of {questions.length}</span>
-                                <h3 id="quiz-question" className="text-2xl font-bold text-brand-navy mt-2">{currentQuestion?.text}</h3>
+                                <span className="text-sm font-semibold text-crimson">Question {step} of {questions.length}</span>
+                                <h3 id="quiz-question" className="display-3 text-ink mt-2">{currentQuestion?.text}</h3>
                             </div>
 
                             <div className="flex-1 space-y-4">
@@ -212,22 +212,22 @@ export function QuizRunner({ event, questions }: QuizRunnerProps) {
                                                 key={option}
                                                 className={`w-full cursor-pointer text-left py-3 px-6 rounded-2xl border-2 transition-all duration-200 flex items-center gap-4 group relative overflow-hidden
                                                 ${answers[currentQuestion.id] === option
-                                                        ? 'border-brand-red bg-[#FFFAFA] shadow-sm'
-                                                        : 'border-gray-200 bg-white hover:bg-gray-50 hover:border-gray-300'
+                                                        ? 'border-crimson bg-rose/40'
+                                                        : 'border-line bg-white hover:bg-blush hover:border-line'
                                                     }`}
                                             >
-                                                <input type="radio" name={`question-${currentQuestion.id}`} value={option} checked={answers[currentQuestion.id] === option} onChange={() => handleAnswer(currentQuestion.id, option)} className="h-5 w-5 accent-brand-navy shrink-0" />
+                                                <input type="radio" name={`question-${currentQuestion.id}`} value={option} checked={answers[currentQuestion.id] === option} onChange={() => handleAnswer(currentQuestion.id, option)} className="h-5 w-5 accent-crimson shrink-0" />
                                                 <div aria-hidden="true" className={`w-8 h-8 rounded-full flex items-center justify-center border-2 transition-colors shrink-0 ${answers[currentQuestion.id] === option
-                                                    ? 'border-brand-red bg-brand-red text-white'
-                                                    : 'border-gray-300 text-gray-500 bg-gray-50 group-hover:border-gray-400'
+                                                    ? 'border-crimson bg-crimson text-white'
+                                                    : 'border-line text-ink-soft bg-blush group-hover:border-crimson/40'
                                                     }`}>
                                                     {answers[currentQuestion.id] === option ? (
                                                         <Check className="w-4 h-4" />
                                                     ) : (
-                                                        <span className="text-sm font-bold">{String.fromCharCode(65 + idx)}</span>
+                                                        <span className="text-sm font-semibold">{String.fromCharCode(65 + idx)}</span>
                                                     )}
                                                 </div>
-                                                <span className={`font-medium text-base leading-snug ${answers[currentQuestion.id] === option ? 'text-brand-navy' : 'text-gray-700'}`}>
+                                                <span className={`font-medium text-base leading-snug ${answers[currentQuestion.id] === option ? 'text-ink' : 'text-ink'}`}>
                                                     {currentQuestion.type === 'boolean' ? (option === 'true' ? 'True' : 'False') : option}
                                                 </span>
                                             </label>
@@ -238,7 +238,7 @@ export function QuizRunner({ event, questions }: QuizRunnerProps) {
                                 {currentQuestion?.type === 'text' && (
                                     <textarea
                                         aria-labelledby="quiz-question"
-                                        className="w-full p-4 rounded-xl border-2 border-gray-100 focus:border-brand-red focus:ring-0 min-h-[150px] resize-none"
+                                        className="w-full p-4 rounded-xl border-2 border-line focus:border-crimson focus:ring-0 min-h-[150px] resize-none"
                                         placeholder="Type your answer here..."
                                         value={answers[currentQuestion.id] || ''}
                                         onChange={(e) => handleAnswer(currentQuestion.id, e.target.value)}
@@ -250,7 +250,7 @@ export function QuizRunner({ event, questions }: QuizRunnerProps) {
                                 <Button
                                     onClick={handleBack}
                                     variant="ghost"
-                                    className="text-gray-500 hover:text-brand-navy hover:bg-gray-50 px-6 cursor-pointer rounded-xl flex items-center gap-2"
+                                    className="text-ink-soft hover:text-ink hover:bg-blush px-6 cursor-pointer rounded-full flex items-center gap-2"
                                 >
                                     <ChevronLeft className="w-4 h-4" />
                                     Previous
@@ -258,7 +258,7 @@ export function QuizRunner({ event, questions }: QuizRunnerProps) {
                                 <Button
                                     onClick={handleNext}
                                     disabled={isSubmitting || !answers[currentQuestion?.id]?.trim()}
-                                    className="bg-brand-navy hover:bg-brand-navy/90 text-white px-8 text-lg cursor-pointer rounded-xl"
+                                    className="bg-crimson hover:bg-oxblood text-white px-8 text-base font-semibold cursor-pointer rounded-full"
                                 >
                                     {step === questions.length ? 'Submit Quiz' : 'Next Question'}
                                     {step !== questions.length && <ChevronRight className="w-4 h-4 ml-2" />}

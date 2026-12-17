@@ -20,9 +20,9 @@ export default function SubmissionAnswersDisplay({
     return (
         <div className="space-y-4">
             {/* Score Summary */}
-            <div className="text-center p-4 bg-brand-navy rounded-lg text-white mb-6">
+            <div className="text-center p-5 bg-oxblood rounded-2xl text-white mb-6">
                 <p className="text-sm opacity-75 mb-1">Your Score</p>
-                <p className="text-3xl font-bold">{score} / {totalPoints}</p>
+                <p className="font-display text-4xl">{score} / {totalPoints}</p>
             </div>
 
             {/* Questions */}
@@ -55,7 +55,7 @@ export default function SubmissionAnswersDisplay({
                     return (
                         <div
                             key={question.id}
-                            className={`p-4 rounded-xl border ${isCorrect ? 'bg-green-50 border-green-100' : 'bg-red-50 border-red-100'}`}
+                            className={`p-4 rounded-2xl border ${isCorrect ? 'bg-green-50 border-green-100' : 'bg-red-50 border-red-100'}`}
                         >
                             <div className="flex items-start gap-3">
                                 <div className={`mt-1 w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${isCorrect ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600'}`}>
@@ -63,27 +63,27 @@ export default function SubmissionAnswersDisplay({
                                 </div>
                                 <div className="flex-1">
                                     <div className="flex justify-between items-start">
-                                        <span className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">
+                                        <span className="text-xs font-semibold text-ink-soft mb-1">
                                             Question {index + 1}
                                         </span>
-                                        <span className="text-xs font-medium px-2 py-0.5 rounded bg-white/50 text-gray-500 border border-gray-200">
+                                        <span className="text-xs font-medium px-2 py-0.5 rounded bg-white/50 text-ink-soft border border-line">
                                             {question.points ?? 1} pts
                                         </span>
                                     </div>
-                                    <p className="font-semibold text-brand-navy mb-3">{question.text}</p>
+                                    <p className="font-semibold text-ink mb-3">{question.text}</p>
 
                                     <div className="space-y-2">
                                         <div>
-                                            <span className="text-xs text-gray-400 block mb-0.5">Your Answer</span>
+                                            <span className="text-xs text-ink-soft block mb-0.5">Your Answer</span>
                                             <p className={`font-medium ${isCorrect ? 'text-green-700' : 'text-red-700'}`}>
-                                                {userAnswer || <span className="text-gray-400 italic">No answer provided</span>}
+                                                {userAnswer || <span className="text-ink-soft italic">No answer provided</span>}
                                             </p>
                                         </div>
 
                                         {!isCorrect && !!correctAnswerText && (
                                             <div className="mt-2 pt-2 border-t border-black/5">
-                                                <span className="text-xs text-gray-400 block mb-0.5">Correct Answer</span>
-                                                <p className="font-medium text-brand-navy">
+                                                <span className="text-xs text-ink-soft block mb-0.5">Correct Answer</span>
+                                                <p className="font-medium text-ink">
                                                     {correctAnswerText}
                                                 </p>
                                             </div>

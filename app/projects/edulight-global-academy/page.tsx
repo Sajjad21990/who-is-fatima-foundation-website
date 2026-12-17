@@ -5,10 +5,11 @@ import { ImageWithFallback } from '@/components/figma/ImageWithFallback';
 import { VideoThumbnail } from '@/components/gallery/VideoThumbnail';
 import dynamic from 'next/dynamic';
 import { getImages, StorageItem, getOptimizedUrl } from '@/lib/storage';
-import { Loader2, Building2, Ruler, IndianRupee, CheckCircle2, HardHat, Heart, FileText, ArrowRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Loader2, Ruler, IndianRupee, CheckCircle2, HardHat, Heart, FileText, MapPin } from 'lucide-react';
 import { PdfDocument } from '@/components/PdfDocument';
-import Link from 'next/link';
+import { DonateBand } from '@/components/site/DonateBand';
+import { PageHero } from '@/components/site/PageHero';
+import { edulight } from '@/lib/config/foundation';
 
 const GalleryLightbox = dynamic(() => import('@/components/gallery/GalleryLightbox'), { ssr: false });
 
@@ -76,72 +77,45 @@ export default function EdulightGlobalAcademyPage() {
     ];
 
     return (
-        <div className="min-h-screen bg-white">
-            {/* Hero Section */}
-            <section className="py-20 bg-brand-navy text-white">
-                <div className="max-w-[1440px] mx-auto px-6 lg:px-20 text-center">
-                    <div className="inline-flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full mb-6">
-                        <Building2 className="w-4 h-4" />
-                        <span className="text-sm font-medium">Our Project</span>
-                    </div>
-                    <h1 className="text-4xl lg:text-5xl font-bold mb-4">Edulight Global Academy</h1>
-                    <p className="text-lg text-white/70 mb-2">
-                        Dargah-e-Alia, Najaf-e-Hind, Jogipura, Bijnor, Uttar Pradesh
-                    </p>
-                    <p className="text-xl text-white/80 max-w-3xl mx-auto mt-6">
-                        Giving children in rural areas access to structured education. Affiliated with Delhi Board, focusing on quality teaching and community values.
-                    </p>
-                </div>
-            </section>
+        <>
+            <PageHero
+                eyebrow="Our project"
+                title={edulight.name}
+                lead="Giving children in rural areas access to structured education. Affiliated with Delhi Board, focusing on quality teaching and community values."
+            >
+                <p className="flex items-start gap-2 text-ink-soft"><MapPin className="mt-1 h-4 w-4 shrink-0 text-crimson" aria-hidden="true" />Dargah-e-Alia, Najaf-e-Hind, Jogipura, Bijnor, Uttar Pradesh</p>
+            </PageHero>
 
-            {/* Project Info */}
-            <section className="py-20 bg-brand-cream">
-                <div className="max-w-[1440px] mx-auto px-6 lg:px-20">
-                    <div className="text-center mb-12">
-                        <span className="text-brand-red font-medium">Construction Update</span>
-                        <h2 className="text-3xl lg:text-4xl font-bold text-brand-navy mt-2">Building Progress</h2>
-                    </div>
+            {/* Building progress */}
+            <section aria-labelledby="progress-heading" className="bg-paper py-16 lg:py-24">
+                <div className="site-container">
+                    <p className="eyebrow">Construction update</p>
+                    <h2 id="progress-heading" className="display-2 mt-4 text-ink">Building progress</h2>
 
-                    {/* Stats Cards */}
-                    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-                        {stats.map((stat, i) => (
-                            <div
-                                key={i}
-                                className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow"
-                            >
-                                <div className="w-12 h-12 bg-brand-cream rounded-xl flex items-center justify-center mb-4">
-                                    <stat.icon className="w-6 h-6 text-brand-red" />
-                                </div>
-                                <p className="text-sm text-brand-blue font-medium mb-1">{stat.label}</p>
-                                <p className="text-2xl font-bold text-brand-navy">{stat.value}</p>
-                                <p className="text-xs text-brand-blue mt-1">{stat.sub}</p>
+                    <dl className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                        {stats.map((stat) => (
+                            <div key={stat.label} className="soft-card flex flex-col border border-line p-6">
+                                <span className="icon-blob"><stat.icon className="h-6 w-6" aria-hidden="true" /></span>
+                                <dt className="mt-5 text-sm font-semibold text-ink">{stat.label}</dt>
+                                <dd className="mt-1 font-display text-3xl leading-tight text-crimson">{stat.value}</dd>
+                                <dd className="mt-1 text-sm text-ink-soft">{stat.sub}</dd>
                             </div>
                         ))}
-                    </div>
+                    </dl>
 
-                    {/* Info Cards */}
-                    <div className="grid md:grid-cols-2 gap-6">
-                        <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
-                            <div className="flex items-center gap-3 mb-4">
-                                <div className="w-10 h-10 bg-brand-red/10 rounded-lg flex items-center justify-center">
-                                    <Heart className="w-5 h-5 text-brand-red" />
-                                </div>
-                                <h3 className="text-xl font-bold text-brand-navy">Donors Welcome</h3>
-                            </div>
-                            <p className="text-brand-blue leading-relaxed">
+                    <div className="mt-6 grid gap-5 md:grid-cols-2">
+                        <div className="rounded-3xl bg-blush p-7 sm:p-9">
+                            <span className="icon-blob"><Heart className="h-6 w-6" aria-hidden="true" /></span>
+                            <h3 className="display-3 mt-5 text-ink">Donors welcome</h3>
+                            <p className="mt-3 leading-relaxed text-ink-soft">
                                 Your generous contributions help us build a brighter future for children in rural areas.
                                 We welcome donors who share our vision of accessible, quality education for every child.
                             </p>
                         </div>
-
-                        <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
-                            <div className="flex items-center gap-3 mb-4">
-                                <div className="w-10 h-10 bg-brand-navy/10 rounded-lg flex items-center justify-center">
-                                    <FileText className="w-5 h-5 text-brand-navy" />
-                                </div>
-                                <h3 className="text-xl font-bold text-brand-navy">Item-wise Donations</h3>
-                            </div>
-                            <p className="text-brand-blue leading-relaxed">
+                        <div className="rounded-3xl bg-blush p-7 sm:p-9">
+                            <span className="icon-blob"><FileText className="h-6 w-6" aria-hidden="true" /></span>
+                            <h3 className="display-3 mt-5 text-ink">Item-wise donations</h3>
+                            <p className="mt-3 leading-relaxed text-ink-soft">
                                 We also accept donations for item-wise materials as mentioned in the construction estimate below.
                                 Every brick, bag of cement, and fixture brings us closer to completion.
                             </p>
@@ -150,97 +124,82 @@ export default function EdulightGlobalAcademyPage() {
                 </div>
             </section>
 
-            {/* Construction Estimate PDF */}
-            <section className="py-20">
-                <div className="max-w-[1440px] mx-auto px-6 lg:px-20">
-                    <div className="text-center mb-12">
-                        <span className="text-brand-red font-medium">Detailed Breakdown</span>
-                        <h2 className="text-3xl lg:text-4xl font-bold text-brand-navy mt-2">Construction Estimate</h2>
-                        <p className="text-brand-blue mt-3 max-w-2xl mx-auto">
-                            View the detailed construction estimate for the Edulight Global Academy building project.
-                        </p>
-                    </div>
-                    <div className="max-w-4xl mx-auto">
+            {/* Construction estimate PDF */}
+            <section aria-labelledby="estimate-heading" className="bg-blush py-16 lg:py-24">
+                <div className="site-container">
+                    <p className="eyebrow">Detailed breakdown</p>
+                    <h2 id="estimate-heading" className="display-2 mt-4 text-ink">Construction estimate</h2>
+                    <p className="mt-4 max-w-[38rem] text-lg leading-relaxed text-ink-soft">
+                        View the detailed construction estimate for the Edulight Global Academy building project.
+                    </p>
+                    <div className="mx-auto mt-10 max-w-4xl">
                         <PdfDocument url={ESTIMATE_PDF_URL} title="Edulight Global Academy — Construction Estimate" />
                     </div>
                 </div>
             </section>
 
-            {/* Gallery Section */}
-            <section className="py-20 bg-brand-cream">
-                <div className="max-w-[1440px] mx-auto px-6 lg:px-20">
-                    <div className="text-center mb-12">
-                        <span className="text-brand-red font-medium">Progress Photos</span>
-                        <h2 className="text-3xl lg:text-4xl font-bold text-brand-navy mt-2">Project Gallery</h2>
-                    </div>
+            {/* Gallery */}
+            <section aria-labelledby="photos-heading" className="bg-paper py-16 lg:py-24">
+                <div className="site-container">
+                    <p className="eyebrow">Progress photos</p>
+                    <h2 id="photos-heading" className="display-2 mt-4 text-ink">Project gallery</h2>
 
-                    {galleryLoading ? (
-                        <div className="flex justify-center items-center py-20">
-                            <Loader2 className="w-10 h-10 animate-spin text-gray-400" />
-                        </div>
-                    ) : galleryItems.length > 0 ? (
-                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {galleryItems.slice(0, visibleCount).map((item, idx) => {
-                                const isVideo = item.contentType?.startsWith('video/');
-                                return (
-                                    <button
-                                        type="button"
-                                        aria-label={`View ${item.name}`}
-                                        key={item.fullPath}
-                                        className="aspect-square rounded-2xl overflow-hidden hover:opacity-90 transition-opacity cursor-pointer group bg-gray-100 relative"
-                                        onClick={() => {
-                                            setLightboxIndex(idx);
-                                            setLightboxOpen(true);
-                                        }}
-                                    >
-                                        {isVideo ? (
-                                            <VideoThumbnail src={item.url} caption={item.name} />
-                                        ) : (
-                                            <ImageWithFallback
-                                                src={getOptimizedUrl(item.url, { width: 600, height: 600, quality: 80 })}
-                                                alt={item.name}
-                                                width={800}
-                                                height={800}
-                                                sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                                loading="lazy"
-                                            />
-                                        )}
-                                    </button>
-                                );
-                            })}
-                        </div>
-                    ) : (
-                        <div className="text-center py-20 text-gray-500">
-                            <p>No images found for this project yet.</p>
-                        </div>
-                    )}
-                    {visibleCount < galleryItems.length && (
-                        <div className="text-center mt-8">
-                            <Button variant="outline" onClick={() => setVisibleCount(count => count + 12)}>Load more photos and videos</Button>
-                        </div>
-                    )}
+                    <div className="mt-10">
+                        {galleryLoading ? (
+                            <div className="flex items-center justify-center py-20" role="status">
+                                <Loader2 className="h-10 w-10 animate-spin text-ink-soft" aria-hidden="true" />
+                                <span className="sr-only">Loading photos</span>
+                            </div>
+                        ) : galleryItems.length > 0 ? (
+                            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                                {galleryItems.slice(0, visibleCount).map((item, idx) => {
+                                    const isVideo = item.contentType?.startsWith('video/');
+                                    return (
+                                        <button
+                                            type="button"
+                                            aria-label={`View ${item.name}`}
+                                            key={item.fullPath}
+                                            className="group relative aspect-square cursor-pointer overflow-hidden rounded-3xl bg-blush transition-opacity hover:opacity-90"
+                                            onClick={() => {
+                                                setLightboxIndex(idx);
+                                                setLightboxOpen(true);
+                                            }}
+                                        >
+                                            {isVideo ? (
+                                                <VideoThumbnail src={item.url} caption={item.name} />
+                                            ) : (
+                                                <ImageWithFallback
+                                                    src={getOptimizedUrl(item.url, { width: 600, height: 600, quality: 80 })}
+                                                    alt={item.name}
+                                                    width={800}
+                                                    height={800}
+                                                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                                                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                                    loading="lazy"
+                                                />
+                                            )}
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        ) : (
+                            <p className="py-20 text-center text-ink-soft">No images found for this project yet.</p>
+                        )}
+                        {visibleCount < galleryItems.length && (
+                            <div className="mt-8 text-center">
+                                <button type="button" className="btn-quiet" onClick={() => setVisibleCount(count => count + 12)}>Load more photos and videos</button>
+                            </div>
+                        )}
+                    </div>
                 </div>
             </section>
 
-            {/* Lightbox */}
             {lightboxOpen && <GalleryLightbox close={() => setLightboxOpen(false)} index={lightboxIndex} slides={slides} />}
 
-            {/* CTA Section */}
-            <section className="py-20">
-                <div className="max-w-[1440px] mx-auto px-6 lg:px-20 text-center">
-                    <Heart className="w-12 h-12 text-brand-red mx-auto mb-6 fill-brand-red" />
-                    <h2 className="text-3xl lg:text-4xl font-bold text-brand-navy mb-4">Support This Project</h2>
-                    <p className="text-brand-blue max-w-2xl mx-auto mb-8 text-lg">
-                        Your contribution helps build classrooms, provide education, and transform the lives of children in rural India.
-                    </p>
-                    <Link href="/donate">
-                        <Button className="bg-brand-red text-white hover:bg-brand-red/90 h-12 px-8 text-base gap-2">
-                            Donate Now <ArrowRight className="w-4 h-4" />
-                        </Button>
-                    </Link>
-                </div>
-            </section>
-        </div>
+            <DonateBand
+                title="Support this project"
+                text="Your contribution helps build classrooms, provide education, and transform the lives of children in rural India."
+            />
+        </>
     );
 }
